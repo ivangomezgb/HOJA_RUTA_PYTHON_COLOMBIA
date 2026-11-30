@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Fase 1: Pensamiento Computacional (Sin código) — Python Colombia</title>
+  <meta name="description" content="Aprende a programar desde cero sin escribir código: algoritmos humanos, Entrada-Proceso-Salida, detección de bugs y descomposición. Python Colombia." />
+  <link rel="icon" type="image/png" href="assets/emblema-python-colombia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="read-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="mosaic-strip" aria-hidden="true">
+      <span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span>
+      <span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span>
+    </div>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Python Colombia — ir al mapa general">
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <span class="brand-subtag">FASE 1 · LÓGICA SIN CÓDIGO</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Mapa</a>
+        <a href="#cap1-1" class="nav-link">Conceptos</a>
+        <a href="#cap1-3" class="nav-link">Flujo</a>
+        <a href="#cap1-4" class="nav-link">Bugs</a>
+        <a href="#proyecto-f1" class="nav-link">Proyecto</a>
+        <a href="#quiz-f1" class="nav-link">Quiz</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#checklist" class="nav-progress-pill" title="Progreso global de la ruta">
+          <span class="nav-progress-label">Hitos</span>
+          <span class="nav-progress-count" id="nav-progress-count">0/30</span>
+          <span class="nav-progress-track" aria-hidden="true"><span class="nav-progress-fill" id="nav-progress-bar"></span></span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="index-drawer" aria-label="Abrir índice">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <span class="menu-toggle-text">Índice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="phase-stepper" aria-label="Navegación entre fases">
+    <div class="container phase-stepper-inner">
+      <a href="index.html" class="stepper-home">Mapa General</a>
+      <a href="fase-1.html" class="stepper-link is-current"><span class="stepper-dot seg-red" aria-hidden="true"></span>Fase 1 · Lógica (Sin código)</a>
+      <a href="fase-2.html" class="stepper-link"><span class="stepper-dot seg-orange" aria-hidden="true"></span>Fase 2 · Primeros Pasos</a>
+      <a href="fase-3.html" class="stepper-link"><span class="stepper-dot seg-yellow" aria-hidden="true"></span>Fase 3 · Visual &amp; py5</a>
+      <a href="fase-4.html" class="stepper-link"><span class="stepper-dot seg-green" aria-hidden="true"></span>Fase 4 · Problemas Reales</a>
+      <a href="fase-5.html" class="stepper-link"><span class="stepper-dot seg-blue" aria-hidden="true"></span>Fase 5 · Python Avanzado</a>
+      <a href="fase-6.html" class="stepper-link"><span class="stepper-dot seg-purple" aria-hidden="true"></span>Fase 6 · Frameworks &amp; Datos</a>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="index-drawer" id="index-drawer" aria-label="Índice de la hoja de ruta" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="drawer-eyebrow">&gt;&gt;&gt; fase_01()</span><span class="drawer-brand">Python Colombia</span></div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Navegación">
+      <ul>
+        <li><a href="index.html" class="drawer-link">← Volver al Mapa General</a></li>
+        <li><a href="#cap1-1" class="drawer-link">1.1 Qué es (y qué NO es)</a></li>
+        <li><a href="#cap1-2" class="drawer-link">1.2 Máquina sin sentido común</a></li>
+        <li><a href="#cap1-3" class="drawer-link">1.3 Modelo Entrada → Proceso → Salida</a></li>
+        <li><a href="#cap1-4" class="drawer-link">1.4 Taller de Bugs Humanos</a></li>
+        <li><a href="#proyecto-f1" class="drawer-link">Proyecto Guía &amp; CS Unplugged</a></li>
+        <li><a href="#quiz-f1" class="drawer-link">1.5 Autoevaluación &amp; Checklist</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-progress">
+      <div class="sp-top"><span class="sp-label">Tu progreso general</span><span class="sp-count" id="sp-count">0 / 30</span></div>
+      <div class="sp-bar-wrap"><div class="sp-bar" id="sp-bar"></div></div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="phase-hero phase-hero--red">
+      <div class="container phase-hero-grid">
+        <div>
+          <p class="section-eyebrow eyebrow--red">Fase 1 de 6 · Cero Código</p>
+          <h1>Pensamiento Computacional <span class="text-yellow">(Sin escribir código)</span></h1>
+          <p class="hero-desc">
+            ¡Bienvenido a tu primer paso! Antes de tocar un teclado, instalar programas o memorizar palabras en inglés,
+            vamos a entrenar la habilidad humana más importante: <strong>aprender a ordenar ideas y dar instrucciones precisas</strong>.
+          </p>
+          <div class="phase-hero-meta">
+            <span class="meta-pill">Duración: <strong>10 Horas</strong></span>
+            <span class="meta-pill">Código Python: <strong>0% (Solo papel y lógica)</strong></span>
+            <span class="meta-pill">Recurso: <strong>CS Unplugged &amp; Larry Gonick</strong></span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.5rem;">
+            <a href="#cap1-1" class="btn btn-primary">Comenzar Capítulo 1</a>
+            <a href="fase-2.html" class="btn btn-outline-green">Siguiente: Fase 2 ➔</a>
+          </div>
+        </div>
+        <aside class="phase-summary-box">
+          <span class="objective-kicker">Objetivo de la Fase 1</span>
+          <p style="margin-top:0.5rem;color:var(--color-zinc-300);font-size:0.95rem;">
+            Comprender cómo piensa y ejecuta pasos una computadora antes de aprender sintaxis, perdiendo el miedo a la programación.
+          </p>
+          <ul class="phase-toc">
+            <li><a href="#cap1-1"><span>1.1 ¿Qué es (y qué NO es)?</span><span>→</span></a></li>
+            <li><a href="#cap1-2"><span>1.2 La máquina sin sentido común</span><span>→</span></a></li>
+            <li><a href="#cap1-3"><span>1.3 Casos reales y reto E → P → S</span><span>→</span></a></li>
+            <li><a href="#cap1-4"><span>1.4 Taller de Bugs (Dientes y Café)</span><span>→</span></a></li>
+            <li><a href="#proyecto-f1"><span>Descomposición y Recursos</span><span>→</span></a></li>
+            <li><a href="#quiz-f1"><span>1.5 Autoevaluación + Hitos</span><span>→</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1.1 QUÉ ES Y QUÉ NO ES -->
+    <section id="cap1-1" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--red">Capítulo 1.1</p>
+          <h2>¿Qué es (y qué NO es) el Pensamiento Computacional?</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">
+            El pensamiento computacional NO es aprender un lenguaje ni memorizar términos técnicos en inglés. Es, ante todo, una <strong>HABILIDAD HUMANA</strong> para analizar problemas, dividirlos en partes pequeñas e identificar pasos claros.
+          </p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Lo que NO es Pensamiento Computacional</th>
+                <th>Lo que SÍ es Pensamiento Computacional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Memorizar comandos oscuros y complejos de código.</td>
+                <td>Aprender a estructurar ideas de manera lógica y limpia.</td>
+              </tr>
+              <tr>
+                <td>Saber reparar computadoras o instalar sistemas.</td>
+                <td>Una técnica de resolución de problemas útil en cualquier profesión.</td>
+              </tr>
+              <tr>
+                <td>Una habilidad exclusiva para ingenieros y científicos.</td>
+                <td>Una herramienta universal aplicable a la vida cotidiana.</td>
+              </tr>
+              <tr>
+                <td>Estar pegado a una pantalla de computadora todo el día.</td>
+                <td>Un proceso mental que se practica con lápiz, papel y observación.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rule-callout">
+          <strong>Regla Fundamental</strong>
+          <p>Pensar como una computadora no significa actuar como un robot frío. Significa organizar tus ideas con tal claridad que el desorden y la confusión desaparezcan por completo de tus tareas diarias.</p>
+        </div>
+
+        <h3 style="margin:2rem 0 0.9rem;">Los 4 Pilares del Pensamiento Computacional</h3>
+        <div class="cards-grid cards-grid--4">
+          <article class="neo-card card-shadow--red">
+            <div class="card-body"><h3>1. Descomposición</h3><p>Dividir un problema grande y abrumador (como organizar un viaje o un presupuesto) en piezas pequeñas fáciles de resolver.</p></div>
+          </article>
+          <article class="neo-card card-shadow--orange">
+            <div class="card-body"><h3>2. Patrones</h3><p>Notar qué pasos se repiten (por ejemplo, revisar cada factura de gastos con exactamente las mismas reglas).</p></div>
+          </article>
+          <article class="neo-card card-shadow--green">
+            <div class="card-body"><h3>3. Abstracción</h3><p>Quedarte solo con los datos esenciales del problema (fecha, categoría, monto) ignorando el ruido innecesario.</p></div>
+          </article>
+          <article class="neo-card card-shadow--purple">
+            <div class="card-body"><h3>4. Algoritmo</h3><p>Escribir la lista exacta, finita y ordenada de instrucciones para que cualquiera —o una máquina— llegue siempre al mismo resultado.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.2 LA MÁQUINA SIN SENTIDO COMÚN -->
+    <section id="cap1-2" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--orange">Capítulo 1.2</p>
+          <h2>Desmitificando la computadora: La máquina sin sentido común</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="compare-grid">
+          <article class="neo-card card-shadow--green">
+            <div class="card-cut-header block--green" aria-hidden="true"><span>&gt;&gt;&gt; humano.ejecutar("sírveme agua")</span></div>
+            <div class="card-body">
+              <h3>Lo que hace un ser humano</h3>
+              <p>Si le dices a alguien <em>"sírveme un vaso de agua"</em>, esa persona usa su sentido común e intuición: toma un vaso limpio, lo coloca boca arriba bajo la llave, abre la llave con cuidado, espera a que se llene sin desbordarse y cierra la llave.</p>
+            </div>
+          </article>
+
+          <article class="neo-card card-shadow--red">
+            <div class="card-cut-header block--red" aria-hidden="true"><span>&gt;&gt;&gt; robot.ejecutar("sírveme agua")</span></div>
+            <div class="card-body">
+              <h3>Lo que hace una computadora</h3>
+              <p>Las máquinas resuelven millones de operaciones por segundo, pero <strong>no tienen sentido común ni capacidad de suponer qué querías decir</strong>. Si das esa orden ambigua a un robot sin pasos previos, podría poner el vaso al revés o dejar correr el agua indefinidamente provocando una inundación.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.3 CASOS COTIDIANOS Y CLASIFICADOR E->P->S -->
+    <section id="cap1-3" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Capítulo 1.3</p>
+          <h2>El modelo Entrada → Proceso → Salida en tu rutina</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Todo programa —por complejo que sea— sigue la misma estructura que ya aplicas sin darte cuenta cada día.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--3" style="margin-bottom:2rem;">
+          <article class="neo-card card-shadow--yellow">
+            <div class="card-body">
+              <h3>1. Preparar una Receta</h3>
+              <p>No puedes hornear la masa antes de batir los huevos. Existe una <strong>secuencia estricta y cronológica</strong> de pasos que debes respetar para obtener el pastel deseado.</p>
+            </div>
+          </article>
+          <article class="neo-card card-shadow--blue">
+            <div class="card-body">
+              <h3>2. Usar el GPS del Teléfono</h3>
+              <p>El navegador no adivina a dónde vas. Recibe tu destino (<strong>Entrada</strong>), analiza calles y tráfico para calcular la mejor ruta (<strong>Proceso</strong>) y te muestra el mapa (<strong>Salida</strong>).</p>
+            </div>
+          </article>
+          <article class="neo-card card-shadow--orange">
+            <div class="card-body">
+              <h3>3. Vestirse por la Mañana</h3>
+              <p>Si te pones los zapatos antes que los calcetines cometes un <strong>error de secuencia</strong>. El orden de las instrucciones altera totalmente el resultado final.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ejercicio interactivo E->P->S -->
+        <div class="interactive-panel">
+          <span class="lesson-tag">Práctica interactiva sin código</span>
+          <h3 style="margin-top:0.65rem;">Identifica Entrada, Proceso y Salida</h3>
+          <p style="color:var(--color-zinc-400);font-size:0.92rem;margin-top:0.35rem;">
+            Imagina que vas a programar un <strong>Cajero Automático</strong> que entrega dinero. Clasifica cada elemento:
+          </p>
+          <div class="eps-grid" style="margin-top:1rem;">
+            <div>
+              <label for="eps-1"><strong>Tarjeta, PIN y monto a retirar</strong></label>
+              <select id="eps-1" class="eps-select">
+                <option value="">Selecciona...</option>
+                <option value="entrada">Entrada (Input)</option>
+                <option value="proceso">Proceso</option>
+                <option value="salida">Salida (Output)</option>
+              </select>
+            </div>
+            <div>
+              <label for="eps-2"><strong>Verificar saldo y restar el monto</strong></label>
+              <select id="eps-2" class="eps-select">
+                <option value="">Selecciona...</option>
+                <option value="entrada">Entrada (Input)</option>
+                <option value="proceso">Proceso</option>
+                <option value="salida">Salida (Output)</option>
+              </select>
+            </div>
+            <div>
+              <label for="eps-3"><strong>Entregar billetes y recibo en pantalla</strong></label>
+              <select id="eps-3" class="eps-select">
+                <option value="">Selecciona...</option>
+                <option value="entrada">Entrada (Input)</option>
+                <option value="proceso">Proceso</option>
+                <option value="salida">Salida (Output)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+            <button type="button" class="btn btn-primary" id="btn-check-eps">Comprobar lógica</button>
+            <span id="eps-feedback" style="font-family:var(--font-mono);font-size:0.86rem;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.4 TALLER DE BUGS HUMANOS -->
+    <section id="cap1-4" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--red">Capítulo 1.4 · Taller Práctico</p>
+          <h2>Detección de Errores Lógicos (Bugs)</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">En informática, un error en las instrucciones se llama <strong>BUG</strong> (bicho). Entrena tu ojo observador encontrando qué falla en estos dos algoritmos cotidianos.</p>
+        </div>
+
+        <h3 style="margin-bottom:0.85rem;">Taller A: El algoritmo ambiguo para cepillarse los dientes</h3>
+        <div class="table-responsive" style="margin-bottom:2rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Paso</th>
+                <th>Instrucción Dada</th>
+                <th>¿Cuál es el error o riesgo lógico? (Haz clic para descubrirlo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Agarra el cepillo de dientes.</td>
+                <td>
+                  <button type="button" class="bug-step-btn" data-bug="bug1">Detectar bug</button>
+                  <div class="bug-reveal" id="bug1" hidden>No especifica por cuál extremo sujetarlo (podría agarrarlo por las cerdas).</div>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Ponle crema dental.</td>
+                <td>
+                  <button type="button" class="bug-step-btn" data-bug="bug2">Detectar bug</button>
+                  <div class="bug-reveal" id="bug2" hidden>No indica abrir el tubo de crema antes de presionar, ni cuánta cantidad aplicar.</div>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Mete el cepillo en la boca.</td>
+                <td>
+                  <button type="button" class="bug-step-btn" data-bug="bug3">Detectar bug</button>
+                  <div class="bug-reveal" id="bug3" hidden>No especifica que las cerdas deben tocar los dientes (y no el paladar o las mejillas).</div>
+                </td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Mueve el cepillo rápido.</td>
+                <td>
+                  <button type="button" class="bug-step-btn" data-bug="bug4">Detectar bug</button>
+                  <div class="bug-reveal" id="bug4" hidden>No indica el tiempo ni la dirección adecuada de cepillado (podría moverlo en círculo infinito).</div>
+                </td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Lávate con agua.</td>
+                <td>
+                  <button type="button" class="bug-step-btn" data-bug="bug5">Detectar bug</button>
+                  <div class="bug-reveal" id="bug5" hidden>No aclara que se debe escupir la crema y el agua en el lavamanos, ni cerrar la llave.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Taller B: Algoritmo humano para preparar un café -->
+        <div class="interactive-panel">
+          <span class="lesson-tag">Taller B · Algoritmo Humano</span>
+          <h3 style="margin-top:0.65rem;">Ordena la secuencia para preparar un café</h3>
+          <p style="color:var(--color-zinc-400);font-size:0.9rem;margin-top:0.3rem;">
+            Usa los botones ↑ y ↓ para colocar estos pasos en el orden lógico correcto y comprueba si tu algoritmo funciona sin fallos:
+          </p>
+          <ul class="order-list" id="coffee-order-list">
+            <li class="order-item" data-step="3"><span>3. Agregar café en el filtro y verter agua caliente.</span><div class="order-controls"><button type="button" class="mini-btn" data-move="up">↑</button><button type="button" class="mini-btn" data-move="down">↓</button></div></li>
+            <li class="order-item" data-step="1"><span>1. Verificar que haya agua, café limpio y cafetera conectada.</span><div class="order-controls"><button type="button" class="mini-btn" data-move="up">↑</button><button type="button" class="mini-btn" data-move="down">↓</button></div></li>
+            <li class="order-item" data-step="4"><span>4. Servir en una taza limpia y apagar la cafetera.</span><div class="order-controls"><button type="button" class="mini-btn" data-move="up">↑</button><button type="button" class="mini-btn" data-move="down">↓</button></div></li>
+            <li class="order-item" data-step="2"><span>2. Calentar la cantidad exacta de agua hasta el punto deseado.</span><div class="order-controls"><button type="button" class="mini-btn" data-move="up">↑</button><button type="button" class="mini-btn" data-move="down">↓</button></div></li>
+          </ul>
+          <div style="margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+            <button type="button" class="btn btn-primary" id="btn-check-coffee">Probar algoritmo</button>
+            <span id="coffee-feedback" style="font-family:var(--font-mono);font-size:0.86rem;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTO GUÍA, DESCOMPOSICIÓN Y RECURSOS -->
+    <section id="proyecto-f1" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Descomposición &amp; Recursos</p>
+          <h2>Proyecto Guía en Papel y Recursos Abiertos</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="compare-grid">
+          <article class="neo-card card-shadow--green">
+            <div class="card-cut-header block--green" aria-hidden="true"><span>&gt;&gt;&gt; proyecto_papel</span></div>
+            <div class="card-body">
+              <h3>Reto en Papel: Presupuesto Mensual del Hogar</h3>
+              <p>Apaga un momento el computador y divide este problema grande en 4 subpartes manejables usando lápiz y papel:</p>
+              <ul style="margin:0.85rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.92rem;line-height:1.7;">
+                <li><strong>Parte 1 (Entrada):</strong> Pedir ingresos del mes y listar los gastos fijos (arriendo, servicios, comida).</li>
+                <li><strong>Parte 2 (Proceso):</strong> Sumar todos los gastos y restarlos al ingreso total.</li>
+                <li><strong>Parte 3 (Decisión lógica):</strong> Si el saldo es mayor a cero, calcular cuánto va a ahorro; si es negativo, alertar qué gasto recortar.</li>
+                <li><strong>Parte 4 (Salida):</strong> Mostrar el resumen final claro en un recuadro.</li>
+              </ul>
+              <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border-subtle);font-size:0.86rem;color:var(--color-zinc-300);">
+                <strong>Símbolos básicos para dibujarlo en papel:</strong><br/>
+                • <strong>Óvalo:</strong> Inicio / Fin · <strong>Paralelogramo:</strong> Entrada / Salida · <strong>Rectángulo:</strong> Proceso / Cálculo · <strong>Rombo:</strong> Decisión (Sí / No).
+              </div>
+            </div>
+          </article>
+
+          <article class="neo-card card-shadow--purple">
+            <div class="card-cut-header block--purple" aria-hidden="true"><span>&gt;&gt;&gt; recursos_fase1</span></div>
+            <div class="card-body">
+              <h3>Recursos Recomendados de la Fase 1</h3>
+              <p>Material ideal para reforzar lógica computacional sin tocar una sola línea de Python:</p>
+              <ul style="margin:0.85rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.92rem;line-height:1.7;">
+                <li><a href="https://www.csunplugged.org/es/" target="_blank" rel="noopener noreferrer">CS Unplugged – Universidad de Canterbury</a> (actividades con cartas, cuerdas y papel, CC BY-SA 4.0).</li>
+                <li><strong>Libro recomendado:</strong> <em>The Cartoon Guide to Computer Science</em> – Larry Gonick (nociones visuales de algoritmos y computación).</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 AUTOEVALUACIÓN Y HITOS -->
+    <section id="quiz-f1" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Capítulo 1.5 · Verificación</p>
+          <h2>Autoevaluación y Checklist de Fase 1</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="compare-grid">
+          <div class="interactive-panel">
+            <h3 style="margin-bottom:1rem;">Autoevaluación del Capítulo 1</h3>
+
+            <div class="quiz-question" data-answer="b">
+              <h4>1. ¿Qué es el Pensamiento Computacional?</h4>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q1" value="a" /> a) La capacidad de desarmar y reparar una computadora.</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="b" /> b) Una técnica humana para resolver problemas de manera clara y organizada.</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="c" /> c) Memorizar códigos secretos en un teclado.</label>
+              </div>
+            </div>
+
+            <div class="quiz-question" data-answer="b">
+              <h4>2. ¿Por qué se dice que las computadoras "no tienen sentido común"?</h4>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q2" value="a" /> a) Porque son lentas para procesar datos.</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="b" /> b) Porque solo ejecutan exactamente las instrucciones dadas, sin adivinar intenciones.</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="c" /> c) Porque se apagan cuando no hay luz.</label>
+              </div>
+            </div>
+
+            <div class="quiz-question" data-answer="b">
+              <h4>3. ¿Qué nombre recibe un error lógico en un conjunto de instrucciones?</h4>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q3" value="a" /> a) Virus.</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="b" /> b) Bug.</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="c" /> c) Chip.</label>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+              <button type="button" class="btn btn-primary" id="btn-grade-quiz">Verificar respuestas</button>
+              <span id="quiz-score" style="font-family:var(--font-mono);font-size:0.88rem;"></span>
+            </div>
+          </div>
+
+          <!-- Checklist sincronizado con index.html -->
+          <div>
+            <div class="cl-block" id="block-b1">
+              <div class="cl-block-header">
+                <span class="cl-block-title">Hitos de la Fase 1 (Sincronizados con tu Ruta)</span>
+                <span class="cl-block-count" id="count-b1">0 / 5</span>
+              </div>
+              <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b1"></div></div>
+              <ul class="cl-list">
+                <li><label><input type="checkbox" data-milestone-id="f1-m1" /> Comprender qué es un algoritmo y su estructura lógica.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f1-m2" /> Analizar cómo procesa información una computadora.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f1-m3" /> Identificar el modelo secuencial Entrada → Proceso → Salida.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f1-m4" /> Diseñar un algoritmo humano para un proceso cotidiano.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f1-m5" /> Descomponer un problema complejo en subpartes manejables.</label></li>
+              </ul>
+            </div>
+
+            <div class="phase-pager" style="margin-top:1.25rem;">
+              <div>
+                <strong style="display:block;color:var(--color-white);">¿Listo para tu primer código?</strong>
+                <span style="font-size:0.88rem;color:var(--color-zinc-400);">Ya sabes pensar en pasos lógicos. Ahora traduce esas ideas a Python.</span>
+              </div>
+              <div class="phase-pager-links">
+                <a href="index.html" class="btn btn-ghost">← Mapa General</a>
+                <a href="fase-2.html" class="btn btn-primary">Ir a Fase 2 ➔</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="mosaic-strip" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></div>
+    <div class="container footer-inner">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p>© 2026 Python Colombia · Hoja de Ruta Nacional · Fase 1 · Licencia MIT</p>
+        <a href="index.html">Volver al Mapa General</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      // Clasificador E->P->S
+      var btnEps = document.getElementById('btn-check-eps');
+      if (btnEps) {
+        btnEps.addEventListener('click', function () {
+          var v1 = document.getElementById('eps-1').value;
+          var v2 = document.getElementById('eps-2').value;
+          var v3 = document.getElementById('eps-3').value;
+          var fb = document.getElementById('eps-feedback');
+          if (!v1 || !v2 || !v3) { fb.textContent = 'Completa las 3 selecciones primero.'; fb.style.color = '#ffd43b'; return; }
+          if (v1 === 'entrada' && v2 === 'proceso' && v3 === 'salida') {
+            fb.textContent = '¡Exacto! Tarjeta/PIN = Entrada · Validar/restar = Proceso · Billetes = Salida.';
+            fb.style.color = '#2fb350';
+          } else {
+            fb.textContent = 'Revisa el flujo: ¿qué datos ingresan, qué calcula el sistema y qué entrega al final?';
+            fb.style.color = '#e24329';
+          }
+        });
+      }
+
+      // Revelar bugs
+      document.querySelectorAll('.bug-step-btn[data-bug]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var el = document.getElementById(btn.getAttribute('data-bug'));
+          if (!el) return;
+          var show = el.hidden;
+          el.hidden = !show;
+          btn.classList.toggle('is-revealed', show);
+          btn.textContent = show ? 'Ocultar bug' : 'Detectar bug';
+        });
+      });
+
+      // Ordenar algoritmo del café
+      var list = document.getElementById('coffee-order-list');
+      if (list) {
+        list.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-move]');
+          if (!btn) return;
+          var li = btn.closest('.order-item');
+          if (btn.getAttribute('data-move') === 'up' && li.previousElementSibling) {
+            list.insertBefore(li, li.previousElementSibling);
+          } else if (btn.getAttribute('data-move') === 'down' && li.nextElementSibling) {
+            list.insertBefore(li.nextElementSibling, li);
+          }
+        });
+        document.getElementById('btn-check-coffee').addEventListener('click', function () {
+          var seq = Array.from(list.querySelectorAll('.order-item')).map(function (el) { return el.getAttribute('data-step'); }).join(',');
+          var fb = document.getElementById('coffee-feedback');
+          if (seq === '1,2,3,4') {
+            fb.textContent = '¡Secuencia perfecta (1 → 2 → 3 → 4)! Tu café está listo sin bugs.';
+            fb.style.color = '#2fb350';
+          } else {
+            fb.textContent = 'Hay un fallo de secuencia. Recuerda verificar materiales y calentar el agua antes de servir.';
+            fb.style.color = '#e24329';
+          }
+        });
+      }
+
+      // Quiz
+      var btnQuiz = document.getElementById('btn-grade-quiz');
+      if (btnQuiz) {
+        btnQuiz.addEventListener('click', function () {
+          var qs = document.querySelectorAll('.quiz-question');
+          var ok = 0;
+          qs.forEach(function (q) {
+            var ans = q.getAttribute('data-answer');
+            var checked = q.querySelector('input[type="radio"]:checked');
+            q.querySelectorAll('.quiz-option').forEach(function (opt) { opt.classList.remove('is-correct', 'is-wrong'); });
+            if (checked) {
+              var lbl = checked.closest('.quiz-option');
+              if (checked.value === ans) { ok++; lbl.classList.add('is-correct'); }
+              else { lbl.classList.add('is-wrong'); }
+            }
+          });
+          var sc = document.getElementById('quiz-score');
+          sc.textContent = 'Resultado: ' + ok + ' / ' + qs.length + (ok === 3 ? ' ¡Excelente!' : ' — Respuestas correctas: 1:b | 2:b | 3:b');
+          sc.style.color = ok === 3 ? '#2fb350' : '#ffd43b';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

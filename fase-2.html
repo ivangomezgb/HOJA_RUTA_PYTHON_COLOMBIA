@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Fase 2: Primeros Pasos con Python — Python Colombia</title>
+  <meta name="description" content="Traduce tu pensamiento lógico a Python: qué ocurre al ejecutar print('Hola Mundo'), variables, tipos primitivos, input() y Turtle. Python Colombia." />
+  <link rel="icon" type="image/png" href="assets/emblema-python-colombia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="read-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="mosaic-strip" aria-hidden="true">
+      <span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span>
+      <span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span>
+    </div>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Python Colombia — ir al mapa general">
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <span class="brand-subtag">FASE 2 · PRIMEROS PASOS</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Mapa</a>
+        <a href="#puente" class="nav-link">Puente</a>
+        <a href="#holamundo" class="nav-link">Intérprete</a>
+        <a href="#unidades-f2" class="nav-link">Lecciones</a>
+        <a href="#playground" class="nav-link">Playground</a>
+        <a href="#cierre-f2" class="nav-link">Hitos</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#checklist" class="nav-progress-pill" title="Progreso global de la ruta">
+          <span class="nav-progress-label">Hitos</span>
+          <span class="nav-progress-count" id="nav-progress-count">0/30</span>
+          <span class="nav-progress-track" aria-hidden="true"><span class="nav-progress-fill" id="nav-progress-bar"></span></span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="index-drawer" aria-label="Abrir índice">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <span class="menu-toggle-text">Índice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="phase-stepper" aria-label="Navegación entre fases">
+    <div class="container phase-stepper-inner">
+      <a href="index.html" class="stepper-home">Mapa General</a>
+      <a href="fase-1.html" class="stepper-link"><span class="stepper-dot seg-red" aria-hidden="true"></span>Fase 1 · Lógica (Sin código)</a>
+      <a href="fase-2.html" class="stepper-link is-current"><span class="stepper-dot seg-orange" aria-hidden="true"></span>Fase 2 · Primeros Pasos</a>
+      <a href="fase-3.html" class="stepper-link"><span class="stepper-dot seg-yellow" aria-hidden="true"></span>Fase 3 · Visual &amp; py5</a>
+      <a href="fase-4.html" class="stepper-link"><span class="stepper-dot seg-green" aria-hidden="true"></span>Fase 4 · Problemas Reales</a>
+      <a href="fase-5.html" class="stepper-link"><span class="stepper-dot seg-blue" aria-hidden="true"></span>Fase 5 · Python Avanzado</a>
+      <a href="fase-6.html" class="stepper-link"><span class="stepper-dot seg-purple" aria-hidden="true"></span>Fase 6 · Frameworks &amp; Datos</a>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="index-drawer" id="index-drawer" aria-label="Índice de Fase 2" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="drawer-eyebrow">&gt;&gt;&gt; fase_02()</span><span class="drawer-brand">Python Colombia</span></div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Navegación">
+      <ul>
+        <li><a href="index.html" class="drawer-link">← Volver al Mapa General</a></li>
+        <li><a href="#puente" class="drawer-link">El puente desde Fase 1</a></li>
+        <li><a href="#holamundo" class="drawer-link">¿Qué pasa con print()?</a></li>
+        <li><a href="#unidades-f2" class="drawer-link">Lecciones (5 pasos)</a></li>
+        <li><a href="#playground" class="drawer-link">Playground de Práctica</a></li>
+        <li><a href="#cierre-f2" class="drawer-link">Recursos &amp; Hitos</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-progress">
+      <div class="sp-top"><span class="sp-label">Tu progreso general</span><span class="sp-count" id="sp-count">0 / 30</span></div>
+      <div class="sp-bar-wrap"><div class="sp-bar" id="sp-bar"></div></div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="phase-hero phase-hero--orange">
+      <div class="container phase-hero-grid">
+        <div>
+          <p class="section-eyebrow eyebrow--orange">Fase 2 de 6 · Primer Contacto</p>
+          <h1>Primeros Pasos con <span class="text-yellow">Python</span></h1>
+          <p class="hero-desc">
+            Ahora que ya sabes pensar algoritmos sin computador, vas a escribir tus primeros programas de forma sencilla y divertida: traducir <strong>Entrada → Proceso → Salida</strong> a Python real y ver cómo la computadora obedece órdenes con <code>Turtle</code>.
+          </p>
+          <div class="phase-hero-meta">
+            <span class="meta-pill">Duración: <strong>15 Horas</strong></span>
+            <span class="meta-pill">Entorno: <strong>Python 3.12 · Google Colab · Turtle</strong></span>
+            <span class="meta-pill">Libro: <strong>Doma de Serpientes para Niños</strong></span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.5rem;">
+            <a href="materiales/fase2/cuadernos/F2_Primeros_Pasos_Python.ipynb" download class="btn btn-primary">⬇ Cuaderno Fase 2 (.ipynb)</a>
+            <a href="#playground" class="btn btn-outline-green">Probar en Playground</a>
+          </div>
+        </div>
+        <aside class="phase-summary-box">
+          <span class="objective-kicker">Objetivo de la Fase 2</span>
+          <p style="margin-top:0.5rem;color:var(--color-zinc-300);font-size:0.95rem;">
+            Escribir los primeros programas de forma sencilla y divertida, perdiendo el miedo a la consola y visualizando cómo ejecuta instrucciones la máquina.
+          </p>
+          <ul class="phase-toc">
+            <li><a href="#puente"><span>De tu cuaderno (Fase 1) a Python</span><span>→</span></a></li>
+            <li><a href="#holamundo"><span>¿Qué ocurre al ejecutar print("Hola Mundo")?</span><span>→</span></a></li>
+            <li><a href="#unidades-f2"><span>Lecciones: print, variables, input y Turtle</span><span>→</span></a></li>
+            <li><a href="#playground"><span>Playground con 4 retos guiados</span><span>→</span></a></li>
+            <li><a href="#cierre-f2"><span>Recursos y Checklist Fase 2</span><span>→</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EL PUENTE DESDE FASE 1 -->
+    <section id="puente" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--red">Conexión Lógica</p>
+          <h2>De la Fase 1 a tus primeras líneas de Python</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">No estás aprendiendo algo distinto a la Fase 1: solo estás cambiando el idioma español por instrucciones en Python.</p>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>En tu mente / papel (Fase 1)</th>
+                <th>En Python (Fase 2)</th>
+                <th>Ejemplo real</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Entrada:</strong> pedir un dato al usuario</td>
+                <td><code>input("pregunta")</code></td>
+                <td><code>nombre = input("¿Cómo te llamas? ")</code></td>
+              </tr>
+              <tr>
+                <td><strong>Guardar un dato:</strong> caja con etiqueta</td>
+                <td><strong>Variables</strong> y tipos (<code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>)</td>
+                <td><code>total_cuenta = 45000</code></td>
+              </tr>
+              <tr>
+                <td><strong>Proceso:</strong> calcular o transformar</td>
+                <td>Operadores (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>)</td>
+                <td><code>propina = total_cuenta * 0.10</code></td>
+              </tr>
+              <tr>
+                <td><strong>Salida:</strong> mostrar el resultado claro</td>
+                <td><code>print(resultado)</code></td>
+                <td><code>print(f"Propina sugerida: ${propina}")</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFOGRAFÍA INTERACTIVA DE 10 PASOS -->
+    <section id="holamundo" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--orange">Por Dentro del Intérprete</p>
+          <h2>¿Qué ocurre cuando ejecutas <code>print("Hola Mundo")</code>?</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Detrás de una sola línea de código ocurren 10 pasos antes de que veas el texto en pantalla. Haz clic en cada etapa para explorarla:</p>
+        </div>
+
+        <div class="flow-steps" id="hello-flow-steps">
+          <button type="button" class="flow-step-btn is-active" data-step="1"><span class="flow-step-num">PASO 01</span><strong>1. Escribes el código</strong></button>
+          <button type="button" class="flow-step-btn" data-step="2"><span class="flow-step-num">PASO 02</span><strong>2. Inicias la ejecución</strong></button>
+          <button type="button" class="flow-step-btn" data-step="3"><span class="flow-step-num">PASO 03</span><strong>3. Python lee el archivo</strong></button>
+          <button type="button" class="flow-step-btn" data-step="4"><span class="flow-step-num">PASO 04</span><strong>4. Análisis léxico (Tokens)</strong></button>
+          <button type="button" class="flow-step-btn" data-step="5"><span class="flow-step-num">PASO 05</span><strong>5. Análisis sintáctico (Parsing)</strong></button>
+          <button type="button" class="flow-step-btn" data-step="6"><span class="flow-step-num">PASO 06</span><strong>6. Construcción del AST</strong></button>
+          <button type="button" class="flow-step-btn" data-step="7"><span class="flow-step-num">PASO 07</span><strong>7. Compilación a Bytecode</strong></button>
+          <button type="button" class="flow-step-btn" data-step="8"><span class="flow-step-num">PASO 08</span><strong>8. Máquina Virtual (PVM)</strong></button>
+          <button type="button" class="flow-step-btn" data-step="9"><span class="flow-step-num">PASO 09</span><strong>9. Llamada a print()</strong></button>
+          <button type="button" class="flow-step-btn" data-step="10"><span class="flow-step-num">PASO 10</span><strong>10. Salida en pantalla</strong></button>
+        </div>
+
+        <div class="flow-detail-panel" id="hello-flow-detail" aria-live="polite">
+          <span class="lesson-tag" id="hfd-tag">PASO 01 · CÓDIGO FUENTE</span>
+          <h3 id="hfd-title" style="margin-top:0.55rem;">Escribes el código en tu editor</h3>
+          <p id="hfd-desc" style="margin-top:0.4rem;color:var(--color-zinc-300);">
+            Escribes <code>print("Hola Mundo")</code> en VS Code o en una celda de Google Colab y lo guardas como archivo <code>.py</code>. Todavía es texto plano para humanos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LECCIONES EN CICLO DE 5 PASOS -->
+    <section id="unidades-f2" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Metodología Activa</p>
+          <h2>Lecciones Paso a Paso</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="step-cycle-bar">
+          <div class="cycle-pill"><span class="cycle-pill-num">Paso 1</span><strong>Concepto</strong><span>Idea corta sin rodeos</span></div>
+          <div class="cycle-pill"><span class="cycle-pill-num">Paso 2</span><strong>Demostración</strong><span>Código que ya funciona</span></div>
+          <div class="cycle-pill"><span class="cycle-pill-num">Paso 3</span><strong>👀 Observa</strong><span>Qué pasa en cada línea</span></div>
+          <div class="cycle-pill"><span class="cycle-pill-num">Paso 4</span><strong>✏️ Modifica</strong><span>Cambia y rompe a propósito</span></div>
+          <div class="cycle-pill"><span class="cycle-pill-num">Paso 5</span><strong>🎯 Tu turno</strong><span>Reto corto guiado</span></div>
+        </div>
+
+        <!-- Unidad 2.1 -->
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <h3>2.1 Salida con <code>print()</code>, Variables y Tipos Primitivos</h3>
+            <span class="lesson-tag">int · float · str · bool</span>
+          </div>
+          <div class="cycle-blocks">
+            <div class="cycle-box cycle-box--concept">
+              <span class="cycle-label">Concepto</span>
+              <p>Una <strong>variable</strong> es un nombre con el que guardas un valor en memoria para usarlo después. Python distingue 4 tipos básicos: enteros (<code>int</code>), decimales (<code>float</code>), textos entre comillas (<code>str</code>) y booleanos (<code>bool</code>: <code>True</code> / <code>False</code>).</p>
+            </div>
+            <div class="cycle-box cycle-box--demo">
+              <span class="cycle-label">Demostración</span>
+              <pre class="code-block">ciudad = "Tunja"          # str (texto)
+anio = 2026               # int (entero)
+temperatura = 13.5        # float (decimal)
+en_linea = True           # bool (verdadero o falso)
+
+print(f"Hola desde {ciudad}, año {anio}. Clima: {temperatura}°C")
+print(type(temperatura))</pre>
+            </div>
+            <div class="cycle-box cycle-box--observe">
+              <span class="cycle-label">👀 Observa &amp; ✏️ Modifica</span>
+              <p>Si quitas las comillas alrededor de <code>"Tunja"</code>, Python lanzará un <code>NameError</code> porque creerá que buscas otra variable llamada Tunja. Prueba cambiar <code>temperatura</code> en el Playground de abajo.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unidad 2.2 -->
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <h3>2.2 Entrada con <code>input()</code> y Proyecto Guía: Calculadora de Propinas</h3>
+            <span class="lesson-tag">Entrada → Proceso → Salida</span>
+          </div>
+          <div class="cycle-blocks">
+            <div class="cycle-box cycle-box--concept">
+              <span class="cycle-label">Concepto</span>
+              <p><code>input()</code> siempre devuelve un texto (<code>str</code>), incluso si el usuario escribió números. Por eso debes convertirlo con <code>int()</code> o <code>float()</code> antes de hacer operaciones matemáticas; si no, tendrás un <code>TypeError</code>.</p>
+            </div>
+            <div class="cycle-box cycle-box--turn">
+              <span class="cycle-label">🎯 Tu turno — Proyecto Guía de Fase 2</span>
+              <p>Calcula la propina del 10% y el total a pagar de una cuenta de restaurante en pesos colombianos.</p>
+              <details class="solution-fold">
+                <summary>Ver solución comentada (intenta primero en el Playground)</summary>
+                <div class="solution-fold-body">
+                  <pre class="code-block">cuenta = float(input("Valor de la cuenta ($): "))
+porcentaje = 10
+propina = cuenta * (porcentaje / 100)
+total = cuenta + propina
+print(f"Propina ({porcentaje}%): ${propina:,.0f}")
+print(f"Total a pagar: ${total:,.0f}")</pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unidad 2.3 -->
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <h3>2.3 Dibujos con <code>Turtle</code> para visualizar la secuencia</h3>
+            <span class="lesson-tag">Pensamiento secuencial</span>
+          </div>
+          <div class="cycle-blocks">
+            <div class="cycle-box cycle-box--concept">
+              <span class="cycle-label">Concepto</span>
+              <p>Con la librería estándar <code>turtle</code> mueves un lápiz en pantalla orden por orden (<code>forward</code>, <code>right</code>). Es el puente perfecto entre la Fase 1 y la Fase 3: si cambias el orden de dos líneas, el dibujo cambia por completo.</p>
+            </div>
+            <div class="cycle-box cycle-box--demo">
+              <span class="cycle-label">Demostración (para VS Code o Python local)</span>
+              <pre class="code-block">import turtle
+
+lapiz = turtle.Turtle()
+lapiz.color("gold")
+lapiz.forward(100)   # avanza 100 pasos
+lapiz.right(90)      # gira 90 grados
+lapiz.forward(100)
+lapiz.right(90)
+lapiz.forward(100)
+lapiz.right(90)
+lapiz.forward(100)
+turtle.done()</pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unidad 2.4 Operadores y Traceback -->
+        <div class="compare-grid" style="margin-top:1.5rem;">
+          <div class="interactive-panel">
+            <span class="lesson-tag">Operadores Esenciales</span>
+            <h3 style="margin:0.55rem 0 0.85rem;">Aritmética y Comparación en Python</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Operador</th><th>Significado</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                  <tr><td><code>+</code> <code>-</code> <code>*</code> <code>/</code></td><td>Suma, resta, multiplicación, división decimal</td><td><code>10 / 4 → 2.5</code></td></tr>
+                  <tr><td><code>//</code> y <code>%</code></td><td>División entera y resto (módulo)</td><td><code>10 // 3 → 3</code>, <code>10 % 3 → 1</code></td></tr>
+                  <tr><td><code>**</code></td><td>Potencia</td><td><code>2 ** 3 → 8</code></td></tr>
+                  <tr><td><code>==</code> <code>!=</code> <code>&lt;</code> <code>&gt;</code></td><td>Comparar valores (devuelve <code>True</code> o <code>False</code>)</td><td><code>5 == 5 → True</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="interactive-panel">
+            <span class="lesson-tag">Sin miedo al rojo</span>
+            <h3 style="margin:0.55rem 0 0.85rem;">Cómo leer tu primer error (Traceback)</h3>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;margin-bottom:0.75rem;">
+              Cuando Python muestra un error en rojo, <strong>léelo siempre de abajo hacia arriba</strong>:
+            </p>
+            <pre class="code-block">Traceback (most recent call last):
+  File "propinas.py", line 2, in &lt;module&gt;   # 2. Línea exacta
+    total = "50000" + 5000
+TypeError: can only concatenate str to str   # 1. Qué falló</pre>
+            <p style="color:var(--color-zinc-400);font-size:0.86rem;margin-top:0.6rem;">
+              Primero lees la última línea (<code>TypeError</code>), y justo arriba ves el archivo y el número de línea (<code>line 2</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND PYODIDE DE FASE 2 -->
+    <section id="playground" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--blue">Práctica en Vivo</p>
+          <h2>Playground Python — Fase 2</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Carga cualquiera de los 4 ejercicios de esta fase y ejecútalos sin instalar nada.</p>
+        </div>
+
+        <div class="snippet-bar" role="group" aria-label="Ejemplos Fase 2">
+          <span class="snippet-label">Retos Fase 2:</span>
+          <button type="button" class="snippet-chip is-active" data-snippet="hola">1. Hola Mundo</button>
+          <button type="button" class="snippet-chip" data-snippet="tipos">2. Variables y Tipos</button>
+          <button type="button" class="snippet-chip" data-snippet="propinas">3. Calc. Propinas</button>
+          <button type="button" class="snippet-chip" data-snippet="turtle_sim">4. Pasos Turtle (texto)</button>
+        </div>
+
+        <div class="playground-area">
+          <div class="playground-editor">
+            <div class="editor-toolbar">
+              <span class="editor-label">fase2_practica.py</span>
+              <div class="editor-actions">
+                <button type="button" class="run-btn" id="run-btn">Ejecutar (Ctrl+Enter)</button>
+                <button type="button" class="clear-btn" id="clear-btn">Limpiar</button>
+              </div>
+            </div>
+            <textarea id="py-editor" spellcheck="false" aria-label="Editor de código Python Fase 2"></textarea>
+          </div>
+          <div class="playground-output">
+            <div class="output-label">&gt;&gt;&gt; Consola de Resultados</div>
+            <div id="py-output" class="output-content" aria-live="polite"><span class="output-hint">Esperando ejecución...</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECURSOS Y CHECKLIST DE FASE 2 -->
+    <section id="cierre-f2" class="section section--soft reveal">
+      <div class="container">
+        <div class="compare-grid">
+          <article class="neo-card card-shadow--orange">
+            <div class="card-cut-header block--orange" aria-hidden="true"><span>&gt;&gt;&gt; bibliografia_fase2</span></div>
+            <div class="card-body">
+              <h3>Recursos Recomendados de Fase 2</h3>
+              <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.94rem;line-height:1.8;">
+                <li><strong>Libro recomendado:</strong> <em>Doma de Serpientes para Niños</em> – Jason R. Briggs.</li>
+                <li><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener noreferrer">Tutorial Oficial de Python 3 en Español</a> (secciones 1 a 3).</li>
+                <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab</a> para ejecutar cuadernos en el navegador.</li>
+              </ul>
+            </div>
+          </article>
+
+          <div>
+            <div class="cl-block" id="block-b2">
+              <div class="cl-block-header">
+                <span class="cl-block-title">Hitos de la Fase 2 (Sincronizados)</span>
+                <span class="cl-block-count" id="count-b2">0 / 5</span>
+              </div>
+              <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b2"></div></div>
+              <ul class="cl-list">
+                <li><label><input type="checkbox" data-milestone-id="f2-m1" /> Configurar instalación de Python y entorno de ejecución.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f2-m2" /> Escribir la función <code>print()</code> y el clásico "Hola Mundo".</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f2-m3" /> Declarar variables y diferenciar tipos de datos primitivos.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f2-m4" /> Capturar datos interactivos de usuario con <code>input()</code>.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f2-m5" /> Realizar dibujos y trazos iniciales usando Turtle.</label></li>
+              </ul>
+            </div>
+
+            <div class="phase-pager" style="margin-top:1.25rem;">
+              <div>
+                <strong style="display:block;color:var(--color-white);">Siguiente salto: Ver el código en pantalla</strong>
+                <span style="font-size:0.88rem;color:var(--color-zinc-400);">En la Fase 3 usarás <code>if</code>, bucles y funciones para dibujar y animar.</span>
+              </div>
+              <div class="phase-pager-links">
+                <a href="fase-1.html" class="btn btn-ghost">← Fase 1</a>
+                <a href="fase-3.html" class="btn btn-primary">Ir a Fase 3 ➔</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="mosaic-strip" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></div>
+    <div class="container footer-inner">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p>© 2026 Python Colombia · Hoja de Ruta Nacional · Fase 2 · Licencia MIT</p>
+        <a href="index.html">Volver al Mapa General</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.PAGE_SNIPPETS = {
+      hola: "# Paso 1: Tu primer programa\nprint('¡Hola Mundo desde Python Colombia!')\nprint('Línea 1: Entrada -> Línea 2: Proceso -> Línea 3: Salida')",
+      tipos: "# Paso 2: Variables y los 4 tipos primitivos\nnombre = 'Sofía'     # str\nedad = 22            # int\npromedio = 4.65      # float\nactivo = True        # bool\nprint(nombre, type(nombre))\nprint(edad, type(edad))\nprint(promedio, type(promedio))\nprint(activo, type(activo))",
+      propinas: "# Proyecto Guía Fase 2: Calculadora de propinas y conversión\ncuenta = 65000\npropina = cuenta * 0.10\ntotal = cuenta + propina\ntasa_usd = 4150\nprint(f'Cuenta: ${cuenta:,.0f} COP')\nprint(f'Propina (10%): ${propina:,.0f} COP')\nprint(f'Total a pagar: ${total:,.0f} COP (~{total / tasa_usd:.2f} USD)')",
+      turtle_sim: "# Simulación de pasos secuenciales de Turtle en consola\nx, y = 0, 0\npasos = [('Avanzar 100', 100, 0), ('Girar 90° y avanzar 100', 0, 100), ('Girar 90° y volver', -100, 0)]\nfor accion, dx, dy in pasos:\n    x += dx\n    y += dy\n    print(f'{accion} -> Posición actual: ({x}, {y})')"
+    };
+  </script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var STEPS = {
+        '1': { tag: 'PASO 01 · CÓDIGO FUENTE', title: '1. Escribes el código en tu editor', desc: 'Escribes print("Hola Mundo") en VS Code o en una celda de Google Colab y lo guardas en un archivo .py.' },
+        '2': { tag: 'PASO 02 · EJECUCIÓN', title: '2. Inicias la ejecución', desc: 'Presionas Run o ejecutas python archivo.py desde la terminal. Se inicia el intérprete de Python.' },
+        '3': { tag: 'PASO 03 · LECTURA', title: '3. Python lee el archivo', desc: 'El intérprete abre el archivo y lee su contenido carácter por carácter.' },
+        '4': { tag: 'PASO 04 · ANÁLISIS LÉXICO', title: '4. Tokenización', desc: 'El código fuente se divide en tokens: palabra clave/identificador (print), paréntesis "(" y ")", y cadena ("Hola Mundo").' },
+        '5': { tag: 'PASO 05 · ANÁLISIS SINTÁCTICO', title: '5. Parsing (Verificación gramatical)', desc: 'El parser verifica que los paréntesis y comillas estén bien cerrados según la gramática de Python. Si falta algo, aquí aparece SyntaxError.' },
+        '6': { tag: 'PASO 06 · AST', title: '6. Construcción del Árbol de Sintaxis Abstracta (AST)', desc: 'Python organiza los tokens en una estructura jerárquica en forma de árbol que representa la intención de tu instrucción.' },
+        '7': { tag: 'PASO 07 · COMPILACIÓN', title: '7. Compilación a Bytecode (.pyc)', desc: 'El AST se traduce a bytecode (instrucciones intermedias optimizadas) para que la Máquina Virtual de Python pueda ejecutarlo.' },
+        '8': { tag: 'PASO 08 · PVM', title: '8. Ejecución en la Máquina Virtual de Python (PVM)', desc: 'La PVM recorre el bytecode en su ciclo fetch-decode-execute y ejecuta las instrucciones paso a paso.' },
+        '9': { tag: 'PASO 09 · FUNCIÓN INTEGRADA', title: '9. Llamada a la función print()', desc: 'La PVM invoca a la función integrada print(), convierte el argumento a texto si hace falta, añade un salto de línea \\n y lo envía a la salida estándar (stdout).' },
+        '10': { tag: 'PASO 10 · RESULTADO FINAL', title: '10. Se muestra en pantalla', desc: 'El sistema operativo recibe los datos de stdout y los dibuja en tu consola o navegador para que puedas leerlos.' }
+      };
+      var btns = document.querySelectorAll('#hello-flow-steps .flow-step-btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var d = STEPS[btn.getAttribute('data-step')];
+          if (!d) return;
+          btns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          document.getElementById('hfd-tag').textContent = d.tag;
+          document.getElementById('hfd-title').textContent = d.title;
+          document.getElementById('hfd-desc').textContent = d.desc;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
