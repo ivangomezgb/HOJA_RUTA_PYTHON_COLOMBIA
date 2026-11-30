@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Fase 6: Ecosistema de Frameworks y Rutas de Datos e IA — Python Colombia</title>
+  <meta name="description" content="Cómo trabajar con distintos frameworks en Python según tu nivel y meta: Perfiles de Datos 2026 (Científico, Ingeniero, Analista), IA/Visión, APIs y Apps. Python Colombia." />
+  <link rel="icon" type="image/png" href="assets/emblema-python-colombia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="read-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="mosaic-strip" aria-hidden="true">
+      <span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span>
+      <span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span>
+    </div>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Python Colombia — ir al mapa general">
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <span class="brand-subtag">FASE 6 · FRAMEWORKS &amp; DATOS</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Mapa</a>
+        <a href="#como-elegir" class="nav-link">Orientador</a>
+        <a href="#datos-2026" class="nav-link">Datos</a>
+        <a href="#ia-vision" class="nav-link">IA</a>
+        <a href="#web-apps" class="nav-link">Frameworks</a>
+        <a href="#cierre-f6" class="nav-link">Hitos</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#checklist" class="nav-progress-pill" title="Progreso global">
+          <span class="nav-progress-label">Hitos</span>
+          <span class="nav-progress-count" id="nav-progress-count">0/30</span>
+          <span class="nav-progress-track" aria-hidden="true"><span class="nav-progress-fill" id="nav-progress-bar"></span></span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="index-drawer" aria-label="Abrir índice">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <span class="menu-toggle-text">Índice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="phase-stepper" aria-label="Navegación entre fases">
+    <div class="container phase-stepper-inner">
+      <a href="index.html" class="stepper-home">Mapa General</a>
+      <a href="fase-1.html" class="stepper-link"><span class="stepper-dot seg-red" aria-hidden="true"></span>Fase 1 · Lógica (Sin código)</a>
+      <a href="fase-2.html" class="stepper-link"><span class="stepper-dot seg-orange" aria-hidden="true"></span>Fase 2 · Primeros Pasos</a>
+      <a href="fase-3.html" class="stepper-link"><span class="stepper-dot seg-yellow" aria-hidden="true"></span>Fase 3 · Visual &amp; py5</a>
+      <a href="fase-4.html" class="stepper-link"><span class="stepper-dot seg-green" aria-hidden="true"></span>Fase 4 · Problemas Reales</a>
+      <a href="fase-5.html" class="stepper-link"><span class="stepper-dot seg-blue" aria-hidden="true"></span>Fase 5 · Python Avanzado</a>
+      <a href="fase-6.html" class="stepper-link is-current"><span class="stepper-dot seg-purple" aria-hidden="true"></span>Fase 6 · Frameworks &amp; Datos</a>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="index-drawer" id="index-drawer" aria-label="Índice de Fase 6" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="drawer-eyebrow">&gt;&gt;&gt; fase_06()</span><span class="drawer-brand">Python Colombia</span></div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Navegación">
+      <ul>
+        <li><a href="index.html" class="drawer-link">← Volver al Mapa General</a></li>
+        <li><a href="#como-elegir" class="drawer-link">Cómo trabajar con Frameworks</a></li>
+        <li><a href="#datos-2026" class="drawer-link">Perfiles de Datos 2026</a></li>
+        <li><a href="#ia-vision" class="drawer-link">IA, Deep Learning &amp; Videos</a></li>
+        <li><a href="#web-apps" class="drawer-link">Frameworks Web, APIs y Apps</a></li>
+        <li><a href="#cierre-f6" class="drawer-link">Hitos Fase 6</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-progress">
+      <div class="sp-top"><span class="sp-label">Tu progreso general</span><span class="sp-count" id="sp-count">0 / 30</span></div>
+      <div class="sp-bar-wrap"><div class="sp-bar" id="sp-bar"></div></div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="phase-hero phase-hero--purple">
+      <div class="container phase-hero-grid">
+        <div>
+          <p class="section-eyebrow eyebrow--purple">Fase 6 de 6 · Especialización e Industria</p>
+          <h1>Ecosistema de <span class="text-yellow">Frameworks</span> y Rutas de Datos e IA</h1>
+          <p class="hero-desc">
+            Una vez tienes bases sólidas de principiante a avanzado en Python puro (Fases 1–5), puedes trabajar con <strong>cualquier framework</strong> de la industria. Aquí tienes el mapa completo para elegir tu perfil profesional —incluyendo la <strong>Hoja de Ruta para Perfiles de Datos 2026</strong>, IA/Visión y frameworks de APIs y Apps.
+          </p>
+          <div class="phase-hero-meta">
+            <span class="meta-pill">Duración: <strong>40 Horas</strong></span>
+            <span class="meta-pill">Perfiles: <strong>Datos 2026 · IA · APIs · Automatización</strong></span>
+            <span class="meta-pill">Nivel: <strong>De Intermedio a Industria</strong></span>
+          </div>
+        </div>
+        <aside class="phase-summary-box">
+          <span class="objective-kicker">Regla para dominar Frameworks</span>
+          <p style="margin-top:0.5rem;color:var(--color-zinc-300);font-size:0.94rem;">
+            No intentes aprender todos los frameworks a la vez. Elige <strong>una ruta según el problema que quieres resolver</strong>: todos usan las mismas funciones, diccionarios, clases y entornos <code>venv</code> de Python.
+          </p>
+          <ul class="phase-toc">
+            <li><a href="#como-elegir"><span>Orientador: ¿Qué framework me conviene?</span><span>→</span></a></li>
+            <li><a href="#datos-2026"><span>Perfiles de Datos 2026 (DS / DE / DA)</span><span>→</span></a></li>
+            <li><a href="#ia-vision"><span>IA, Deep Learning y Visión (Videos)</span><span>→</span></a></li>
+            <li><a href="#web-apps"><span>APIs, Web, Dashboards y CLI</span><span>→</span></a></li>
+            <li><a href="#cierre-f6"><span>Checklist Final de la Ruta</span><span>→</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ORIENTADOR INTERACTIVO DE FRAMEWORKS -->
+    <section id="como-elegir" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">De Python Puro a Frameworks</p>
+          <h2>¿Cómo trabajar con distintos Frameworks según tu meta?</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="interactive-panel">
+          <span class="lesson-tag">Selector de Ruta Profesional</span>
+          <h3 style="margin-top:0.65rem;">Elige qué te gustaría construir y mira qué stack de Python usar:</h3>
+          <div class="tab-bar" style="margin-top:1rem;" id="fw-selector">
+            <button type="button" class="tab-btn is-active" data-fw="analisis">Analizar datos y tableros</button>
+            <button type="button" class="tab-btn" data-fw="ml">Modelos predictivos e IA</button>
+            <button type="button" class="tab-btn" data-fw="pipelines">Infraestructura y pipelines ETL</button>
+            <button type="button" class="tab-btn" data-fw="apis">Crear APIs rápidas y backends</button>
+            <button type="button" class="tab-btn" data-fw="apps">Dashboards en Python o automatización</button>
+          </div>
+          <div id="fw-result" class="cycle-box cycle-box--demo" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOJA DE RUTA PARA PERFILES DE DATOS 2026 -->
+    <section id="datos-2026" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Hoja de Ruta para Perfiles de Datos 2026</p>
+          <h2>Tres Especialidades de Datos con Python</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">
+            En el ecosistema de datos conviven perfiles diferenciados diseñados incluso para principiantes que están cambiando de carrera. Selecciona cada perfil para ver sus pasos de aprendizaje, autoevaluación y recursos:
+          </p>
+        </div>
+
+        <div data-tab-group>
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn is-active" data-tab="ds" role="tab" aria-selected="true">1. Científico de Datos</button>
+            <button type="button" class="tab-btn" data-tab="de" role="tab" aria-selected="false">2. Ingeniero de Datos</button>
+            <button type="button" class="tab-btn" data-tab="da" role="tab" aria-selected="false">3. Analista de Datos y BI</button>
+          </div>
+
+          <!-- CIENTÍFICO DE DATOS -->
+          <div data-tab-panel="ds">
+            <article class="lesson-card">
+              <div class="lesson-head"><h3>Científico de Datos (Data Scientist)</h3><span class="lesson-tag">Python · SQL · Estadística · ML</span></div>
+              <p style="color:var(--color-zinc-300);font-size:0.94rem;margin-bottom:1rem;">
+                Analiza grandes volúmenes de datos para extraer tendencias, construir modelos predictivos y comunicar conocimiento accionable a equipos no técnicos.
+              </p>
+              <div class="table-responsive" style="margin-bottom:1.25rem;">
+                <table class="data-table">
+                  <thead><tr><th>Paso</th><th>Competencia y Herramientas</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td><strong>Fundamentos de Python:</strong> sintaxis, listas, diccionarios, control de flujo y funciones (Fases 1–4).</td></tr>
+                    <tr><td>2</td><td><strong>Matemáticas y Estadística:</strong> álgebra, cálculo básico, media, varianza, correlación, pruebas de hipótesis y regresión lineal.</td></tr>
+                    <tr><td>3</td><td><strong>Manipulación con Pandas y NumPy:</strong> cargar, limpiar y transformar datos usando DataFrames y cálculos vectorizados.</td></tr>
+                    <tr><td>4</td><td><strong>Análisis Exploratorio (EDA):</strong> gráficos descriptivos con <code>Matplotlib</code> y <code>Seaborn</code>; limpieza de valores nulos y <em>outliers</em>.</td></tr>
+                    <tr><td>5</td><td><strong>Visualización Avanzada:</strong> dashboards claros (Power BI o Tableau) para compartir <em>insights</em>.</td></tr>
+                    <tr><td>6</td><td><strong>Machine Learning Básico:</strong> regresión, clasificación y clustering con <code>scikit-learn</code>; evaluación con <em>cross-validation</em>.</td></tr>
+                    <tr><td>7</td><td><strong>Machine Learning Avanzado:</strong> redes neuronales y Deep Learning con <code>TensorFlow</code> o <code>PyTorch</code> e ingeniería de características.</td></tr>
+                    <tr><td>8</td><td><strong>Herramientas y Portafolio:</strong> Git, <code>conda</code>/<code>pip</code>, Colab/Jupyter y competiciones o datasets reales en <strong>Kaggle</strong>.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="compare-grid">
+                <div class="interactive-panel">
+                  <h4>Preguntas de Autoevaluación</h4>
+                  <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                    <li>¿Qué hace un Data Scientist en una empresa?</li>
+                    <li>¿Qué lenguajes y librerías son esenciales para este perfil?</li>
+                    <li>¿En qué consiste el análisis exploratorio de datos (EDA)?</li>
+                    <li>¿Cómo validas la calidad de un modelo predictivo?</li>
+                  </ul>
+                </div>
+                <div class="interactive-panel">
+                  <h4>Recursos Recomendados (Data Science)</h4>
+                  <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                    <li><strong>Libros y Docs:</strong> <a href="https://jakevdp.github.io/PythonDataScienceHandbook/" target="_blank" rel="noopener noreferrer"><em>Python Data Science Handbook</em> (gratis)</a> · <a href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener noreferrer">Pandas</a> · <a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener noreferrer">Scikit-learn</a> · <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer">PyTorch</a>.</li>
+                    <li><strong>Práctica:</strong> <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Kaggle Learn</a> · <a href="https://www.learnpython.org/es/" target="_blank" rel="noopener noreferrer">learnpython.org</a> · <a href="https://learn.microsoft.com/es-es/training/paths/beginner-python/" target="_blank" rel="noopener noreferrer">Microsoft Learn Python</a>.</li>
+                    <li><strong>Canales:</strong> MoureDev, HolaMundo, Fernando Pérez, Data Hacks y Corey Schafer.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- INGENIERO DE DATOS -->
+          <div data-tab-panel="de" hidden>
+            <article class="lesson-card">
+              <div class="lesson-head"><h3>Ingeniero de Datos (Data Engineer)</h3><span class="lesson-tag">ETL · SQL/NoSQL · Spark · Airflow · Cloud</span></div>
+              <p style="color:var(--color-zinc-300);font-size:0.94rem;margin-bottom:1rem;">
+                Es el arquitecto del ecosistema de datos: diseña pipelines ETL, modela bases de datos y asegura que la información sea accesible, limpia y escalable.
+              </p>
+              <div class="table-responsive" style="margin-bottom:1.25rem;">
+                <table class="data-table">
+                  <thead><tr><th>Paso</th><th>Competencia y Herramientas</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td><strong>Python y SQL avanzados:</strong> consultas complejas, <code>JOIN</code>s, transacciones y esquemas relacionales.</td></tr>
+                    <tr><td>2</td><td><strong>Diseño de Bases de Datos:</strong> modelado entidad-relación, esquemas <em>Star/Snowflake</em> y SQL (PostgreSQL) vs. NoSQL (MongoDB).</td></tr>
+                    <tr><td>3</td><td><strong>ETL y Manipulación:</strong> extracción y limpieza automatizada con Python (<code>pandas</code>, <code>petl</code>), APIs y validación de metadatos/rangos.</td></tr>
+                    <tr><td>4</td><td><strong>Procesamiento por Lotes:</strong> ecosistemas Hadoop (HDFS) y <code>PySpark</code> (practicable en Databricks Community o Colab).</td></tr>
+                    <tr><td>5</td><td><strong>Orquestación de Pipelines:</strong> programación y monitoreo de flujos DAG en <strong>Apache Airflow</strong>.</td></tr>
+                    <tr><td>6</td><td><strong>Streaming y Mensajería:</strong> flujos en tiempo real con <strong>Kafka</strong> o <strong>RabbitMQ</strong>.</td></tr>
+                    <tr><td>7</td><td><strong>Cloud y Contenedores:</strong> AWS (S3, Lambda, Redshift), GCP (BigQuery, Dataflow) o Azure + <strong>Docker</strong>.</td></tr>
+                    <tr><td>8</td><td><strong>Seguridad y Calidad del Dato:</strong> gobernanza, formatos eficientes (<code>JSON</code>, <code>Parquet</code>), permisos y pruebas de calidad.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="compare-grid">
+                <div class="interactive-panel">
+                  <h4>Preguntas de Autoevaluación</h4>
+                  <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                    <li>¿Qué es un pipeline ETL y para qué sirve?</li>
+                    <li>Nombra al menos dos tecnologías clave para ingeniería de datos.</li>
+                    <li>¿Por qué es importante la calidad del dato y cómo se valida?</li>
+                    <li>¿Cómo se diferencian las bases de datos SQL y NoSQL?</li>
+                  </ul>
+                </div>
+                <div class="interactive-panel">
+                  <h4>Recursos Recomendados (Data Engineering)</h4>
+                  <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                    <li><strong>Documentación oficial:</strong> <a href="https://spark.apache.org/docs/latest/api/python/" target="_blank" rel="noopener noreferrer">PySpark</a> · <a href="https://airflow.apache.org/docs/" target="_blank" rel="noopener noreferrer">Apache Airflow</a> · <a href="https://kafka.apache.org/documentation/" target="_blank" rel="noopener noreferrer">Apache Kafka</a> · <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL</a> · <a href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer">Docker</a>.</li>
+                    <li><strong>Libros:</strong> <em>Designing Data-Intensive Applications</em> (Martin Kleppmann) · <em>Fundamentos de Data Engineering</em> (Radeke).</li>
+                    <li><strong>Canales y Cursos:</strong> Data Engineer One, <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">freeCodeCamp</a>, Google Cloud Data Engineer.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- ANALISTA DE DATOS Y BI -->
+          <div data-tab-panel="da" hidden>
+            <article class="lesson-card">
+              <div class="lesson-head"><h3>Analista de Datos y Business Intelligence (BI)</h3><span class="lesson-tag">SQL · Pandas · Power BI / Tableau · Storytelling</span></div>
+              <p style="color:var(--color-zinc-300);font-size:0.94rem;margin-bottom:1rem;">
+                Extrae, depura e interpreta información para construir reportes y dashboards interactivos (KPIs) que aceleran la toma de decisiones de negocio.
+              </p>
+              <div class="table-responsive" style="margin-bottom:1.25rem;">
+                <table class="data-table">
+                  <thead><tr><th>Paso</th><th>Competencia y Herramientas</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td><strong>Herramientas Iniciales:</strong> Excel avanzado (tablas dinámicas, gráficos), Python básico y SQL (<code>SELECT</code>, <code>JOIN</code>, <code>GROUP BY</code>).</td></tr>
+                    <tr><td>2</td><td><strong>Limpieza y EDA con Python:</strong> filtrar y combinar tablas con <code>Pandas</code>; histogramas, tablas cruzadas, media y mediana.</td></tr>
+                    <tr><td>3</td><td><strong>Visualización de Datos:</strong> gráficos claros en Python (<code>Matplotlib</code>, <code>Seaborn</code>) y tableros en Power BI o Tableau.</td></tr>
+                    <tr><td>4</td><td><strong>Estadística Aplicada:</strong> probabilidad, regresión lineal simple, correlación, tests de hipótesis y detección de sesgos.</td></tr>
+                    <tr><td>5</td><td><strong>Herramientas de BI:</strong> Power BI conectado a consultas SQL, modelado de tablas y medidas en <strong>DAX</strong> con casos reales.</td></tr>
+                    <tr><td>6</td><td><strong>Comunicación (Storytelling):</strong> presentar hallazgos en lenguaje claro para públicos no técnicos.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="compare-grid">
+                <div class="interactive-panel">
+                  <h4>Preguntas de Autoevaluación</h4>
+                  <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                    <li>¿Qué etapas incluye el análisis exploratorio de datos (EDA)?</li>
+                    <li>¿Qué lenguaje de consulta se usa comúnmente para bases de datos?</li>
+                    <li>Nombra dos herramientas de visualización de datos.</li>
+                    <li>¿Para qué sirve una tabla dinámica en Excel o Power BI?</li>
+                  </ul>
+                </div>
+                <div class="interactive-panel">
+                  <h4>Recursos Recomendados (Data Analyst &amp; BI)</h4>
+                  <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                    <li><strong>Documentación y Cursos:</strong> <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Kaggle Learn (Pandas)</a> · <a href="https://learn.microsoft.com/es-es/power-bi/" target="_blank" rel="noopener noreferrer">Microsoft Learn Power BI</a> · <a href="https://matplotlib.org/stable/tutorials/index.html" target="_blank" rel="noopener noreferrer">Matplotlib</a> · <a href="https://seaborn.pydata.org/tutorial.html" target="_blank" rel="noopener noreferrer">Seaborn</a>.</li>
+                    <li><strong>Libros:</strong> <em>Python for Data Analysis</em> (Wes McKinney) · <em>Storytelling con Data</em> (Cole Nussbaumer Knaflic).</li>
+                    <li><strong>Canales en español:</strong> Cursoteca (SQL y Power BI), Fernando Pérez (Python) y Gilbert Soriano.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IA, DEEP LEARNING, COMPUTER VISION Y VIDEOS -->
+    <section id="ia-vision" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--orange">Clases Audiovisuales</p>
+          <h2>Inteligencia Artificial, Deep Learning y Visión Computacional</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Explora las bibliotecas abiertas de IA con Python (<code>PyTorch</code>, <code>TensorFlow</code>, <code>OpenCV</code>) junto a las clases grabadas de la comunidad.</p>
+        </div>
+
+        <div class="videos-grid">
+          <article class="video-card">
+            <div class="video-bar"><span class="video-tag">CLASE 01</span><span class="video-mode">IA · Deep Learning</span></div>
+            <div class="video-container">
+              <video controls preload="metadata" aria-label="Vídeo de Fundamentos de Deep Learning">
+                <source src="short-tema2-final.mp4" type="video/mp4" />
+                <track kind="captions" src="subtitulos-clase1-dl.vtt" srclang="es" label="Español" default />
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
+            </div>
+            <div class="video-info">
+              <h3>Fundamentos de Deep Learning</h3>
+              <p>Introducción conceptual aplicada a redes neuronales, visión computacional y modelos base en Python.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-bar"><span class="video-tag">CLASE 02</span><span class="video-mode">OpenCV · Visión</span></div>
+            <div class="video-container">
+              <video controls preload="metadata" aria-label="Vídeo de Fundamentos de Computer Vision">
+                <source src="short-tema3-final.mp4" type="video/mp4" />
+                <track kind="captions" src="subtitulos-clase2-cv.vtt" srclang="es" label="Español" default />
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
+            </div>
+            <div class="video-info">
+              <h3>Fundamentos de Computer Vision</h3>
+              <p>Procesamiento de imágenes, matrices con NumPy y reconocimiento de patrones utilizando Python y OpenCV.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANORAMA DE FRAMEWORKS PARA WEB, APIS Y APPS -->
+    <section id="web-apps" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--purple">Panorama del Ecosistema Python</p>
+          <h2>Frameworks para APIs, Web, Dashboards y Automatización</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Con tu nivel de Python puedes trabajar con cualquiera de estos frameworks. Nota cómo todos se basan en funciones, decoradores, tipos y diccionarios que ya dominas:</p>
+        </div>
+
+        <div class="cards-grid cards-grid--2" style="margin-bottom:1.5rem;">
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>FastAPI — APIs REST modernas y rápidas</h3><span class="lesson-tag">Web / Microservicios</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Ideal para exponer modelos de Datos/IA o backends modernos con tipado de Python y documentación automática OpenAPI.</p>
+            <pre class="code-block">from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/saludo/{nombre}")
+def saludar(nombre: str):
+    return {"mensaje": f"Hola {nombre} desde Python Colombia"}</pre>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Flask — Microframework flexible y ligero</h3><span class="lesson-tag">Web Ligero</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Perfecto para servicios pequeños, prototipos rápidos o cuando quieres armar cada pieza de tu arquitectura a medida.</p>
+            <pre class="code-block">from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route("/estado")
+def estado():
+    return jsonify({"estado": "activo", "fase": 6})</pre>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Streamlit — Dashboards de Datos e IA en Python puro</h3><span class="lesson-tag">Apps de Datos</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Convierte tus scripts de análisis o modelos de Machine Learning en aplicaciones web interactivas sin escribir HTML/JS.</p>
+            <pre class="code-block">import streamlit as st
+import pandas as pd
+
+st.title("Panel Cuentas Claras")
+df = pd.read_csv("datos/gastos_2026-01.csv")
+st.bar_chart(df.groupby("categoria")["monto"].sum())</pre>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Django, Typer y Playwright — Según la escala</h3><span class="lesson-tag">Fullstack · CLI · Browser</span></div>
+            <ul style="margin:0.4rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.75;">
+              <li><strong>Django:</strong> útil si algún día necesitas un sistema web empresarial grande con panel de administración y ORM incluido.</li>
+              <li><strong>Typer / Click:</strong> para convertir tus scripts de Fase 4 en herramientas de línea de comandos profesionales.</li>
+              <li><strong>Playwright / Selenium:</strong> para automatizar pruebas o tareas repetitivas dentro de navegadores web reales.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- PLAYGROUND PYODIDE DE PERFILES DE DATOS -->
+        <div style="margin-top:2rem;">
+          <h3 style="margin-bottom:0.75rem;">Laboratorio en Vivo — Prototipos de los 3 Perfiles de Datos</h3>
+          <div class="snippet-bar" role="group" aria-label="Laboratorios Fase 6">
+            <span class="snippet-label">Perfiles:</span>
+            <button type="button" class="snippet-chip is-active" data-snippet="da_eda">1. Analista: EDA</button>
+            <button type="button" class="snippet-chip" data-snippet="de_etl">2. Ingeniero: ETL</button>
+            <button type="button" class="snippet-chip" data-snippet="ds_reg">3. Científico: Regresión</button>
+          </div>
+          <div class="playground-area">
+            <div class="playground-editor">
+              <div class="editor-toolbar">
+                <span class="editor-label">fase6_datos.py</span>
+                <div class="editor-actions">
+                  <button type="button" class="run-btn" id="run-btn">Ejecutar (Ctrl+Enter)</button>
+                  <button type="button" class="clear-btn" id="clear-btn">Limpiar</button>
+                </div>
+              </div>
+              <textarea id="py-editor" spellcheck="false" aria-label="Editor de código Python Fase 6"></textarea>
+            </div>
+            <div class="playground-output">
+              <div class="output-label">&gt;&gt;&gt; Consola de Resultados</div>
+              <div id="py-output" class="output-content" aria-live="polite"><span class="output-hint">Esperando ejecución...</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HITOS FASE 6 -->
+    <section id="cierre-f6" class="section section--soft reveal">
+      <div class="container">
+        <div class="compare-grid">
+          <div class="cl-block" id="block-b6">
+            <div class="cl-block-header">
+              <span class="cl-block-title">Hitos de la Fase 6 (Sincronizados)</span>
+              <span class="cl-block-count" id="count-b6">0 / 5</span>
+            </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b6"></div></div>
+            <ul class="cl-list">
+              <li><label><input type="checkbox" data-milestone-id="f6-m1" /> Diferenciar perfiles de Datos 2026 (Científico, Ingeniero, Analista).</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m2" /> Explorar análisis de datos con Pandas, NumPy y visualización.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m3" /> Comprender fundamentos de Machine Learning, Deep Learning y OpenCV.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m4" /> Comparar frameworks web y de APIs en Python (FastAPI, Flask, Django).</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m5" /> Elegir un framework según proyecto y desplegar en GitHub.</label></li>
+            </ul>
+          </div>
+
+          <div class="phase-pager">
+            <div>
+              <strong style="display:block;color:var(--color-white);">¡Felicitaciones por completar la Hoja de Ruta!</strong>
+              <span style="font-size:0.88rem;color:var(--color-zinc-400);">Revisa tu progreso total en la portada o practica libremente en el Playground.</span>
+            </div>
+            <div class="phase-pager-links">
+              <a href="fase-5.html" class="btn btn-ghost">← Fase 5</a>
+              <a href="index.html#checklist" class="btn btn-primary">Ver Progreso Total ➔</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="mosaic-strip" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></div>
+    <div class="container footer-inner">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p>© 2026 Python Colombia · Hoja de Ruta Nacional · Fase 6 · Licencia MIT</p>
+        <a href="index.html">Volver al Mapa General</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.PAGE_SNIPPETS = {
+      da_eda: "# Analista de Datos: Limpieza rápida y métricas EDA sin librerías pesadas\nimport statistics\nventas = [120000, 150000, 95000, 310000, 145000, 130000]\nprint('Registros:', len(ventas))\nprint('Media:', round(statistics.mean(ventas), 2))\nprint('Mediana:', statistics.median(ventas))\nprint('Máximo / Mínimo:', max(ventas), '/', min(ventas))",
+      de_etl: "# Ingeniero de Datos: Mini Pipeline Extract -> Transform -> Load\ncrudos = [{'id': '1', 'ciudad': ' bogotá ', 'monto': '50000'}, {'id': '2', 'ciudad': 'CALI', 'monto': 'abc'}]\nlimpios, errores = [], []\nfor fila in crudos:\n    try:\n        limpios.append({'id': int(fila['id']), 'ciudad': fila['ciudad'].strip().title(), 'monto': int(fila['monto'])})\n    except ValueError:\n        errores.append(fila)\nprint('Cargados a bodega:', limpios)\nprint('Cuarentena calidad:', errores)",
+      ds_reg: "# Científico de Datos: Regresión lineal simple (y = m*x + b)\nhoras = [1, 2, 3, 4, 5]\npuntaje = [52, 61, 69, 80, 88]\nmx, my = sum(horas)/len(horas), sum(puntaje)/len(puntaje)\nm = sum((x - mx)*(y - my) for x, y in zip(horas, puntaje)) / sum((x - mx)**2 for x in horas)\nb = my - m * mx\nprint(f'Modelo: puntaje = {m:.2f} * horas + {b:.2f}')\nprint(f'Predicción para 6 horas: {m*6 + b:.1f} pts')"
+    };
+  </script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var MAP = {
+        analisis: '<strong>Perfil sugerido: Analista de Datos / BI.</strong> Empieza con <code>Pandas</code> + <code>Matplotlib</code> / <code>Seaborn</code> + SQL + Power BI o Tableau. Revisa la pestaña 3 de Datos 2026 abajo.',
+        ml: '<strong>Perfil sugerido: Científico de Datos / IA.</strong> Domina <code>NumPy</code> y <code>Pandas</code>, pasa a <code>scikit-learn</code> (ML clásico) y luego a <code>PyTorch</code>, <code>TensorFlow</code> o <code>OpenCV</code>.',
+        pipelines: '<strong>Perfil sugerido: Ingeniero de Datos.</strong> Combina Python + SQL avanzado con <code>PySpark</code>, <code>Apache Airflow</code>, <code>Kafka</code>, bases PostgreSQL/MongoDB y <code>Docker</code>.',
+        apis: '<strong>Ruta Web / Backend en Python:</strong> Usa <code>FastAPI</code> para APIs modernas de alto rendimiento, <code>Flask</code> para microservicios ligeros o <code>Django</code> para sistemas grandes con panel integrado.',
+        apps: '<strong>Apps rápidas y Automatización:</strong> Usa <code>Streamlit</code> / <code>Gradio</code> para publicar tableros e IA en Python puro, <code>Typer</code> para comandos CLI y <code>Playwright</code> para automatizar navegadores.'
+      };
+      var res = document.getElementById('fw-result');
+      var btns = document.querySelectorAll('#fw-selector .tab-btn[data-fw]');
+      if (!res || !btns.length) return;
+      function show(k) { res.innerHTML = '<span class="cycle-label">Recomendación de Stack</span><p>' + MAP[k] + '</p>'; }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('is-active'); });
+          b.classList.add('is-active');
+          show(b.getAttribute('data-fw'));
+        });
+      });
+      show('analisis');
+    })();
+  </script>
+</body>
+</html>

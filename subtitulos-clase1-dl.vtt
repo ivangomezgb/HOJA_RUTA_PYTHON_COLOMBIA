@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Bienvenidos a la clase de Fundamentos de Deep Learning — Hoja de Ruta Python Colombia (Fase 6).
+
+00:00:06.000 --> 00:00:15.000
+En esta sesión exploramos cómo las redes neuronales aprenden representaciones a partir de datos y ejemplos reales.
+
+00:00:15.000 --> 00:00:25.000
+Recuerda completar primero el tronco común de lógica y Python puro (Fases 1 a 5) antes de entrenar modelos profundos.

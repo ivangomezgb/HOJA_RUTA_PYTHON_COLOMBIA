@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Bienvenidos a la clase de Fundamentos de Computer Vision — Hoja de Ruta Python Colombia (Fase 6).
+
+00:00:06.000 --> 00:00:15.000
+Aquí entendemos cómo una imagen digital se representa como una matriz numérica y cómo Python y OpenCV detectan patrones.
+
+00:00:15.000 --> 00:00:25.000
+Las bases de coordenadas de la Fase 3 y estructuras de datos de la Fase 4 te permiten procesar imágenes con facilidad.
