@@ -16,8 +16,19 @@
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
   <!-- BARRA DE PROGRESO DE LECTURA -->
   <div id="read-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+
+  <!-- BOTÓN FLOTANTE SIDEBAR (Móvil) -->
+  <button class="sidebar-fab" id="sidebar-fab" aria-label="Abrir menú de navegación" aria-controls="sidebar" aria-expanded="false">
+    <span class="fab-icon">&#9776;</span>
+  </button>
+
+  <!-- BOTÓN RE-ABRIR SIDEBAR (Desktop) -->
+  <button class="sidebar-reopen" id="sidebar-reopen" aria-label="Mostrar navegación" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
 
   <!-- HEADER SUPERIOR STICKY (ESTILO PYTHON.ORG.CO) -->
   <header class="site-header" id="site-header">
@@ -65,6 +76,7 @@
     </div>
   </header>
 
+
   <!-- BARRA RÁPIDA DE FASES (MULTIPÁGINA) -->
   <nav class="phase-stepper" aria-label="Navegación directa por fases">
     <div class="container phase-stepper-inner">
@@ -94,7 +106,11 @@
       </button>
     </div>
 
+    <nav class="sidebar-nav" aria-label="Navegación de la hoja de ruta">
+
+
     <nav class="drawer-nav" aria-label="Todas las secciones">
+
       <ul>
         <li><a href="#principios" class="drawer-link" data-section="principios">Principios &amp; Enfoque</a></li>
         <li><a href="#entorno" class="drawer-link" data-section="entorno">Guía de Instalación</a></li>
@@ -137,6 +153,9 @@
       <span class="hero-watermark" aria-hidden="true">&gt;&gt;&gt;</span>
       <div class="container hero-grid">
 
+
+    <main class="container" id="main" tabindex="-1">
+
         <div class="hero-copy reveal is-visible">
           <p class="hero-eyebrow">
             <span class="mosaic-bar" aria-hidden="true">
@@ -149,6 +168,7 @@
             </span>
             <span>Proyecto Nacional · Python Colombia</span>
           </p>
+
 
           <h1>
             Hoja de Ruta en Tech:
@@ -582,12 +602,48 @@
             <div class="table-responsive">
               <table class="ficha-table">
                 <tbody>
+
+                  <tr><th>Objetivo</th><td>Manejar colecciones de datos complejos y persistencia en ficheros locales mediante VS Code.</td></tr>
+                  <tr><th>Temas Clave</th><td>Listas, tuplas y métodos de ordenamiento · Diccionarios para estructurar llaves y valores · Apertura y gestión de archivos (<code>open()</code>, <code>with open</code>) · Automatización de tareas repetitivas en el sistema operativo.</td></tr>
+                  <tr><th>Brief Proyecto Guía</th><td><strong>Sistema de Inventario Local:</strong> Aplicación de consola modular que permite registrar, editar, buscar y guardar un inventario de productos en un archivo de texto estructurado (CSV/JSON) para mantener datos entre sesiones.</td></tr>
+                  <tr><th>Enunciado</th><td>Una tienda pequeña anota sus productos en un cuaderno y pierde la cuenta de lo que tiene. Construye un programa de consola que guarde cada producto (nombre, cantidad y precio) en un archivo, para que los datos sigan ahí cuando cierres el programa.</td></tr>
+                  <tr><th>Requisitos mínimos</th><td>
+                    <ul>
+                      <li>Agregar un producto nuevo.</li>
+                      <li>Listar todos los productos con su cantidad y precio.</li>
+                      <li>Buscar un producto por nombre.</li>
+                      <li>Guardar los datos en un archivo al salir y cargarlos al iniciar.</li>
+                    </ul>
+                  </td></tr>
+                  <tr><th>Pasos sugeridos</th><td>
+                    <ol>
+                      <li>Representa un producto con un diccionario y guarda varios en una lista.</li>
+                      <li>Escribe una función para agregar y otra para listar.</li>
+                      <li>Agrega la búsqueda por nombre.</li>
+                      <li>Guarda la lista en un archivo con <code>with open</code> (una línea por producto, o CSV/JSON si ya los conoces).</li>
+                      <li>Al iniciar, lee el archivo y reconstruye la lista.</li>
+                      <li>Prueba con datos incorrectos (cantidad en texto, archivo que no existe) y muestra un mensaje claro.</li>
+                    </ol>
+                  </td></tr>
+                  <tr><th>Entregable</th><td>Un archivo <code>inventario.py</code> y un archivo de datos de ejemplo, subidos a tu repositorio de GitHub con un README corto que explique cómo ejecutarlo.</td></tr>
+                  <tr><th>Terminaste cuando…</th><td>
+                    <ul>
+                      <li>Puedes cerrar el programa, abrirlo de nuevo y ver tus productos.</li>
+                      <li>No se rompe si escribes algo inesperado.</li>
+                      <li>Alguien más puede ejecutarlo siguiendo tu README.</li>
+                    </ul>
+                  </td></tr>
+                  <tr><th>Si no programas aún</th><td>Haz el mismo inventario en una hoja de cálculo y dibuja en papel el diagrama de flujo de las acciones (agregar, listar, buscar, guardar). Escribe cómo se traduciría cada acción a una función. Así practicas la lógica antes de escribir código.</td></tr>
+                  <tr><th>Reto extra</th><td>Agrega borrar productos, un aviso de bajo inventario y exporta el reporte a CSV.</td></tr>
+                  <tr><th>Recurso Clave</th><td><a href="https://docs.python.org/es/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener">Guía Oficial de Lectura y Escritura de Archivos en Python 3</a>.</td></tr>
+
                   <tr><th>Objetivo</th><td>Manejar las 4 estructuras de datos ("Big 4"), persistencia en archivos y automatización segura mediante scripts modulares en VS Code.</td></tr>
                   <tr><th>Temas Clave</th><td>Tema 0: Del sketch al script · Tema 1: Cadenas, listas, tuplas, conjuntos y diccionarios · Tema 2: TXT/CSV/JSON, SVG y datos sucios · Tema 3: Automatización con modo simulación · Tema 4: Modularidad, PEP 8, PEP 257 y Git.</td></tr>
                   <tr><th>Proyecto Guía</th><td><strong>Sistema de Inventario Local:</strong> Aplicación de consola modular (registrar, editar, buscar y persistir productos en CSV/JSON) · <strong>Proyecto Integrador "Cuentas Claras":</strong> Reporte de gastos personales en <code>.txt</code>, gráfico SVG en <code>.html</code> y agregado en <code>.json</code> solo con la Biblioteca Estándar.</td></tr>
                   <tr><th>Cuadernos Colab</th><td>Descarga los 6 cuadernos: <a href="materiales/fase4/cuadernos/NB-00_Del_sketch_al_script.ipynb" download>NB-00</a> · <a href="materiales/fase4/cuadernos/NB-01_Listas_y_diccionarios.ipynb" download>NB-01</a> · <a href="materiales/fase4/cuadernos/NB-02_Lectura_y_escritura_de_archivos.ipynb" download>NB-02</a> · <a href="materiales/fase4/cuadernos/NB-03_Automatizacion_de_tareas.ipynb" download>NB-03</a> · <a href="materiales/fase4/cuadernos/NB-04_Organizacion_del_codigo.ipynb" download>NB-04</a> · <a href="materiales/fase4/cuadernos/NB-05_Integrador_Cuentas_Claras.ipynb" download>NB-05 (.ipynb)</a>.</td></tr>
                   <tr><th>Recurso Clave</th><td><a href="https://docs.python.org/es/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener noreferrer">Lectura y Escritura de Archivos</a> · <em>Head First Python 3.ª ed.</em> (Paul Barry) · 6 Cuadernos <code>NB-00</code> a <code>NB-05</code>.</td></tr>
                   <tr><th>Módulo Completo</th><td><a href="fase-4.html" class="repo-link">Ir a la página completa de Fase 4 (6 Cuadernos + 70 hitos + Cuentas Claras) ➔</a></td></tr>
+
                 </tbody>
               </table>
             </div>
@@ -877,13 +933,22 @@
               <span class="video-mode">IA · Deep Learning</span>
             </div>
             <div class="video-container">
+
+              <video controls preload="metadata" aria-label="Vídeo: Condicionales, la bifurcación de la calle">
+                <source src="short-tema2-final.mp4" type="video/mp4">
+
               <video controls preload="metadata" aria-label="Vídeo de Fundamentos de Deep Learning">
                 <source src="short-tema2-final.mp4" type="video/mp4" />
                 <track kind="captions" src="subtitulos-clase1-dl.vtt" srclang="es" label="Español" default />
+
                 Tu navegador no soporta la reproducción de video HTML5.
               </video>
             </div>
             <div class="video-info">
+
+              <h3>Condicionales: la bifurcación de la calle</h3>
+              <p>Fase 3. Cómo <code>if</code>, <code>elif</code> y <code>else</code> toman decisiones, explicado con una calle que se bifurca.</p>
+
               <h3>Fundamentos de Deep Learning</h3>
               <p>Introducción conceptual aplicada a la visión computacional y modelos base explicados por la comunidad.</p>
               <p style="margin-top:0.65rem;font-family:var(--font-mono);font-size:0.76rem;"><a href="fase-6.html#ia-vision">Ubicación en la ruta: Fase 6 · IA &amp; Visión ➔</a></p>
@@ -894,18 +959,29 @@
             <div class="video-bar">
               <span class="video-tag">CLASE 02 · FASE 6</span>
               <span class="video-mode">OpenCV · Visión</span>
+
             </div>
             <div class="video-container">
+
+              <video controls preload="metadata" aria-label="Vídeo: Bucles, la rotonda">
+                <source src="short-tema3-final.mp4" type="video/mp4">
+
               <video controls preload="metadata" aria-label="Vídeo de Fundamentos de Computer Vision">
                 <source src="short-tema3-final.mp4" type="video/mp4" />
                 <track kind="captions" src="subtitulos-clase2-cv.vtt" srclang="es" label="Español" default />
+
                 Tu navegador no soporta la reproducción de video HTML5.
               </video>
             </div>
             <div class="video-info">
+
+              <h3>Bucles: la rotonda</h3>
+              <p>Fase 3. Cómo <code>for</code> y <code>while</code> repiten pasos, explicado con una rotonda.</p>
+            
               <h3>Fundamentos de Computer Vision</h3>
               <p>Procesamiento de imágenes, matrices y reconocimiento de patrones utilizando Python y OpenCV.</p>
               <p style="margin-top:0.65rem;font-family:var(--font-mono);font-size:0.76rem;"><a href="fase-6.html#ia-vision">Ubicación en la ruta: Fase 6 · IA &amp; Visión ➔</a></p>
+
             </div>
           </article>
         </div>

@@ -8,6 +8,54 @@
 /* =============================================
    1. HEADER STICKY AL HACER SCROLL
    ============================================= */
+
+function initSidebar() {
+  var sidebar   = document.getElementById('sidebar');
+  var fab       = document.getElementById('sidebar-fab');
+  var reopenBtn = document.getElementById('sidebar-reopen');
+  var overlay   = document.getElementById('sidebar-overlay');
+  var closeBtn  = document.getElementById('sidebar-close');
+
+  if (!sidebar) return;
+
+  function syncAria() {
+    var expanded = sidebar.classList.contains('is-open') ? 'true' : 'false';
+    if (fab)       fab.setAttribute('aria-expanded', expanded);
+    if (reopenBtn) reopenBtn.setAttribute('aria-expanded', expanded);
+  }
+
+  function openSidebar(moveFocus) {
+    sidebar.classList.add('is-open');
+    document.body.classList.add('sidebar-open');
+    if (overlay)  overlay.classList.add('is-visible');
+    if (reopenBtn) reopenBtn.classList.remove('is-visible');
+    syncAria();
+    if (moveFocus === true && closeBtn) closeBtn.focus();
+  }
+
+  function closeSidebar(returnFocusTo) {
+    sidebar.classList.remove('is-open');
+    document.body.classList.remove('sidebar-open');
+    if (overlay) overlay.classList.remove('is-visible');
+    if (reopenBtn && window.innerWidth >= 900) {
+      reopenBtn.classList.add('is-visible');
+    }
+    syncAria();
+    if (returnFocusTo && returnFocusTo.focus) returnFocusTo.focus();
+  }
+
+  if (closeBtn)  closeBtn.addEventListener('click', function () {
+    closeSidebar(window.innerWidth < 900 ? fab : reopenBtn);
+  });
+  if (reopenBtn) reopenBtn.addEventListener('click', function () { openSidebar(true); });
+  if (fab)       fab.addEventListener('click', function () { openSidebar(true); });
+  if (overlay)   overlay.addEventListener('click', function () { closeSidebar(fab); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && window.innerWidth < 900 && sidebar.classList.contains('is-open')) {
+      closeSidebar(fab);
+    }
+
 function initHeader() {
   var header = document.getElementById('site-header');
   if (!header) return;
@@ -48,15 +96,28 @@ function initDrawer() {
   toggle.addEventListener('click', function () {
     if (drawer.classList.contains('is-open')) closeDrawer();
     else openDrawer();
+
   });
 
   if (close)   close.addEventListener('click', closeDrawer);
   if (overlay) overlay.addEventListener('click', closeDrawer);
 
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth >= 900) {
+      if (!sidebar.classList.contains('is-open')) openSidebar();
+      if (overlay) overlay.classList.remove('is-visible');
+    } else {
+      sidebar.classList.remove('is-open');
+      document.body.classList.remove('sidebar-open');
+      if (reopenBtn) reopenBtn.classList.remove('is-visible');
+      syncAria();
+
   window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
       closeDrawer();
       toggle.focus();
+
     }
   });
 
