@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Fase 5: Python Intermedio–Avanzado — Python Colombia</title>
+  <meta name="description" content="Consolida Python puro de principiante a avanzado: try/except, entornos virtuales venv, POO y @dataclass, APIs REST y pruebas automatizadas. Python Colombia." />
+  <link rel="icon" type="image/png" href="assets/emblema-python-colombia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="read-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="mosaic-strip" aria-hidden="true">
+      <span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span>
+      <span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span>
+    </div>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Python Colombia — ir al mapa general">
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <span class="brand-subtag">FASE 5 · PYTHON AVANZADO</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Mapa</a>
+        <a href="#excepciones" class="nav-link">Excepciones</a>
+        <a href="#entornos" class="nav-link">Entornos</a>
+        <a href="#poo" class="nav-link">POO</a>
+        <a href="#tests" class="nav-link">Tests</a>
+        <a href="#playground" class="nav-link">Playground</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#checklist" class="nav-progress-pill" title="Progreso global">
+          <span class="nav-progress-label">Hitos</span>
+          <span class="nav-progress-count" id="nav-progress-count">0/30</span>
+          <span class="nav-progress-track" aria-hidden="true"><span class="nav-progress-fill" id="nav-progress-bar"></span></span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="index-drawer" aria-label="Abrir índice">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <span class="menu-toggle-text">Índice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="phase-stepper" aria-label="Navegación entre fases">
+    <div class="container phase-stepper-inner">
+      <a href="index.html" class="stepper-home">Mapa General</a>
+      <a href="fase-1.html" class="stepper-link"><span class="stepper-dot seg-red" aria-hidden="true"></span>Fase 1 · Lógica (Sin código)</a>
+      <a href="fase-2.html" class="stepper-link"><span class="stepper-dot seg-orange" aria-hidden="true"></span>Fase 2 · Primeros Pasos</a>
+      <a href="fase-3.html" class="stepper-link"><span class="stepper-dot seg-yellow" aria-hidden="true"></span>Fase 3 · Visual &amp; py5</a>
+      <a href="fase-4.html" class="stepper-link"><span class="stepper-dot seg-green" aria-hidden="true"></span>Fase 4 · Problemas Reales</a>
+      <a href="fase-5.html" class="stepper-link is-current"><span class="stepper-dot seg-blue" aria-hidden="true"></span>Fase 5 · Python Avanzado</a>
+      <a href="fase-6.html" class="stepper-link"><span class="stepper-dot seg-purple" aria-hidden="true"></span>Fase 6 · Frameworks &amp; Datos</a>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="index-drawer" id="index-drawer" aria-label="Índice de Fase 5" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="drawer-eyebrow">&gt;&gt;&gt; fase_05()</span><span class="drawer-brand">Python Colombia</span></div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Navegación">
+      <ul>
+        <li><a href="index.html" class="drawer-link">← Volver al Mapa General</a></li>
+        <li><a href="#excepciones" class="drawer-link">5.1 Excepciones try/except</a></li>
+        <li><a href="#entornos" class="drawer-link">5.2 Entornos venv &amp; pip</a></li>
+        <li><a href="#poo" class="drawer-link">5.3 POO, @dataclass &amp; APIs</a></li>
+        <li><a href="#tests" class="drawer-link">5.4 Pruebas Automatizadas</a></li>
+        <li><a href="#playground" class="drawer-link">Playground Fase 5</a></li>
+        <li><a href="#cierre-f5" class="drawer-link">Hitos Fase 5</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-progress">
+      <div class="sp-top"><span class="sp-label">Tu progreso general</span><span class="sp-count" id="sp-count">0 / 30</span></div>
+      <div class="sp-bar-wrap"><div class="sp-bar" id="sp-bar"></div></div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="phase-hero phase-hero--blue">
+      <div class="container phase-hero-grid">
+        <div>
+          <p class="section-eyebrow eyebrow--blue">Fase 5 de 6 · El Puente Profesional</p>
+          <h1>Python <span class="text-yellow">Intermedio–Avanzado</span></h1>
+          <p class="hero-desc">
+            Antes de saltar a cualquier framework externo (Ciencia de Datos, Inteligencia Artificial o APIs Web), todo desarrollador Python debe dominar las herramientas que hacen que el código sea profesional, mantenible y seguro.
+          </p>
+          <div class="phase-hero-meta">
+            <span class="meta-pill">Duración: <strong>35 Horas</strong></span>
+            <span class="meta-pill">Enfoque: <strong>100% Python Puro + Tests</strong></span>
+            <span class="meta-pill">Prerrequisito: <strong>Fases 1 a 4</strong></span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.5rem;">
+            <a href="#excepciones" class="btn btn-primary">Explorar Unidades</a>
+            <a href="fase-6.html" class="btn btn-outline-green">Siguiente: Frameworks (Fase 6) ➔</a>
+          </div>
+        </div>
+        <aside class="phase-summary-box">
+          <span class="objective-kicker">Por qué esta fase va antes de los Frameworks</span>
+          <p style="margin-top:0.5rem;color:var(--color-zinc-300);font-size:0.94rem;">
+            Todos los frameworks modernos de Python (FastAPI, Pandas, PyTorch, Playwright) están construidos usando <strong>clases, decoradores, excepciones y entornos virtuales</strong>. Si dominas estos 5 temas, aprender cualquier framework en la Fase 6 será natural.
+          </p>
+          <ul class="phase-toc">
+            <li><a href="#excepciones"><span>5.1 Excepciones: try / except / raise</span><span>→</span></a></li>
+            <li><a href="#entornos"><span>5.2 Entornos (venv, pip) y GitHub</span><span>→</span></a></li>
+            <li><a href="#poo"><span>5.3 Clases (POO), @dataclass y APIs</span><span>→</span></a></li>
+            <li><a href="#tests"><span>5.4 Pruebas con unittest y pytest</span><span>→</span></a></li>
+            <li><a href="#playground"><span>Playground Interactivo Fase 5</span><span>→</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5.1 EXCEPCIONES -->
+    <section id="excepciones" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--red">5.1 Resiliencia Real</p>
+          <h2>Manejo de Excepciones: <code>try / except / else / finally</code></h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">En la Fase 4 validaste errores con condicionales y el patrón <code>(valor, motivo)</code>. Ahora das el salto al mecanismo nativo de Python para capturar fallos específicos sin detener el programa.</p>
+        </div>
+
+        <article class="lesson-card">
+          <div class="lesson-head"><h3>Del condicional a <code>try / except</code> específico</h3><span class="lesson-tag">ValueError · FileNotFoundError · KeyError</span></div>
+          <div class="cycle-blocks">
+            <div class="cycle-box cycle-box--concept">
+              <span class="cycle-label">Concepto</span>
+              <p>Nunca uses un <code>except:</code> vacío que oculte cualquier fallo. Captura <strong>únicamente</strong> la excepción esperada (por ejemplo <code>ValueError</code> al convertir un número o <code>FileNotFoundError</code> si falta un archivo) y usa <code>raise</code> cuando una función deba rechazar un dato inválido.</p>
+            </div>
+            <div class="cycle-box cycle-box--demo">
+              <span class="cycle-label">Demostración</span>
+              <pre class="code-block">def convertir_monto(texto: str) -&gt; float:
+    """Convierte texto a float positivo o lanza ValueError."""
+    valor = float(texto.strip().replace(",", "."))
+    if valor &lt;= 0:
+        raise ValueError("El monto debe ser mayor que cero.")
+    return valor
+
+for entrada in ["33500", "abc", "-100"]:
+    try:
+        monto = convertir_monto(entrada)
+    except ValueError as error:
+        print(f"[RECHAZADO] {entrada!r} -&gt; {error}")
+    else:
+        print(f"[VÁLIDO] ${monto:,.2f}")</pre>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5.2 ENTORNOS VIRTUALES -->
+    <section id="entornos" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">5.2 Aislamiento de Proyectos</p>
+          <h2>Entornos Virtuales (<code>venv</code>), Paquetes (<code>pip</code>) y GitHub</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Antes de instalar librerías como <code>requests</code>, <code>pandas</code> o <code>fastapi</code>, cada proyecto debe tener su propia "burbuja" aislada para no mezclar versiones.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="neo-card terminal-card card-shadow--blue">
+            <div class="terminal-card-head"><span class="terminal-prompt">&gt;_ paso 1: crear</span><h3>Crear entorno virtual</h3></div>
+            <ul class="cmd-list">
+              <li><div class="cmd-top"><code>python -m venv .venv</code><button type="button" class="copy-cmd-btn" data-copy="python -m venv .venv">Copiar</button></div><span>Crea la carpeta aislada <code>.venv</code> en tu proyecto.</span></li>
+            </ul>
+          </article>
+          <article class="neo-card terminal-card card-shadow--green">
+            <div class="terminal-card-head"><span class="terminal-prompt">&gt;_ paso 2: activar</span><h3>Activar el entorno</h3></div>
+            <ul class="cmd-list">
+              <li><div class="cmd-top"><code>.venv\Scripts\activate</code><button type="button" class="copy-cmd-btn" data-copy=".venv\Scripts\activate">Copiar</button></div><span>Windows (PowerShell / CMD).</span></li>
+              <li><div class="cmd-top"><code>source .venv/bin/activate</code><button type="button" class="copy-cmd-btn" data-copy="source .venv/bin/activate">Copiar</button></div><span>macOS / Linux.</span></li>
+            </ul>
+          </article>
+          <article class="neo-card terminal-card card-shadow--yellow">
+            <div class="terminal-card-head"><span class="terminal-prompt">&gt;_ paso 3: dependencias</span><h3>Instalar y congelar</h3></div>
+            <ul class="cmd-list">
+              <li><div class="cmd-top"><code>pip install requests pytest</code><button type="button" class="copy-cmd-btn" data-copy="pip install requests pytest">Copiar</button></div><span>Instala librerías desde PyPI dentro del entorno.</span></li>
+              <li><div class="cmd-top"><code>pip freeze &gt; requirements.txt</code><button type="button" class="copy-cmd-btn" data-copy="pip freeze > requirements.txt">Copiar</button></div><span>Guarda las versiones exactas para otro equipo.</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- TALLER DE GITHUB PARA PROYECTOS PYTHON -->
+        <div style="margin-top:2rem;">
+          <h3 style="margin-bottom:0.45rem;">Taller de GitHub para Proyectos Python</h3>
+          <p style="color:var(--color-zinc-300);font-size:0.92rem;margin-bottom:1.15rem;">
+            Ahora que tu proyecto tiene entorno virtual y dependencias en <code>requirements.txt</code>, puedes subirlo a <strong>GitHub</strong> de forma limpia y profesional para construir tu portafolio sin subir archivos pesados ni secretos.
+          </p>
+          <div class="cards-grid cards-grid--3">
+            <article class="neo-card terminal-card card-shadow--red">
+              <div class="terminal-card-head"><span class="terminal-prompt">&gt;_ .gitignore esencial</span><h3>Qué NO subir a GitHub</h3></div>
+              <p style="color:var(--color-zinc-300);font-size:0.86rem;margin-bottom:0.75rem;">
+                <strong>Jamás subas <code>.venv/</code> ni <code>__pycache__/</code></strong>: pesan cientos de megabytes y cada computador reconstruye su entorno usando <code>requirements.txt</code>. Crea un archivo llamado <code>.gitignore</code> en la raíz con esto:
+              </p>
+              <pre class="code-block">.venv/
+__pycache__/
+*.pyc
+.env</pre>
+            </article>
+
+            <article class="neo-card terminal-card card-shadow--blue">
+              <div class="terminal-card-head"><span class="terminal-prompt">&gt;_ git → github</span><h3>Subir tu proyecto en 5 pasos</h3></div>
+              <ul class="cmd-list">
+                <li><div class="cmd-top"><code>git init</code><button type="button" class="copy-cmd-btn" data-copy="git init">Copiar</button></div><span>Inicializa Git en la carpeta (si no lo hiciste antes).</span></li>
+                <li><div class="cmd-top"><code>git add .</code><button type="button" class="copy-cmd-btn" data-copy="git add .">Copiar</button></div><span>Agrega tu código respetando el <code>.gitignore</code>.</span></li>
+                <li><div class="cmd-top"><code>git commit -m "feat: version inicial con entorno y tests"</code><button type="button" class="copy-cmd-btn" data-copy='git commit -m "feat: version inicial con entorno y tests"'>Copiar</button></div><span>Registra la versión en el historial local.</span></li>
+                <li><div class="cmd-top"><code>git branch -M main</code><button type="button" class="copy-cmd-btn" data-copy="git branch -M main">Copiar</button></div><span>Renombra la rama principal a <code>main</code>.</span></li>
+                <li><div class="cmd-top"><code>git remote add origin https://github.com/TU_USUARIO/TU_REPO.git</code><button type="button" class="copy-cmd-btn" data-copy="git remote add origin https://github.com/TU_USUARIO/TU_REPO.git">Copiar</button></div><span>Conecta tu carpeta local con el repositorio remoto.</span></li>
+                <li><div class="cmd-top"><code>git push -u origin main</code><button type="button" class="copy-cmd-btn" data-copy="git push -u origin main">Copiar</button></div><span>Sube tus commits a GitHub.</span></li>
+              </ul>
+            </article>
+
+            <article class="neo-card terminal-card card-shadow--green">
+              <div class="terminal-card-head"><span class="terminal-prompt">&gt;_ portafolio &amp; clone</span><h3><code>README.md</code> y clonar proyectos</h3></div>
+              <p style="color:var(--color-zinc-300);font-size:0.86rem;margin-bottom:0.65rem;">
+                Un buen <code>README.md</code> incluye siempre 4 puntos: <strong>(1)</strong> qué resuelve el proyecto, <strong>(2)</strong> requisitos (Python 3.12+), <strong>(3)</strong> pasos de instalación con <code>venv</code> y <strong>(4)</strong> ejemplo de ejecución. Y para probar un proyecto ajeno:
+              </p>
+              <ul class="cmd-list">
+                <li><div class="cmd-top"><code>git clone URL</code><button type="button" class="copy-cmd-btn" data-copy="git clone URL">Copiar</button></div><span>Descarga el repositorio de GitHub a tu PC.</span></li>
+                <li><div class="cmd-top"><code>python -m venv .venv</code><button type="button" class="copy-cmd-btn" data-copy="python -m venv .venv">Copiar</button></div><span>Crea su entorno aislado local.</span></li>
+                <li><div class="cmd-top"><code>pip install -r requirements.txt</code><button type="button" class="copy-cmd-btn" data-copy="pip install -r requirements.txt">Copiar</button></div><span>Instala exactamente las librerías que pide el proyecto.</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.3 POO, DATACLASS Y APIS -->
+    <section id="poo" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">5.3 Modelado y Conexión</p>
+          <h2>POO con <code>@dataclass</code> y Consumo de APIs REST</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="compare-grid">
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Clases y <code>@dataclass</code></h3><span class="lesson-tag">POO Moderna</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">En lugar de pasar diccionarios sueltos donde es fácil equivocarse con una clave, las clases agrupan <strong>datos (atributos)</strong> y <strong>comportamientos (métodos)</strong> en una sola entidad clara.</p>
+            <pre class="code-block">from dataclasses import dataclass
+
+@dataclass
+class Gasto:
+    categoria: str
+    monto: float
+    descripcion: str = ""
+
+    def con_iva(self, tasa: float = 0.19) -&gt; float:
+        return round(self.monto * (1 + tasa), 2)
+
+item = Gasto("tecnologia", 120000, "Teclado")
+print(item.categoria, item.con_iva())</pre>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Consumo de APIs REST con <code>requests</code></h3><span class="lesson-tag">HTTP + JSON</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Una API web responde datos en formato JSON (que Python convierte directo en diccionarios y listas). Siempre valida el código de estado (<code>200 OK</code>) y usa <code>timeout</code>.</p>
+            <pre class="code-block">import requests
+
+url = "https://api.exchangerate-api.com/v4/latest/USD"
+resp = requests.get(url, timeout=10)
+resp.raise_for_status()   # lanza error si no es 200..299
+datos = resp.json()
+print("1 USD en COP:", datos["rates"]["COP"])</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.4 PRUEBAS AUTOMATIZADAS -->
+    <section id="tests" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--purple">5.4 Calidad Continua</p>
+          <h2>Pruebas Automatizadas (<code>unittest</code> y <code>pytest</code>)</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">En lugar de probar manualmente con <code>print()</code> cada vez que cambias una función, escribes pruebas automáticas que verifican tu lógica en milisegundos.</p>
+        </div>
+
+        <article class="lesson-card">
+          <div class="lesson-head"><h3>De probar a mano a validar con <code>pytest</code> / <code>unittest</code></h3><span class="lesson-tag">assert · TDD básico</span></div>
+          <pre class="code-block">def calcular_descuento(precio: float, porcentaje: float) -&gt; float:
+    if precio &lt; 0 or not (0 &lt;= porcentaje &lt;= 100):
+        raise ValueError("Valores fuera de rango")
+    return round(precio * (1 - porcentaje / 100), 2)
+
+# Estilo pytest (limpio y directo):
+def test_descuento_valido():
+    assert calcular_descuento(100000, 20) == 80000.0
+
+def test_descuento_invalido():
+    import pytest
+    with pytest.raises(ValueError):
+        calcular_descuento(-500, 10)</pre>
+        </article>
+
+        <!-- 5.5 COMPREHENSIONS & TYPE HINTS -->
+        <div class="compare-grid" style="margin-top:1.5rem;">
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>List &amp; Dict Comprehensions</h3><span class="lesson-tag">Python Pythónico</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Transforma y filtra colecciones en una línea legible en lugar de escribir bucles largos con <code>.append()</code>.</p>
+            <pre class="code-block">montos = [45000, 1200, 89000, 500]
+altos = [m for m in montos if m &gt;= 10000]
+con_iva = {m: round(m * 1.19) for m in altos}
+print(con_iva)</pre>
+          </article>
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Tipado Moderno (Type Hints)</h3><span class="lesson-tag">Base de FastAPI &amp; Pydantic</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Indicar qué tipos entran y salen ayuda a tu editor VS Code y es obligatorio en frameworks modernos como FastAPI.</p>
+            <pre class="code-block">def resumir(items: list[int], moneda: str = "COP") -&gt; dict[str, float]:
+    total = float(sum(items))
+    return {"total": total, "promedio": total / len(items)}</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND FASE 5 -->
+    <section id="playground" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--blue">Práctica en Vivo</p>
+          <h2>Playground Python — Fase 5</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="snippet-bar" role="group" aria-label="Ejemplos Fase 5">
+          <span class="snippet-label">Prácticas Fase 5:</span>
+          <button type="button" class="snippet-chip is-active" data-snippet="excep">1. Excepciones</button>
+          <button type="button" class="snippet-chip" data-snippet="poo">2. POO &amp; @dataclass</button>
+          <button type="button" class="snippet-chip" data-snippet="unit">3. Tests unittest</button>
+          <button type="button" class="snippet-chip" data-snippet="api_sim">4. Cliente JSON API</button>
+        </div>
+
+        <div class="playground-area">
+          <div class="playground-editor">
+            <div class="editor-toolbar">
+              <span class="editor-label">fase5_avanzado.py</span>
+              <div class="editor-actions">
+                <button type="button" class="run-btn" id="run-btn">Ejecutar (Ctrl+Enter)</button>
+                <button type="button" class="clear-btn" id="clear-btn">Limpiar</button>
+              </div>
+            </div>
+            <textarea id="py-editor" spellcheck="false" aria-label="Editor de código Python Fase 5"></textarea>
+          </div>
+          <div class="playground-output">
+            <div class="output-label">&gt;&gt;&gt; Consola de Resultados</div>
+            <div id="py-output" class="output-content" aria-live="polite"><span class="output-hint">Esperando ejecución...</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HITOS FASE 5 -->
+    <section id="cierre-f5" class="section section--night reveal">
+      <div class="container">
+        <div class="compare-grid">
+          <div class="cl-block" id="block-b5">
+            <div class="cl-block-header">
+              <span class="cl-block-title">Hitos de la Fase 5 (Sincronizados)</span>
+              <span class="cl-block-count" id="count-b5">0 / 5</span>
+            </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b5"></div></div>
+            <ul class="cl-list">
+              <li><label><input type="checkbox" data-milestone-id="f5-m1" /> Controlar errores en tiempo de ejecución con <code>try/except</code>.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m2" /> Aislar proyectos con entornos virtuales (<code>venv</code> y <code>pip</code>).</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m3" /> Modelar entidades reales con clases (POO) y <code>@dataclass</code>.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m4" /> Consumir APIs REST externas con <code>requests</code> y JSON.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m5" /> Validar código con pruebas automatizadas (<code>unittest</code> / <code>pytest</code>).</label></li>
+            </ul>
+          </div>
+
+          <div class="phase-pager">
+            <div>
+              <strong style="display:block;color:var(--color-white);">¡Ya dominas Python! Ahora elige tu camino</strong>
+              <span style="font-size:0.88rem;color:var(--color-zinc-400);">En la Fase 6 verás cómo aplicar este conocimiento en Ciencia/Ingeniería/Análisis de Datos, IA y Frameworks modernos.</span>
+            </div>
+            <div class="phase-pager-links">
+              <a href="fase-4.html" class="btn btn-ghost">← Fase 4</a>
+              <a href="fase-6.html" class="btn btn-primary">Ir a Fase 6 ➔</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="mosaic-strip" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></div>
+    <div class="container footer-inner">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p>© 2026 Python Colombia · Hoja de Ruta Nacional · Fase 5 · Licencia MIT</p>
+        <a href="index.html">Volver al Mapa General</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.PAGE_SNIPPETS = {
+      excep: "# 5.1 Manejo específico de excepciones\ndef dividir(a, b):\n    if b == 0:\n        raise ZeroDivisionError('No se puede dividir entre cero.')\n    return a / b\n\nfor par in [(10, 2), (10, 0), ('x', 2)]:\n    try:\n        res = dividir(float(par[0]), float(par[1]))\n    except (ValueError, ZeroDivisionError) as err:\n        print(f'[ERROR controlado] {par}: {err}')\n    else:\n        print(f'[OK] {par} = {res}')",
+      poo: "# 5.2 Modelado con POO y @dataclass\nfrom dataclasses import dataclass\n\n@dataclass\nclass Movimiento:\n    categoria: str\n    monto: int\n\n    def es_alto(self, umbral=50000):\n        return self.monto >= umbral\n\ngastos = [Movimiento('alimentos', 45230), Movimiento('arriendo', 950000)]\nfor g in gastos:\n    print(g, '| alto:', g.es_alto())",
+      unit: "# 5.3 Pruebas automatizadas con unittest\nimport unittest\n\ndef normalizar_categoria(texto):\n    return texto.strip().lower()\n\nclass TestNormalizar(unittest.TestCase):\n    def test_espacios_y_mayusculas(self):\n        self.assertEqual(normalizar_categoria('  ALIMENTOS '), 'alimentos')\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TestNormalizar)\nunittest.TextTestRunner(verbosity=2).run(suite)",
+      api_sim: "# 5.4 Procesamiento de respuesta JSON de una API\nimport json\nrespuesta_api = '{\"ciudad\": \"Tunja\", \"temp_c\": 14.2, \"fuentes\": [\"IDEAM\", \"OpenMeteo\"]}'\ndatos = json.loads(respuesta_api)\nprint(f\"Clima en {datos['ciudad']}: {datos['temp_c']}°C\")\nprint('Fuentes:', ', '.join(datos['fuentes']))"
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

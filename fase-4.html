@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Fase 4: Python para Resolver Problemas Reales — Python Colombia</title>
+  <meta name="description" content="Módulo completo Fase 4 (52h, 9 semanas): 6 cuadernos NB-00 a NB-05, Big 4, CSV/JSON/SVG, automatización segura, PEP 8, Cuentas Claras y 70 hitos. Python Colombia." />
+  <link rel="icon" type="image/png" href="assets/emblema-python-colombia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="read-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="mosaic-strip" aria-hidden="true">
+      <span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span>
+      <span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span>
+    </div>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Python Colombia — ir al mapa general">
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <span class="brand-subtag">FASE 4 · PROBLEMAS REALES</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Mapa</a>
+        <a href="#ficha-f4" class="nav-link">Ficha</a>
+        <a href="#cuadernos-f4" class="nav-link">Cuadernos</a>
+        <a href="#cuentas-claras" class="nav-link">Integrador</a>
+        <a href="#playground" class="nav-link">Laboratorio</a>
+        <a href="#docs-f4" class="nav-link">Docs</a>
+        <a href="#checklist-f4" class="nav-link">Hitos</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#checklist" class="nav-progress-pill" title="Progreso global">
+          <span class="nav-progress-label">Hitos</span>
+          <span class="nav-progress-count" id="nav-progress-count">0/30</span>
+          <span class="nav-progress-track" aria-hidden="true"><span class="nav-progress-fill" id="nav-progress-bar"></span></span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="index-drawer" aria-label="Abrir índice">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <span class="menu-toggle-text">Índice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="phase-stepper" aria-label="Navegación entre fases">
+    <div class="container phase-stepper-inner">
+      <a href="index.html" class="stepper-home">Mapa General</a>
+      <a href="fase-1.html" class="stepper-link"><span class="stepper-dot seg-red" aria-hidden="true"></span>Fase 1 · Lógica (Sin código)</a>
+      <a href="fase-2.html" class="stepper-link"><span class="stepper-dot seg-orange" aria-hidden="true"></span>Fase 2 · Primeros Pasos</a>
+      <a href="fase-3.html" class="stepper-link"><span class="stepper-dot seg-yellow" aria-hidden="true"></span>Fase 3 · Visual &amp; py5</a>
+      <a href="fase-4.html" class="stepper-link is-current"><span class="stepper-dot seg-green" aria-hidden="true"></span>Fase 4 · Problemas Reales</a>
+      <a href="fase-5.html" class="stepper-link"><span class="stepper-dot seg-blue" aria-hidden="true"></span>Fase 5 · Python Avanzado</a>
+      <a href="fase-6.html" class="stepper-link"><span class="stepper-dot seg-purple" aria-hidden="true"></span>Fase 6 · Frameworks &amp; Datos</a>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="index-drawer" id="index-drawer" aria-label="Índice de Fase 4" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="drawer-eyebrow">&gt;&gt;&gt; fase_04()</span><span class="drawer-brand">Python Colombia</span></div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Navegación">
+      <ul>
+        <li><a href="index.html" class="drawer-link">← Volver al Mapa General</a></li>
+        <li><a href="#ficha-f4" class="drawer-link">Ficha &amp; Las 3 Trampas</a></li>
+        <li><a href="#cuadernos-f4" class="drawer-link">6 Cuadernos (.ipynb)</a></li>
+        <li><a href="#comparadores-f4" class="drawer-link">Refactor DRY y PEP 8</a></li>
+        <li><a href="#cuentas-claras" class="drawer-link">Integrador: Cuentas Claras</a></li>
+        <li><a href="#playground" class="drawer-link">Laboratorio Pyodide + SVG</a></li>
+        <li><a href="#docs-f4" class="drawer-link">Cronograma, Libros y 22 Docs</a></li>
+        <li><a href="#checklist-f4" class="drawer-link">Checklist 70 Ítems + Hitos</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-progress">
+      <div class="sp-top"><span class="sp-label">Tu progreso general</span><span class="sp-count" id="sp-count">0 / 30</span></div>
+      <div class="sp-bar-wrap"><div class="sp-bar" id="sp-bar"></div></div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="phase-hero phase-hero--green">
+      <div class="container phase-hero-grid">
+        <div>
+          <p class="section-eyebrow eyebrow--green">Fase 4 de 6 · Módulo 4 de 4 del Tronco Común</p>
+          <h1>Python para Resolver <span class="text-yellow">Problemas Reales</span></h1>
+          <p class="hero-desc">
+            El salto definitivo: pasas del lienzo visual a <strong>scripts <code>.py</code> en terminal y VS Code</strong> para procesar datos reales (listas, diccionarios, CSV, JSON), sobrevivir a datos sucios, automatizar carpetas con modo simulación y construir el sistema <strong>Cuentas Claras</strong> usando solo la Biblioteca Estándar.
+          </p>
+          <div class="phase-hero-meta">
+            <span class="meta-pill">Duración: <strong>52 Horas (15 h T / 37 h P)</strong></span>
+            <span class="meta-pill">Ritmo: <strong>9 Semanas × ~6 h/sem</strong></span>
+            <span class="meta-pill">Material: <strong>6 Cuadernos · 262 Celdas · 11+1 Proyectos</strong></span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.5rem;">
+            <a href="#cuadernos-f4" class="btn btn-primary">Descargar 6 Cuadernos (.ipynb)</a>
+            <a href="#playground" class="btn btn-outline-green">Probar Cuentas Claras en Vivo</a>
+          </div>
+        </div>
+        <aside class="phase-summary-box">
+          <span class="objective-kicker">Regla de Aprendizaje (29% / 71%)</span>
+          <p style="margin-top:0.5rem;color:var(--color-zinc-300);font-size:0.94rem;">
+            La teoría nunca supera los 25 minutos: <em>Concepto → Demostración → 👀 Observa → ✏️ Modifica → 🎯 Tu turno</em>. Las soluciones van plegadas para que intentes primero.
+          </p>
+          <ul class="phase-toc">
+            <li><a href="#ficha-f4"><span>Del Sketch al Script y 3 Trampas de Colab</span><span>→</span></a></li>
+            <li><a href="#cuadernos-f4"><span>Los 6 Cuadernos (NB-00 a NB-05) y Logros</span><span>→</span></a></li>
+            <li><a href="#comparadores-f4"><span>Comparadores DRY y 10 puntos PEP 8</span><span>→</span></a></li>
+            <li><a href="#cuentas-claras"><span>Integrador "Cuentas Claras" (10 Req + Rúbrica)</span><span>→</span></a></li>
+            <li><a href="#playground"><span>Laboratorio Pyodide + Gráfico SVG</span><span>→</span></a></li>
+            <li><a href="#checklist-f4"><span>Checklist Completo (70 Ítems)</span><span>→</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FICHA Y LAS 3 TRAMPAS DE COLAB A SCRIPT -->
+    <section id="ficha-f4" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Especificación del Módulo</p>
+          <h2>Ficha Técnica y Las 3 Trampas de Pasar a Scripts <code>.py</code></h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="table-responsive" style="margin-bottom:2rem;">
+          <table class="data-table">
+            <tbody>
+              <tr><th style="width:220px;">Duración y Esfuerzo</th><td><strong>52 horas</strong> (15 h teóricas + 37 h prácticas → 29% / 71%) en <strong>9 semanas</strong> + 1.5–2 h semanales de lectura autónoma (65–70 h totales).</td></tr>
+              <tr><th>Lectura Puente Exigida</th><td><em>Learn Python Visually</em> (Tristan Bunn), Capítulos 7 y 8 (listas, lectura de datos, diccionarios y JSON).</td></tr>
+              <tr><th>Libro Base</th><td><em>Head First Python</em>, 3.ª edición — Paul Barry (Capítulos 0 a 5). Código oficial: <a href="https://github.com/headfirstpython/third" target="_blank" rel="noopener noreferrer">github.com/headfirstpython/third</a>.</td></tr>
+              <tr><th>Entorno</th><td>Python 3.12+ (CPython) + VS Code + Terminal (y Google Colab como banco de pruebas con <code>%%writefile</code> y <code>!python</code>).</td></tr>
+              <tr><th>Umbral de Aprobación</th><td>≥ 80% de los 29 logros medibles (excluyendo el bono 4.6) y proyecto integrador <strong>Cuentas Claras</strong> ≥ 70/100 (mínimo 10/20 en Funcionamiento).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom:0.85rem;">Las 3 trampas que debes dominar al salir de Colab hacia VS Code</h3>
+        <div class="cards-grid cards-grid--3">
+          <article class="neo-card card-shadow--red">
+            <div class="card-cut-header block--red" aria-hidden="true"><span>&gt;&gt;&gt; trampa_01: memoria</span></div>
+            <div class="card-body">
+              <h3>1. Memoria compartida vs. Script limpio</h3>
+              <p>En Colab una variable definida en una celda previa sigue viva aunque borres la celda. Un archivo <code>.py</code> arranca desde cero cada vez: si no lo defines dentro del archivo, falla con <code>NameError</code>.</p>
+            </div>
+          </article>
+          <article class="neo-card card-shadow--orange">
+            <div class="card-cut-header block--orange" aria-hidden="true"><span>&gt;&gt;&gt; trampa_02: rutas</span></div>
+            <div class="card-body">
+              <h3>2. Directorio de trabajo actual</h3>
+              <p>Es el error #1 del módulo: Python busca <code>datos/archivo.csv</code> desde la carpeta donde ejecutaste la terminal (<code>os.getcwd()</code>), no necesariamente donde está guardado el script.</p>
+            </div>
+          </article>
+          <article class="neo-card card-shadow--purple">
+            <div class="card-cut-header block--purple" aria-hidden="true"><span>&gt;&gt;&gt; trampa_03: cache</span></div>
+            <div class="card-body">
+              <h3>3. Caché de módulos importados</h3>
+              <p>En un cuaderno o REPL, si editas <code>utilidades.py</code> y vuelves a hacer <code>import utilidades</code>, Python usa la copia en caché. Necesitas <code>importlib.reload(utilidades)</code> o reiniciar el kernel.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOS 6 CUADERNOS + TEMAS + LOGROS -->
+    <section id="cuadernos-f4" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Material Práctico Autocontenido</p>
+          <h2>Los 6 Cuadernos Interactivos (262 Celdas) y 29 Logros</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Cada cuaderno genera sus propios datos de entrenamiento al abrirse, explica el patrón paso a paso y prepara proyectos reales con entregables claros.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          <!-- NB-00 -->
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>NB-00 · Del sketch al script (Tema 0)</h3><span class="lesson-tag">4 h · 49 celdas · P0.1</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">REPL vs. script <code>.py</code> vs. notebook, rutas con <code>os</code>, introspección sin pedir ayuda (<code>type</code>, <code>len</code>, <code>dir</code>, <code>help</code>), lectura inversa de tracebacks (de abajo hacia arriba) y PSL vs. PyPI.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.84rem;margin-top:0.45rem;"><strong>Entregable P0.1:</strong> <code>tarjeta.py</code> ejecutado de 3 formas + tabla de diferencias (Logros 0.1–0.3).</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase4/cuadernos/NB-00_Del_sketch_al_script.ipynb" download class="download-btn">⬇ Descargar NB-00 (.ipynb)</a></div>
+          </article>
+
+          <!-- NB-01 -->
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>NB-01 · Listas y Diccionarios "Big 4" (Tema 1)</h3><span class="lesson-tag">14 h · 51 celdas · P1.1–P1.3</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Cadenas (<code>.strip()</code>, <code>.split()</code>, slicing), listas (<code>.append()</code>, <code>.sort()</code> vs. <code>sorted()</code>, <code>enumerate()</code>), tuplas inmutables, <code>set()</code> para deduplicar, diccionarios (<code>.get()</code>, <code>.items()</code>) y diccionarios anidados con <code>pprint</code>.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.84rem;margin-top:0.45rem;"><strong>Proyectos:</strong> P1.1 Segmentador, P1.2 Contactos en funciones (sin <code>input()</code> bloqueante), P1.3 Comparativa de 2 estructuras (Logros 1.1–1.7).</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase4/cuadernos/NB-01_Listas_y_diccionarios.ipynb" download class="download-btn">⬇ Descargar NB-01 (.ipynb)</a></div>
+          </article>
+
+          <!-- NB-02 -->
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>NB-02 · Archivos, Datos Sucios y SVG (Tema 2)</h3><span class="lesson-tag">10 h · 45 celdas · P2.1–P2.2</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;"><code>with open(..., encoding='utf-8')</code>, rutas portables <code>os.path.join()</code>, <code>f-strings</code> alineados (<code>{:,.2f}</code>), <code>csv.DictReader</code>, <code>json.dump/load</code>, HTML+SVG sin librerías (<code>barra_svg()</code>) y validación sin <code>try/except</code> devolviendo <code>(valor, None)</code> o <code>(None, motivo)</code>.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.84rem;margin-top:0.45rem;"><strong>Dato clave:</strong> en los 10 defectos de cada CSV, <strong>8 son descartables y 2 son limpiables</strong> (<code>" ALIMENTOS  "</code> y <code>" 33.500 "</code>). Descartar un dato recuperable también pierde información.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase4/cuadernos/NB-02_Lectura_y_escritura_de_archivos.ipynb" download class="download-btn">⬇ Descargar NB-02 (.ipynb)</a></div>
+          </article>
+
+          <!-- NB-03 -->
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>NB-03 · Automatización Segura (Tema 3)</h3><span class="lesson-tag">10 h · 41 celdas · P3.1–P3.3</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Ciclo <em>listar → filtrar → recorrer → procesar → reportar</em>, filtrado de <code>.DS_Store</code>/<code>Thumbs.db</code>, <code>pathlib</code>, <code>glob</code>, <code>shutil.copy2/move</code>, marcas temporales con <code>strftime</code> y bitácora acumulativa <code>registro.txt</code> en modo <code>'a'</code>.</p>
+            <p style="color:var(--color-accent-orange);font-size:0.84rem;margin-top:0.45rem;"><strong>Criterio estricto P3.2:</strong> no aprueba si no entrega primero la versión con bandera <code>SIMULACION = True</code> antes de mover archivos reales.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase4/cuadernos/NB-03_Automatizacion_de_tareas.ipynb" download class="download-btn">⬇ Descargar NB-03 (.ipynb)</a></div>
+          </article>
+
+          <!-- NB-04 -->
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>NB-04 · Organización del Código y PEP 8 (Tema 4)</h3><span class="lesson-tag">8 h · 49 celdas · P4.1–P4.2</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Refactorización DRY (≥30% menos líneas), creación de módulos (<code>utilidades.py</code>), carpetas <code>datos/</code> y <code>salida/</code>, punto de entrada <code>if __name__ == "__main__":</code>, los 10 puntos de PEP 8, docstrings PEP 257, <code>README.md</code> y Git + <code>.gitignore</code>.</p>
+            <p style="color:var(--color-accent-orange);font-size:0.84rem;margin-top:0.45rem;"><strong>Criterio estricto P4.2:</strong> si quien ejecuta tu proyecto siguiendo solo tu <code>README.md</code> tiene que hacer una pregunta, eso es exactamente lo que falta documentar.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase4/cuadernos/NB-04_Organizacion_del_codigo.ipynb" download class="download-btn">⬇ Descargar NB-04 (.ipynb)</a></div>
+          </article>
+
+          <!-- NB-05 -->
+          <article class="lesson-card" style="border-color:var(--color-accent-green);">
+            <div class="lesson-head"><h3>NB-05 · Integrador "Cuentas Claras"</h3><span class="lesson-tag">6 h · 27 celdas · 6 Tests</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Trae generador de datos <code>generar_gastos()</code> (3 CSV con semilla 2026), el andamiaje modular con funciones por completar (<code>config.py</code>, <code>lectura.py</code>, <code>calculo.py</code>, <code>escritura.py</code>, <code>main.py</code>) y las 6 verificaciones automáticas oficiales.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.84rem;margin-top:0.45rem;"><strong>Logros 5.1–5.3:</strong> ejecución cruzada por un tercero, adaptación a datos nuevos en ≤10 min y defensa oral de 5 min.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase4/cuadernos/NB-05_Integrador_Cuentas_Claras.ipynb" download class="download-btn">⬇ Descargar NB-05 (.ipynb)</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARADORES DRY & PEP 8 -->
+    <section id="comparadores-f4" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--blue">Calidad Profesional</p>
+          <h2>Comparadores: Patrón Validación, DRY y Estilo PEP 8</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div data-tab-group>
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn is-active" data-tab="big4-tab" role="tab" aria-selected="true">Decisión: Las "Big 4"</button>
+            <button type="button" class="tab-btn" data-tab="val-datos" role="tab" aria-selected="false">Limpiable vs. Descartable</button>
+            <button type="button" class="tab-btn" data-tab="dry-comp" role="tab" aria-selected="false">Antes vs. Después (DRY)</button>
+            <button type="button" class="tab-btn" data-tab="pep8-comp" role="tab" aria-selected="false">Mal Estilo vs. PEP 8 + PEP 257</button>
+          </div>
+
+          <div data-tab-panel="big4-tab" class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Estructura</th><th>Sintaxis</th><th>¿Ordenada?</th><th>¿Mutable?</th><th>¿Duplicados?</th><th>Cuándo elegirla</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Lista</strong> (<code>list</code>)</td><td><code>[1, 2, 3]</code></td><td>Sí</td><td>Sí</td><td>Sí</td><td>Colección de elementos que crece, se ordena o se filtra.</td></tr>
+                <tr><td><strong>Tupla</strong> (<code>tuple</code>)</td><td><code>(1, 2, 3)</code></td><td>Sí</td><td>No</td><td>Sí</td><td>Registro fijo que no debe alterarse (ej. fila CSV o retorno múltiple).</td></tr>
+                <tr><td><strong>Conjunto</strong> (<code>set</code>)</td><td><code>{"a", "b"}</code></td><td>No</td><td>Sí</td><td>No</td><td>Eliminar duplicados al instante y comparar grupos (unión/intersección).</td></tr>
+                <tr><td><strong>Diccionario</strong> (<code>dict</code>)</td><td><code>{"k": "v"}</code></td><td>Sí (inserción)</td><td>Sí</td><td>Claves únicas</td><td>Búsqueda instantánea por nombre/clave y agregación por categoría.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div data-tab-panel="val-datos" class="compare-grid" hidden>
+            <div class="interactive-panel">
+              <span class="lesson-tag">Contrato (valor, motivo) sin try/except</span>
+              <pre class="code-block">def validar_monto(texto):
+    limpio = texto.strip().replace(".", "")
+    if not limpio.isdigit():
+        return None, f"monto no numérico: {texto!r}"
+    valor = int(limpio)
+    if valor &lt;= 0:
+        return None, f"monto no positivo: {valor}"
+    return valor, None</pre>
+            </div>
+            <div class="interactive-panel">
+              <span class="lesson-tag">Por qué importa distinguir los 2 casos</span>
+              <p style="margin-top:0.65rem;color:var(--color-zinc-300);font-size:0.92rem;">
+                En los CSV de entrenamiento, <code>" ALIMENTOS  "</code> (espacios y mayúsculas) y <code>" 33.500 "</code> (punto de miles) son <strong>recuperables</strong> con <code>.strip().lower()</code> y <code>.replace(".", "")</code>. En cambio, montos negativos, textos como <code>"gratis"</code> o columnas vacías se descartan anotando el motivo en <code>omitidos.txt</code>.
+              </p>
+            </div>
+          </div>
+
+          <div data-tab-panel="dry-comp" class="compare-grid" hidden>
+            <div class="interactive-panel">
+              <span class="lesson-tag" style="color:var(--color-accent-red);border-color:var(--color-accent-red);">antes.py (Código repetido)</span>
+              <pre class="code-block">total_ene = 0
+for f in ene_validos:
+    total_ene += f["monto"]
+print(f"Enero: ${total_ene:,}")
+
+total_feb = 0
+for f in feb_validos:
+    total_feb += f["monto"]
+print(f"Febrero: ${total_feb:,}")</pre>
+            </div>
+            <div class="interactive-panel">
+              <span class="lesson-tag" style="color:var(--color-accent-green);border-color:var(--color-accent-green);">despues.py (Modular + DRY)</span>
+              <pre class="code-block">def sumar_mes(movimientos):
+    """Retorna la suma de montos de una lista."""
+    return sum(m["monto"] for m in movimientos)
+
+for nombre, datos in meses.items():
+    print(f"{nombre}: ${sumar_mes(datos):,}")</pre>
+            </div>
+          </div>
+
+          <div data-tab-panel="pep8-comp" class="compare-grid" hidden>
+            <div class="interactive-panel">
+              <span class="lesson-tag" style="color:var(--color-accent-red);border-color:var(--color-accent-red);">mal_estilo.py</span>
+              <pre class="code-block">from math import *
+def Calc(a,b):
+ x=a+b
+ return x</pre>
+            </div>
+            <div class="interactive-panel">
+              <span class="lesson-tag" style="color:var(--color-accent-green);border-color:var(--color-accent-green);">buen_estilo.py (PEP 8 + PEP 257)</span>
+              <pre class="code-block">TASA_IVA = 0.19
+
+def calcular_total_con_iva(subtotal, tasa=TASA_IVA):
+    """Calcula el valor final aplicando el IVA indicado."""
+    return subtotal * (1 + tasa)</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTO INTEGRADOR CUENTAS CLARAS -->
+    <section id="cuentas-claras" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Proyecto Integrador de Fase 4</p>
+          <h2>"Cuentas Claras" — Sistema Modular de Gastos Personales</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Una persona exporta un CSV mensual a <code>datos/</code> y necesita un informe en texto, un gráfico de barras SVG en HTML y un JSON verificable, usando únicamente Python y su Biblioteca Estándar.</p>
+        </div>
+
+        <div class="compare-grid" style="margin-bottom:2rem;">
+          <div>
+            <h3 style="margin-bottom:0.75rem;">Los 10 Requisitos Técnicos</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Requisito</th><th>Tema</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Estructura: <code>datos/</code>, <code>salida/</code>, módulos separados, <code>main.py</code> y <code>README.md</code></td><td>4</td></tr>
+                  <tr><td>2</td><td>Descubrimiento automático de todos los CSV en <code>datos/</code></td><td>3</td></tr>
+                  <tr><td>3</td><td>Módulo de lectura que devuelve válidos y descartados con motivo</td><td>2</td></tr>
+                  <tr><td>4</td><td>Agregación en diccionario de diccionarios: <code>mes → categoría → {total, cantidad, promedio}</code></td><td>1</td></tr>
+                  <tr><td>5</td><td>Cálculos globales: total período, % por categoría, mayor gasto y variación mensual</td><td>1</td></tr>
+                  <tr><td>6</td><td><code>informe.txt</code> con tabla alineada con f-strings y montos con separador de miles</td><td>2</td></tr>
+                  <tr><td>7</td><td><code>informe.html</code> con gráfico de barras horizontales en <strong>SVG puro</strong></td><td>2</td></tr>
+                  <tr><td>8</td><td>Persistencia en <code>resumen.json</code> recuperable con script de verificación</td><td>2</td></tr>
+                  <tr><td>9</td><td>Salidas con marca temporal (<code>AAAAMMDD_HHMM</code>) + <code>registro.txt</code> acumulativo</td><td>3</td></tr>
+                  <tr><td>10</td><td>Ejecución con <code>python main.py</code> + apertura automática HTML con <code>webbrowser</code></td><td>0,3,4</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom:0.75rem;">Arquitectura y Rúbrica (100 pts + 5 bono)</h3>
+            <pre class="code-block" style="margin-bottom:1rem;">cuentas_claras/
+├── datos/            # gastos_2026-01.csv ... 03.csv
+├── salida/           # informe_*.txt, *.html, *.json, registro.txt
+├── config.py         # rutas y categorías
+├── lectura.py        # lectura CSV y validación (valor, motivo)
+├── calculo.py        # diccionarios anidados y métricas
+├── escritura.py      # TXT alineado, SVG en HTML, JSON y registro
+├── main.py           # punto de entrada if __name__ == "__main__"
+└── README.md         # instrucciones autónomas para terceros</pre>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Dimensión Evaluada</th><th>Pts</th></tr></thead>
+                <tbody>
+                  <tr><td>Funcionamiento (1 orden, 3 salidas sin fallos — piso ≥10/20)</td><td><strong>20</strong></td></tr>
+                  <tr><td>Robustez (datos sucios, carpeta vacía, reporte de descartes)</td><td><strong>15</strong></td></tr>
+                  <tr><td>Estructuras de datos (diccionario de diccionarios justificado)</td><td><strong>15</strong></td></tr>
+                  <tr><td>Organización (módulos por responsabilidad, sin duplicación)</td><td><strong>15</strong></td></tr>
+                  <tr><td>Manejo de archivos (<code>with</code>, <code>utf-8</code>, rutas portables)</td><td><strong>10</strong></td></tr>
+                  <tr><td>Legibilidad (PEP 8, docstrings en funciones públicas)</td><td><strong>10</strong></td></tr>
+                  <tr><td>Presentación (informe legible + SVG proporcional)</td><td><strong>8</strong></td></tr>
+                  <tr><td>Documentación (<code>README.md</code> ejecutable sin ayuda)</td><td><strong>7</strong></td></tr>
+                  <tr><td>Bonificación (Git ≥5 commits + categorías configurables)</td><td><strong>+5</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-callout">
+          <strong>Las 6 Verificaciones Automáticas &amp; Defensa Oral (5 min)</strong>
+          <p>En <code>NB-05</code> tu proyecto pasa 6 pruebas automáticas: (1) estructura y ejecución de una orden, (2) 5 salidas con timestamp, (3) recuperación idéntica del JSON, (4) separación de responsabilidades (<code>calculo.py</code> no abre archivos), (5) estilo <code>pycodestyle</code> y (6) docstrings verificados por <code>ast</code>. Además, se realiza una <strong>prueba de fuego en vivo (≤10 min)</strong> con datos nuevos y una sustentación oral de 5 minutos.</p>
+        </div>
+
+        <!-- BRIEF PROYECTO GUÍA: SISTEMA DE INVENTARIO LOCAL (ISSUE #22) -->
+        <article class="lesson-card" style="margin-top:1.75rem;border-left:4px solid var(--color-python-blue-light);">
+          <div class="lesson-head">
+            <h3>Brief Proyecto Guía Complementario: Sistema de Inventario Local</h3>
+            <span class="lesson-tag">CRUD · CSV / JSON · Consola Modular</span>
+          </div>
+          <p style="color:var(--color-zinc-300);font-size:0.92rem;">
+            Si deseas practicar otro dominio además de <em>Cuentas Claras</em>, construye una aplicación de consola modular para gestionar el inventario de una tienda local con persistencia entre sesiones:
+          </p>
+          <ul style="margin:0.75rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+            <li><strong>Modelo de producto (diccionario):</strong> <code>codigo</code>, <code>nombre</code>, <code>categoria</code>, <code>precio</code> y <code>stock</code>.</li>
+            <li><strong>Operaciones obligatorias:</strong> Registrar producto, editar precio/stock, buscar por código o nombre (con <code>.lower().strip()</code>), alertar bajo stock (&lt;5 unidades) y guardar automáticamente en <code>inventario.json</code> / exportar reporte <code>inventario.csv</code>.</li>
+            <li><strong>Criterio de calidad:</strong> usar funciones separadas por módulo, <code>with open(..., encoding="utf-8")</code> y manejo de datos inválidos sin que el programa se cierre.</li>
+          </ul>
+        </article>
+
+        <!-- GUÍA PROGRESIVA: GIT LOCAL EN FASE 4 -->
+        <article class="lesson-card" id="git-f4" style="margin-top:1.75rem;border-left:4px solid var(--color-python-yellow);">
+          <div class="lesson-head">
+            <h3>Tu Primer Flujo con Git Local (Cómo lograr el bono de ≥5 commits)</h3>
+            <span class="lesson-tag">Git Local · Historial · Sin Nube Aún</span>
+          </div>
+          <p style="color:var(--color-zinc-300);font-size:0.92rem;">
+            Para no confundirte al empezar: <strong>Git</strong> es el historial local en tu propio computador (como los <em>puntos de guardado</em> de un videojuego si algo se rompe), mientras que <strong>GitHub</strong> es la nube donde publicarás tus repositorios en las <strong>Fases 5 y 6</strong>. Aquí en Fase 4 solo necesitas guardar tus avances localmente:
+          </p>
+          <div class="compare-grid" style="margin-top:1rem;">
+            <article class="neo-card terminal-card card-shadow--yellow">
+              <div class="terminal-card-head"><span class="terminal-prompt">&gt;_ git local · 5 comandos</span><h3>Ciclo diario de guardado</h3></div>
+              <ul class="cmd-list">
+                <li><div class="cmd-top"><code>git init</code><button type="button" class="copy-cmd-btn" data-copy="git init">Copiar</button></div><span>Activa el historial Git una única vez dentro de <code>cuentas_claras/</code>.</span></li>
+                <li><div class="cmd-top"><code>git status</code><button type="button" class="copy-cmd-btn" data-copy="git status">Copiar</button></div><span>Muestra qué archivos creaste o modificaste desde el último guardado.</span></li>
+                <li><div class="cmd-top"><code>git add .</code><button type="button" class="copy-cmd-btn" data-copy="git add .">Copiar</button></div><span>Prepara todos tus cambios en la zona de carga (<em>staging</em>).</span></li>
+                <li><div class="cmd-top"><code>git commit -m "feat: lectura CSV"</code><button type="button" class="copy-cmd-btn" data-copy='git commit -m "feat: lectura CSV"'>Copiar</button></div><span>Crea un punto de guardado permanente con un mensaje descriptivo.</span></li>
+                <li><div class="cmd-top"><code>git log --oneline</code><button type="button" class="copy-cmd-btn" data-copy="git log --oneline">Copiar</button></div><span>Lista de forma compacta tus puntos de guardado (commits) realizados.</span></li>
+              </ul>
+            </article>
+            <div>
+              <h4 style="margin-bottom:0.6rem;color:var(--color-python-yellow);">Los 5 commits recomendados para tu Proyecto Integrador</h4>
+              <ol style="margin:0 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.85;">
+                <li><code>git commit -m "chore: estructura inicial y config.py"</code></li>
+                <li><code>git commit -m "feat: lectura y validacion de CSV en lectura.py"</code></li>
+                <li><code>git commit -m "feat: agregacion por mes y categoria en calculo.py"</code></li>
+                <li><code>git commit -m "feat: generacion de informes TXT, HTML-SVG y JSON"</code></li>
+                <li><code>git commit -m "docs: documentar ejecucion en README.md"</code></li>
+              </ol>
+              <p style="margin-top:0.85rem;color:var(--color-zinc-400);font-size:0.86rem;">
+                Consejo: haz un commit cada vez que termines un módulo que funcione. Así nunca pierdes trabajo y aseguras los <strong>+5 puntos de bonificación</strong> de la rúbrica.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND PYODIDE DE FASE 4 (INCLUYE SVG EN VIVO) -->
+    <section id="playground" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Laboratorio en Vivo (PSL)</p>
+          <h2>Playground Fase 4 — Datos Sucios, SVG y AST</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Como todo usa la Biblioteca Estándar de Python, puedes ejecutar estos 5 laboratorios de los cuadernos directamente aquí (¡incluido el gráfico de barras SVG!).</p>
+        </div>
+
+        <div class="snippet-bar" role="group" aria-label="Laboratorios Fase 4">
+          <span class="snippet-label">Laboratorios:</span>
+          <button type="button" class="snippet-chip is-active" data-snippet="p1_1">1. Segmentador P1.1</button>
+          <button type="button" class="snippet-chip" data-snippet="datos_sucios">2. Validador Datos Sucios</button>
+          <button type="button" class="snippet-chip" data-snippet="svg_chart">3. Gráfico SVG (Cuentas Claras)</button>
+          <button type="button" class="snippet-chip" data-snippet="simulacion">4. Modo Simulación P3.2</button>
+          <button type="button" class="snippet-chip" data-snippet="ast_check">5. Verificador Docstrings AST</button>
+        </div>
+
+        <div class="playground-area">
+          <div class="playground-editor">
+            <div class="editor-toolbar">
+              <span class="editor-label">fase4_lab.py</span>
+              <div class="editor-actions">
+                <button type="button" class="run-btn" id="run-btn">Ejecutar (Ctrl+Enter)</button>
+                <button type="button" class="clear-btn" id="clear-btn">Limpiar</button>
+              </div>
+            </div>
+            <textarea id="py-editor" spellcheck="false" aria-label="Editor de código Python Fase 4"></textarea>
+          </div>
+          <div class="playground-output">
+            <div class="output-label">&gt;&gt;&gt; Consola y Vista Previa SVG</div>
+            <div id="py-output" class="output-content" aria-live="polite"><span class="output-hint">Esperando ejecución...</span></div>
+            <div id="py-svg-preview" class="svg-preview-frame" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRONOGRAMA, BIBLIOGRAFÍA Y 22 DOCUMENTOS OFICIALES -->
+    <section id="docs-f4" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--blue">Cronograma &amp; Referencias</p>
+          <h2>Plan de 9 Semanas, Libros y 22 Enlaces Oficiales</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div data-tab-group>
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn is-active" data-tab="crono4" role="tab" aria-selected="true">Cronograma (9 Semanas)</button>
+            <button type="button" class="tab-btn" data-tab="libros4" role="tab" aria-selected="false">Libros y Práctica</button>
+            <button type="button" class="tab-btn" data-tab="urls22" role="tab" aria-selected="false">22 Enlaces Oficiales PSL</button>
+          </div>
+
+          <div data-tab-panel="crono4" class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Semana</th><th>Contenido</th><th>Lectura HFP</th><th>Entrega</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Tema 0 completo + apertura Tema 1 (cadenas)</td><td>Cap. 0</td><td>P0.1</td></tr>
+                <tr><td>2</td><td>Tema 1: listas, métodos, <code>sort/sorted</code>, <code>enumerate</code></td><td>Caps. 1–2</td><td>P1.1</td></tr>
+                <tr><td>3</td><td>Tema 1: tuplas, conjuntos, diccionarios, estructuras compuestas</td><td>Cap. 5</td><td>P1.2 y P1.3</td></tr>
+                <tr><td>4</td><td>Tema 2: lectura, UTF-8, rutas, escritura, f-strings</td><td>Cap. 2</td><td>P2.1</td></tr>
+                <tr><td>5</td><td>Tema 2: CSV, JSON, HTML/SVG, datos sucios → apertura Tema 3</td><td>Cap. 4</td><td>P2.2</td></tr>
+                <tr><td>6</td><td>Tema 3: módulo <code>os</code>, patrón automatización, <code>pathlib</code></td><td>Cap. 3</td><td>P3.1</td></tr>
+                <tr><td>7</td><td>Tema 3: simulación, fechas, registro → apertura Tema 4</td><td>Cap. 3</td><td>P3.2 y P3.3</td></tr>
+                <tr><td>8</td><td>Tema 4: funciones, módulos, estructura, PEP 8, Git → arranque integrador</td><td>Cap. 3 + PEP 8</td><td>P4.1 y P4.2</td></tr>
+                <tr><td>9</td><td>Taller de cierre: integrador, prueba de fuego y presentaciones</td><td>—</td><td>Cuentas Claras</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div data-tab-panel="libros4" class="compare-grid" hidden>
+            <div class="interactive-panel">
+              <h4>Bibliografía Complementaria</h4>
+              <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.75;">
+                <li><a href="https://automatetheboringstuff.com" target="_blank" rel="noopener noreferrer"><em>Automate the Boring Stuff with Python</em> (Al Sweigart)</a> — Caps. 9–13 (gratis).</li>
+                <li><em>Python Crash Course</em>, 3.ª ed. (Eric Matthes) — Caps. 3–6 y 10.</li>
+                <li><a href="https://allendowney.github.io/ThinkPython/" target="_blank" rel="noopener noreferrer"><em>Think Python</em>, 3.ª ed. (Allen B. Downey)</a> (gratis).</li>
+                <li><em>Learn Python Visually</em> (Tristan Bunn) — Caps. 7 y 8 (puente).</li>
+                <li><em>Clean Code</em> (Robert C. Martin) — Solo caps. 2 y 3 (nombres y funciones).</li>
+              </ul>
+            </div>
+            <div class="interactive-panel">
+              <h4>4 Plataformas de Práctica Recomendadas</h4>
+              <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.75;">
+                <li><a href="https://realpython.com" target="_blank" rel="noopener noreferrer"><strong>Real Python</strong></a> — Guías de diccionarios, archivos y f-strings.</li>
+                <li><a href="https://exercism.org/tracks/python" target="_blank" rel="noopener noreferrer"><strong>Exercism (Pista Python)</strong></a> — Ejercicios con mentoría.</li>
+                <li><a href="https://pythontutor.com" target="_blank" rel="noopener noreferrer"><strong>Python Tutor</strong></a> — Visualiza paso a paso listas y diccionarios en memoria.</li>
+                <li><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener noreferrer"><strong>CS50P (Harvard)</strong></a> — Problem sets de archivos y estructuras.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div data-tab-panel="urls22" class="table-responsive" hidden>
+            <table class="data-table">
+              <thead><tr><th>Recurso Oficial</th><th>Enlace</th><th>Recurso / Estándar</th><th>Enlace</th></tr></thead>
+              <tbody>
+                <tr><td>Tutorial Python (es)</td><td><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener noreferrer">docs.python.org/es/3/tutorial/</a></td><td>Índice PSL</td><td><a href="https://docs.python.org/3/library/index.html" target="_blank" rel="noopener noreferrer">docs.python.org/3/library/</a></td></tr>
+                <tr><td>Estructuras de datos</td><td><a href="https://docs.python.org/es/3/tutorial/datastructures.html" target="_blank" rel="noopener noreferrer">datastructures.html</a></td><td>Entrada/Salida (<code>with open</code>)</td><td><a href="https://docs.python.org/es/3/tutorial/inputoutput.html" target="_blank" rel="noopener noreferrer">inputoutput.html</a></td></tr>
+                <tr><td>Módulo <code>csv</code></td><td><a href="https://docs.python.org/3/library/csv.html" target="_blank" rel="noopener noreferrer">library/csv.html</a></td><td>Módulo <code>json</code></td><td><a href="https://docs.python.org/3/library/json.html" target="_blank" rel="noopener noreferrer">library/json.html</a></td></tr>
+                <tr><td>Módulos <code>os</code> y <code>os.path</code></td><td><a href="https://docs.python.org/3/library/os.html" target="_blank" rel="noopener noreferrer">library/os.html</a></td><td>Módulo <code>pathlib</code></td><td><a href="https://docs.python.org/3/library/pathlib.html" target="_blank" rel="noopener noreferrer">library/pathlib.html</a></td></tr>
+                <tr><td>Módulo <code>shutil</code></td><td><a href="https://docs.python.org/3/library/shutil.html" target="_blank" rel="noopener noreferrer">library/shutil.html</a></td><td>Módulo <code>datetime</code></td><td><a href="https://docs.python.org/3/library/datetime.html" target="_blank" rel="noopener noreferrer">library/datetime.html</a></td></tr>
+                <tr><td>Módulo <code>glob</code></td><td><a href="https://docs.python.org/3/library/glob.html" target="_blank" rel="noopener noreferrer">library/glob.html</a></td><td>Módulo <code>webbrowser</code></td><td><a href="https://docs.python.org/3/library/webbrowser.html" target="_blank" rel="noopener noreferrer">library/webbrowser.html</a></td></tr>
+                <tr><td>Módulo <code>pprint</code></td><td><a href="https://docs.python.org/3/library/pprint.html" target="_blank" rel="noopener noreferrer">library/pprint.html</a></td><td>Funciones BIF</td><td><a href="https://docs.python.org/3/library/functions.html" target="_blank" rel="noopener noreferrer">library/functions.html</a></td></tr>
+                <tr><td>PEP 8 (Estilo)</td><td><a href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener noreferrer">peps.python.org/pep-0008/</a></td><td>PEP 257 (Docstrings)</td><td><a href="https://peps.python.org/pep-0257/" target="_blank" rel="noopener noreferrer">peps.python.org/pep-0257/</a></td></tr>
+                <tr><td>PEP 20 (Zen of Python)</td><td><a href="https://peps.python.org/pep-0020/" target="_blank" rel="noopener noreferrer">peps.python.org/pep-0020/</a></td><td>PyPI</td><td><a href="https://pypi.org" target="_blank" rel="noopener noreferrer">pypi.org</a></td></tr>
+                <tr><td>Python en VS Code</td><td><a href="https://code.visualstudio.com/docs/languages/python" target="_blank" rel="noopener noreferrer">VS Code Python</a></td><td>Jupyter en VS Code</td><td><a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks" target="_blank" rel="noopener noreferrer">VS Code Notebooks</a></td></tr>
+                <tr><td>Documentación Git</td><td><a href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">git-scm.com/doc</a></td><td>Referencia SVG (MDN)</td><td><a href="https://developer.mozilla.org/es/docs/Web/SVG" target="_blank" rel="noopener noreferrer">MDN SVG</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST COMPLETO DE 70 ÍTEMS + 5 HITOS GLOBALES -->
+    <section id="checklist-f4" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Seguimiento Exhaustivo</p>
+          <h2>Checklist Completo de Fase 4 (70 Ítems en 6 Bloques)</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="checklist-toolbar">
+          <div class="cl-toolbar-left">
+            <div class="cl-toolbar-stats">
+              <span class="cl-global-count" id="f4-cl-count">0 / 70 (0%)</span>
+              <span class="cl-global-pct">Guardado automático local</span>
+            </div>
+            <div class="cl-global-track"><div class="cl-global-fill" id="f4-cl-bar"></div></div>
+          </div>
+          <button type="button" class="cl-reset-btn" id="f4-cl-reset">Reiniciar Fase 4</button>
+        </div>
+
+        <div class="checklist-blocks" data-phase-checklist data-storage-key="py_ruta_f4_checklist" data-count-id="f4-cl-count" data-bar-id="f4-cl-bar" data-reset-id="f4-cl-reset">
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 0 — Gestión del Entorno (7)</span><span class="cl-block-count">0 / 7</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Reconocimiento de versión de Python mediante terminal.</label></li>
+              <li><label><input type="checkbox" /> Ejecución autónoma de scripts <code>.py</code> en terminal.</label></li>
+              <li><label><input type="checkbox" /> Navegación y gestión de rutas en consola.</label></li>
+              <li><label><input type="checkbox" /> Criterio para elegir entre notebook, REPL y script <code>.py</code>.</label></li>
+              <li><label><input type="checkbox" /> Lectura inversa de tracebacks para localizar origen y error.</label></li>
+              <li><label><input type="checkbox" /> Diferenciar Biblioteca Estándar (PSL) vs. PyPI.</label></li>
+              <li><label><input type="checkbox" /> Usar <code>type()</code>, <code>len()</code> y <code>help()</code> para introspección.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 1 — Listas y Diccionarios (17)</span><span class="cl-block-count">0 / 17</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Segmentar y limpiar cadenas con <code>.split()</code> y <code>.strip()</code>.</label></li>
+              <li><label><input type="checkbox" /> Indexación y slicing de cadenas (<code>cadena[2:5]</code>).</label></li>
+              <li><label><input type="checkbox" /> Construir listas dinámicas con <code>.append()</code>.</label></li>
+              <li><label><input type="checkbox" /> Iterar con <code>for</code> y <code>enumerate()</code>.</label></li>
+              <li><label><input type="checkbox" /> Distinguir <code>.sort()</code> in-place frente a <code>sorted()</code>.</label></li>
+              <li><label><input type="checkbox" /> Eliminar elementos con <code>.remove()</code> / <code>.pop()</code>.</label></li>
+              <li><label><input type="checkbox" /> Validar pertenencia con el operador <code>in</code>.</label></li>
+              <li><label><input type="checkbox" /> Comprender la inmutabilidad de las tuplas.</label></li>
+              <li><label><input type="checkbox" /> Desempaquetar tuplas en variables descriptivas.</label></li>
+              <li><label><input type="checkbox" /> Deduplicar colecciones con <code>set()</code> y operar conjuntos.</label></li>
+              <li><label><input type="checkbox" /> Crear, leer, actualizar y borrar claves en diccionarios.</label></li>
+              <li><label><input type="checkbox" /> Recorrer diccionarios con <code>.items()</code>.</label></li>
+              <li><label><input type="checkbox" /> Acceso defensivo con <code>.get(clave, defecto)</code>.</label></li>
+              <li><label><input type="checkbox" /> Validar claves con <code>in</code> frente a valores.</label></li>
+              <li><label><input type="checkbox" /> Modelar datos con diccionarios de listas.</label></li>
+              <li><label><input type="checkbox" /> Procesar diccionarios anidados (<code>mes → categoría</code>).</label></li>
+              <li><label><input type="checkbox" /> Elegir la estructura adecuada ("Big 4") según el caso.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 2 — Persistencia y Archivos (14)</span><span class="cl-block-count">0 / 14</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Usar <code>with open(...)</code> para cierre automático seguro.</label></li>
+              <li><label><input type="checkbox" /> Aplicar <code>encoding='utf-8'</code> para tildes y eñes.</label></li>
+              <li><label><input type="checkbox" /> Procesar archivos línea por línea sin saturar memoria.</label></li>
+              <li><label><input type="checkbox" /> Convertir textos leídos a <code>int</code> o <code>float</code>.</label></li>
+              <li><label><input type="checkbox" /> Diferenciar modos <code>'r'</code>, <code>'w'</code> y <code>'a'</code>.</label></li>
+              <li><label><input type="checkbox" /> Generar archivos <code>.txt</code> estructurados.</label></li>
+              <li><label><input type="checkbox" /> Construir rutas portables con <code>os.path.join()</code>.</label></li>
+              <li><label><input type="checkbox" /> Formatear tablas con f-strings (<code>{:,.2f}</code>, <code>{:&gt;10}</code>).</label></li>
+              <li><label><input type="checkbox" /> Conocer límites de concatenar cadenas con <code>+</code>.</label></li>
+              <li><label><input type="checkbox" /> Leer CSV reales con <code>csv.DictReader</code>.</label></li>
+              <li><label><input type="checkbox" /> Guardar y recuperar datos con <code>json.dump/load</code>.</label></li>
+              <li><label><input type="checkbox" /> Elegir formato óptimo según uso (TXT, CSV, JSON).</label></li>
+              <li><label><input type="checkbox" /> Generar HTML y gráficos de barras SVG desde Python.</label></li>
+              <li><label><input type="checkbox" /> Filtrar y reportar datos sucios con <code>(valor, motivo)</code>.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 3 — Automatización (12)</span><span class="cl-block-count">0 / 12</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Listar carpetas con <code>os.listdir()</code> o <code>pathlib</code>.</label></li>
+              <li><label><input type="checkbox" /> Filtrar archivos del sistema (<code>.DS_Store</code>, <code>Thumbs.db</code>).</label></li>
+              <li><label><input type="checkbox" /> Validar existencia y tipo (<code>isfile</code>, <code>isdir</code>).</label></li>
+              <li><label><input type="checkbox" /> Crear carpetas con <code>os.makedirs(..., exist_ok=True)</code>.</label></li>
+              <li><label><input type="checkbox" /> Separar nombre y extensión con <code>splitext()</code>.</label></li>
+              <li><label><input type="checkbox" /> Buscar archivos por patrón con <code>glob</code>.</label></li>
+              <li><label><input type="checkbox" /> Aplicar ciclo listar → filtrar → recorrer → ejecutar → reportar.</label></li>
+              <li><label><input type="checkbox" /> Probar en unidad atómica antes del lote completo.</label></li>
+              <li><label><input type="checkbox" /> Implementar bandera obligatoria <code>SIMULACION = True</code>.</label></li>
+              <li><label><input type="checkbox" /> Evitar sobrescrituras accidentales con <code>shutil</code>.</label></li>
+              <li><label><input type="checkbox" /> Nombrar salidas con marca temporal <code>strftime</code>.</label></li>
+              <li><label><input type="checkbox" /> Escribir bitácora acumulativa en <code>registro.txt</code>.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 4 — Modularidad y Organización (13)</span><span class="cl-block-count">0 / 13</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Detectar código repetido y refactorizarlo en funciones.</label></li>
+              <li><label><input type="checkbox" /> Definir funciones de responsabilidad única con <code>return</code>.</label></li>
+              <li><label><input type="checkbox" /> Encapsular dependencias dentro de cada módulo.</label></li>
+              <li><label><input type="checkbox" /> Nombrar funciones con verbos y variables con sustantivos.</label></li>
+              <li><label><input type="checkbox" /> Crear módulos <code>.py</code> reutilizables e importarlos.</label></li>
+              <li><label><input type="checkbox" /> Evitar comodines <code>import *</code> y usar nombres cualificados.</label></li>
+              <li><label><input type="checkbox" /> Escribir constantes globales en MAYÚSCULAS.</label></li>
+              <li><label><input type="checkbox" /> Comprender <code>__pycache__</code> y caché en memoria.</label></li>
+              <li><label><input type="checkbox" /> Segregar carpetas de código, <code>datos/</code> y <code>salida/</code>.</label></li>
+              <li><label><input type="checkbox" /> Separar módulos de lectura, cálculo y escritura.</label></li>
+              <li><label><input type="checkbox" /> Implementar el punto de entrada <code>if __name__ == "__main__":</code>.</label></li>
+              <li><label><input type="checkbox" /> Documentar funciones públicas con docstrings PEP 257.</label></li>
+              <li><label><input type="checkbox" /> Redactar <code>README.md</code> autónomo para terceros.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 5 — Integración Final (7)</span><span class="cl-block-count">0 / 7</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Ejecutar todo el sistema con <code>python main.py</code>.</label></li>
+              <li><label><input type="checkbox" /> Procesar correctamente datos desconocidos en la prueba de fuego.</label></li>
+              <li><label><input type="checkbox" /> Sobrevivir ante carpeta vacía o archivos faltantes.</label></li>
+              <li><label><input type="checkbox" /> Superar prueba cruzada usando solo el <code>README.md</code>.</label></li>
+              <li><label><input type="checkbox" /> Sustentar la elección de diccionarios anidados en 5 min.</label></li>
+              <li><label><input type="checkbox" /> Explicar alternativas de diseño consideradas y descartadas.</label></li>
+              <li><label><input type="checkbox" /> Trasladar el patrón a automatización de tareas laborales.</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare-grid" style="margin-top:2rem;">
+          <div class="cl-block" id="block-b4">
+            <div class="cl-block-header">
+              <span class="cl-block-title">Hitos Globales Fase 4 (Sincronizados con la Ruta)</span>
+              <span class="cl-block-count" id="count-b4">0 / 5</span>
+            </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b4"></div></div>
+            <ul class="cl-list">
+              <li><label><input type="checkbox" data-milestone-id="f4-m1" /> Manipular listas y métodos avanzados de ordenamiento.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m2" /> Estructurar información clave usando diccionarios.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m3" /> Abrir y leer ficheros de texto locales en Python.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m4" /> Escribir y actualizar registros en archivos locales.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m5" /> Automatizar una tarea repetitiva cotidiana con scripts.</label></li>
+            </ul>
+          </div>
+
+          <div class="phase-pager">
+            <div>
+              <strong style="display:block;color:var(--color-white);">¡Tronco común completado!</strong>
+              <span style="font-size:0.88rem;color:var(--color-zinc-400);">Ahora da el salto a Python Intermedio–Avanzado (POO, excepciones, entornos y tests) antes de elegir frameworks.</span>
+            </div>
+            <div class="phase-pager-links">
+              <a href="fase-3.html" class="btn btn-ghost">← Fase 3</a>
+              <a href="fase-5.html" class="btn btn-primary">Ir a Fase 5 ➔</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="mosaic-strip" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></div>
+    <div class="container footer-inner">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p>© 2026 Python Colombia · Hoja de Ruta Nacional · Fase 4 · Licencia MIT</p>
+        <a href="index.html">Volver al Mapa General</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.PAGE_SNIPPETS = {
+      p1_1: "# Proyecto P1.1: Segmentación de nombres de fichero\nregistros = [\n    '2026-03-15-supermercado-alimentos-45230.txt',\n    '2026-03-16-bus-transporte-2950.txt',\n    '2026-03-18-farmacia-salud-32100.txt'\n]\nmovimientos = []\nfor r in registros:\n    partes = r.replace('.txt', '').split('-')\n    fecha = '-'.join(partes[:3])\n    comercio, rubro, monto = partes[3], partes[4], int(partes[5])\n    movimientos.append((monto, fecha, comercio, rubro))\nfor m in sorted(movimientos, reverse=True):\n    print(m)",
+      datos_sucios: "# Patrón NB-02: validar sin try/except devolviendo (valor, motivo)\ndef limpiar_fila(categoria, monto_txt):\n    cat = categoria.strip().lower()\n    if not cat:\n        return None, 'categoría vacía'\n    limpio = monto_txt.strip().replace('.', '')\n    if not limpio.isdigit() or int(limpio) <= 0:\n        return None, f'monto inválido: {monto_txt!r}'\n    return (cat, int(limpio)), None\n\npruebas = [(' ALIMENTOS  ', ' 33.500 '), ('salud', '-500'), ('ocio', 'gratis'), ('transporte', '4200')]\nfor cat, m in pruebas:\n    dato, motivo = limpiar_fila(cat, m)\n    print('VÁLIDO ->' if dato else 'OMITIDO ->', dato or motivo)",
+      svg_chart: "# Generador SVG de Cuentas Claras (NB-02 §2.6)\ndef barra_svg(datos, ancho=520, alto_barra=30, gap=10):\n    maximo = max(datos.values())\n    alto_total = len(datos) * (alto_barra + gap) + 20\n    lineas = [f'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{ancho}\" height=\"{alto_total}\" style=\"font-family:monospace\">']\n    for i, (cat, total) in enumerate(sorted(datos.items(), key=lambda x: x[1], reverse=True)):\n        y = 10 + i * (alto_barra + gap)\n        w = int((total / maximo) * 260)\n        lineas.append(f'<text x=\"5\" y=\"{y+20}\" font-size=\"13\" fill=\"#111\">{cat}</text>')\n        lineas.append(f'<rect x=\"120\" y=\"{y}\" width=\"{w}\" height=\"{alto_barra}\" fill=\"#2fb350\" rx=\"3\"/>')\n        lineas.append(f'<text x=\"{128+w}\" y=\"{y+20}\" font-size=\"12\" fill=\"#333\">${total:,}</text>')\n    lineas.append('</svg>')\n    return '\\n'.join(lineas)\n\ngastos = {'alimentos': 485000, 'arriendo': 950000, 'transporte': 210000, 'salud': 145000}\nprint(barra_svg(gastos))",
+      simulacion: "# Patrón NB-03: Modo Simulación (freno de mano antes de mover archivos)\nSIMULACION = True\narchivos = ['foto.jpg', '.DS_Store', 'reporte.csv', 'Thumbs.db', 'notas.pdf']\nignorar = {'.DS_Store', 'Thumbs.db'}\nfor nombre in archivos:\n    if nombre in ignorar:\n        print(f'[OMITIDO] {nombre}')\n        continue\n    ext = nombre.split('.')[-1]\n    destino = {'jpg': 'imagenes', 'csv': 'datos', 'pdf': 'documentos'}.get(ext, 'otros')\n    modo = 'SIMULACIÓN' if SIMULACION else 'EJECUCIÓN REAL'\n    print(f'[{modo}] mover {nombre} -> {destino}/{nombre}')",
+      ast_check: "# Verificación #6 del NB-05: comprobar docstrings con el módulo ast\nimport ast\ncodigo = '''\ndef calcular_total(datos):\n    \"\"\"Suma los montos válidos.\"\"\"\n    return sum(datos)\n\ndef sin_doc():\n    pass\n'''\narbol = ast.parse(codigo)\nfor nodo in arbol.body:\n    if isinstance(nodo, ast.FunctionDef):\n        tiene = ast.get_docstring(nodo) is not None\n        print(f'Función {nodo.name}(): docstring={tiene}')"
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

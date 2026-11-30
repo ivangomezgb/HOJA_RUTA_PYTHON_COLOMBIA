@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Fase 3: Programación Visual y Creativa (py5 / Processing) — Python Colombia</title>
+  <meta name="description" content="Módulo completo de Fase 3 (46h, 8 semanas): Google Colab con lienzo.py, Processing 4 Python Mode, 11 proyectos .pyde, simulador visual y checklist. Python Colombia." />
+  <link rel="icon" type="image/png" href="assets/emblema-python-colombia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="read-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="mosaic-strip" aria-hidden="true">
+      <span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span>
+      <span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span>
+    </div>
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Python Colombia — ir al mapa general">
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <span class="brand-subtag">FASE 3 · VISUAL &amp; PY5</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Mapa</a>
+        <a href="#ficha-f3" class="nav-link">Ficha</a>
+        <a href="#instalacion-f3" class="nav-link">Entorno</a>
+        <a href="#temario-f3" class="nav-link">Temario</a>
+        <a href="#simulador-f3" class="nav-link">Simulador</a>
+        <a href="#proyectos-f3" class="nav-link">Proyectos</a>
+        <a href="#api-f3" class="nav-link">API</a>
+        <a href="#evaluacion-f3" class="nav-link">Hitos</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#checklist" class="nav-progress-pill" title="Progreso global">
+          <span class="nav-progress-label">Hitos</span>
+          <span class="nav-progress-count" id="nav-progress-count">0/30</span>
+          <span class="nav-progress-track" aria-hidden="true"><span class="nav-progress-fill" id="nav-progress-bar"></span></span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="index-drawer" aria-label="Abrir índice">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <span class="menu-toggle-text">Índice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="phase-stepper" aria-label="Navegación entre fases">
+    <div class="container phase-stepper-inner">
+      <a href="index.html" class="stepper-home">Mapa General</a>
+      <a href="fase-1.html" class="stepper-link"><span class="stepper-dot seg-red" aria-hidden="true"></span>Fase 1 · Lógica (Sin código)</a>
+      <a href="fase-2.html" class="stepper-link"><span class="stepper-dot seg-orange" aria-hidden="true"></span>Fase 2 · Primeros Pasos</a>
+      <a href="fase-3.html" class="stepper-link is-current"><span class="stepper-dot seg-yellow" aria-hidden="true"></span>Fase 3 · Visual &amp; py5</a>
+      <a href="fase-4.html" class="stepper-link"><span class="stepper-dot seg-green" aria-hidden="true"></span>Fase 4 · Problemas Reales</a>
+      <a href="fase-5.html" class="stepper-link"><span class="stepper-dot seg-blue" aria-hidden="true"></span>Fase 5 · Python Avanzado</a>
+      <a href="fase-6.html" class="stepper-link"><span class="stepper-dot seg-purple" aria-hidden="true"></span>Fase 6 · Frameworks &amp; Datos</a>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="index-drawer" id="index-drawer" aria-label="Índice de Fase 3" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="drawer-eyebrow">&gt;&gt;&gt; fase_03()</span><span class="drawer-brand">Python Colombia</span></div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-nav" aria-label="Navegación">
+      <ul>
+        <li><a href="index.html" class="drawer-link">← Volver al Mapa General</a></li>
+        <li><a href="#ficha-f3" class="drawer-link">Ficha &amp; Enfoque</a></li>
+        <li><a href="#instalacion-f3" class="drawer-link">Colab vs Processing 4</a></li>
+        <li><a href="#temario-f3" class="drawer-link">Temas 0–5 y Cuadernos</a></li>
+        <li><a href="#simulador-f3" class="drawer-link">Simulador Visual en Vivo</a></li>
+        <li><a href="#proyectos-f3" class="drawer-link">11 Proyectos .pyde</a></li>
+        <li><a href="#integrador-f3" class="drawer-link">Reto Integrador &amp; Cronograma</a></li>
+        <li><a href="#api-f3" class="drawer-link">API Visual &amp; Errores</a></li>
+        <li><a href="#evaluacion-f3" class="drawer-link">Checklist &amp; Autopercepción</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-progress">
+      <div class="sp-top"><span class="sp-label">Tu progreso general</span><span class="sp-count" id="sp-count">0 / 30</span></div>
+      <div class="sp-bar-wrap"><div class="sp-bar" id="sp-bar"></div></div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="phase-hero phase-hero--yellow">
+      <div class="container phase-hero-grid">
+        <div>
+          <p class="section-eyebrow eyebrow--yellow">Fase 3 de 6 · Módulo 3 de 4 del Tronco Común</p>
+          <h1>Programación <span class="text-yellow">Visual y Creativa</span> (py5 / Processing)</h1>
+          <p class="hero-desc">
+            Aquí conectas la lógica con imágenes instantáneas: cada <code>if</code> cambia un color, cada bucle <code>for</code> dibuja un mosaico y cada función crea un objeto reutilizable. Si hay un error lógico, lo ves dibujado al instante.
+          </p>
+          <div class="phase-hero-meta">
+            <span class="meta-pill">Duración: <strong>46 Horas (14 h T / 32 h P)</strong></span>
+            <span class="meta-pill">Ritmo: <strong>8 Semanas × 6 h/sem</strong></span>
+            <span class="meta-pill">Libro Base: <strong>Learn Python Visually — Tristan Bunn</strong></span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.5rem;">
+            <a href="#simulador-f3" class="btn btn-primary">Probar Simulador en Vivo</a>
+            <a href="#proyectos-f3" class="btn btn-outline-green">Descargar 11 Proyectos (.pyde)</a>
+          </div>
+        </div>
+        <aside class="phase-summary-box">
+          <span class="objective-kicker">Regla de Oro del Módulo</span>
+          <p style="margin-top:0.5rem;color:var(--color-zinc-300);font-size:0.94rem;">
+            <strong>Prohibido dedicar más de 20 minutos a teoría</strong> sin que escribas código que proyecte un resultado visual en pantalla.
+          </p>
+          <ul class="phase-toc">
+            <li><a href="#instalacion-f3"><span>Colab (lienzo.py) + Processing 4</span><span>→</span></a></li>
+            <li><a href="#temario-f3"><span>Temas 0–5 y Cuadernos .ipynb</span><span>→</span></a></li>
+            <li><a href="#simulador-f3"><span>Simulador Canvas Interactivo</span><span>→</span></a></li>
+            <li><a href="#proyectos-f3"><span>11 Proyectos .pyde + Integrador</span><span>→</span></a></li>
+            <li><a href="#api-f3"><span>Referencia API y Equivalencias</span><span>→</span></a></li>
+            <li><a href="#evaluacion-f3"><span>39 ítems + Matriz 1–5</span><span>→</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FICHA DEL MÓDULO -->
+    <section id="ficha-f3" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Especificación Curricular</p>
+          <h2>Ficha del Módulo y Enfoque Pedagógico</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <tbody>
+              <tr><th style="width:220px;">Nombre</th><td>Fase 3. Programación Visual y Creativa</td></tr>
+              <tr><th>Objetivo General</th><td>Comprender la lógica de programación mediante el diseño de gráficos, patrones y animaciones sencillas.</td></tr>
+              <tr><th>Modalidad y Carga</th><td>Taller práctico guiado (30% teoría / 70% práctica): <strong>46 horas acumuladas</strong> (14 h teoría + 32 h práctica) en 8 semanas (~6 h/semana).</td></tr>
+              <tr><th>Prerrequisitos</th><td>Fases 1 y 2 completas: <code>print()</code>, variables, <code>input()</code> y fundamentos secuenciales de Turtle.</td></tr>
+              <tr><th>Herramientas</th><td><strong>Google Colab</strong> (cuadernos con motor <code>lienzo.py</code> / <code>py5</code> en <code>snake_case</code>) + <strong>Processing 3.x/4.x Python Mode</strong> (sketches <code>.pyde</code> para animación fluida 60 fps).</td></tr>
+              <tr><th>Recurso Base</th><td><em>Learn Python Visually: Creative Coding with Processing.py</em> — Tristan Bunn (Caps. 1–6, 9 y 11; Caps. 7, 8 y 10 como puente a Fase 4).</td></tr>
+              <tr><th>Promoción</th><td>≥ 80–85% de hitos logrados, promedio &gt; 4 en matriz de autopercepción y proyecto integrador ≥ 70/100.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOBLE ENTORNO E INSTALACIÓN -->
+    <section id="instalacion-f3" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--orange">Preparación del Entorno</p>
+          <h2>Colab (<code>lienzo.py</code>) y Processing 4 + Python Mode</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Usamos dos herramientas complementarias: los cuadernos de Colab para explorar concepto por concepto (con cero instalación) y Processing Desktop para ejecutar los 11 proyectos interactivos.</p>
+        </div>
+
+        <div class="compare-grid" style="margin-bottom:1.75rem;">
+          <article class="neo-card card-shadow--yellow">
+            <div class="card-cut-header block--orange" aria-hidden="true"><span>&gt;&gt;&gt; herramienta_1: google_colab</span></div>
+            <div class="card-body">
+              <h3>Cuadernos Colab + motor <code>lienzo.py</code></h3>
+              <p>Alterna teoría (Markdown) y dibujo inmediato debajo de cada celda sin instalar nada ni depender de versiones de Java. Los archivos <code>.ipynb</code> también corren offline en JupyterLab.</p>
+              <ul style="margin:0.85rem 0 0 1.1rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.65;">
+                <li><strong>Cero instalación:</strong> solo navegador y <em>Archivo → Guardar una copia en Drive</em>.</li>
+                <li><strong>Ciclo en segundos:</strong> lees, ejecutas, cambias un número y ves el nuevo dibujo.</li>
+                <li><strong>Convención <code>snake_case</code>:</strong> usa <code>no_stroke()</code>, <code>stroke_weight()</code>, <code>push_matrix()</code> y <code>remap()</code>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="neo-card card-shadow--blue">
+            <div class="card-cut-header block--green" aria-hidden="true"><span>&gt;&gt;&gt; herramienta_2: processing_4</span></div>
+            <div class="card-body">
+              <h3>Instalación de Processing 4 + Python Mode</h3>
+              <ol style="margin:0.4rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                <li>Descarga Processing 4.x en <a href="https://processing.org/download" target="_blank" rel="noopener noreferrer">processing.org/download</a> (no requiere Java aparte en Windows/macOS).</li>
+                <li>Abre Processing → <strong>Herramientas → Gestionar herramientas → Modos</strong> → instala <strong>Python Mode for Processing 4</strong>.</li>
+                <li>En la esquina superior derecha cambia el selector de <strong>Java</strong> a <strong>Python</strong>.</li>
+                <li><strong>Regla de carpetas:</strong> cada archivo <code>.pyde</code> debe vivir dentro de una carpeta con su <strong>mismo nombre exacto</strong> (ej. <code>P1A/P1A.pyde</code>).</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+
+        <div class="interactive-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="lesson-tag">Prueba rápida de entorno</span>
+              <h3 style="margin-top:0.4rem;"><code>sketch_verificacion.pyde</code> (Para comprobar Processing 4)</h3>
+            </div>
+            <button type="button" class="copy-cmd-btn" data-copy-target="code-verif">Copiar código</button>
+          </div>
+          <pre class="code-block" id="code-verif">def setup():
+    size(500, 300)
+    background(240)
+    noLoop()
+
+def draw():
+    background(240)
+    fill(220, 50, 50);  rect(20, 20, 80, 60)
+    fill(0, 153, 255);  ellipse(200, 80, 90, 90)
+    fill(40, 180, 100); triangle(280, 140, 340, 20, 400, 140)
+    fill(30); textSize(20); textAlign(CENTER)
+    text("Verificacion OK", width / 2, 200)
+    noFill(); stroke(200, 80, 200); strokeWeight(4)
+    bezier(30, 280, 100, 180, 400, 180, 480, 280)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMARIO EXHAUSTIVO Y CUADERNOS -->
+    <section id="temario-f3" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">6 Unidades Temáticas</p>
+          <h2>Temario, Cuadernos y Logros Medibles</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Tema 0 — Preparación del Entorno</h3><span class="lesson-tag">2 h · Cap. 1</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.92rem;">Instalación de Processing / Python Mode, uso de Colab con <code>lienzo.py</code>, prueba de humo e interpretación inicial de <code>NameError</code>, <code>SyntaxError</code> e <code>IndentationError</code>.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.85rem;margin-top:0.5rem;"><strong>Logros:</strong> 0.1 Ejecutar sketch en &lt;3 min · 0.2 Localizar fallas en 75% de casos.</p>
+            <div style="margin-top:0.9rem;">
+              <a href="materiales/fase3/cuadernos/F3_T0_Bienvenida_y_Entorno_estudiante.ipynb" download class="download-btn">⬇ Descargar Cuaderno T0 (.ipynb)</a>
+            </div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Tema 1 — Coordenadas y Gráficos</h3><span class="lesson-tag">8 h (3T / 5P) · Caps. 1–3</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.92rem;">Origen en <code>(0,0)</code> arriba a la izquierda (Y crece hacia abajo), <code>width/height</code>, primitivas 2D, color (RGB, Hex, HSB, alfa), curvas <code>bezier()/curve()</code>, <code>beginShape()</code>, variables parametrizables y <code>text()</code>.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.85rem;margin-top:0.5rem;"><strong>Logros 1.1–1.5:</strong> predicción espacial, ≥6 primitivas, diversidad cromática, reescalado con 1 variable y curvas.</p>
+            <div style="margin-top:0.9rem;">
+              <a href="materiales/fase3/cuadernos/F3_T1_Coordenadas_y_Graficos_estudiante.ipynb" download class="download-btn">⬇ Descargar Cuaderno T1 (.ipynb)</a>
+            </div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Tema 2 — Condicionales <code>if / elif / else</code></h3><span class="lesson-tag">6 h (2T / 4P) · Cap. 4</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.92rem;">Booleanos (<code>True/False</code>), diferencia entre <code>=</code> y <code>==</code>, operadores <code>and/or/not</code>, jerarquía <code>if/elif/else</code>, detección de ramas inalcanzables y mapeo de cuadrantes.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.85rem;margin-top:0.5rem;"><strong>Logros 2.1–2.4:</strong> 8/10 expresiones booleanas, bifurcaciones limpias y depuración en ≤15 min.</p>
+            <div style="margin-top:0.9rem;">
+              <a href="materiales/fase3/cuadernos/F3_T2_Condicionales_estudiante.ipynb" download class="download-btn">⬇ Descargar Cuaderno T2 (.ipynb)</a>
+            </div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Tema 3 — Bucles <code>for</code> y <code>while</code></h3><span class="lesson-tag">9 h (3T / 6P) · Cap. 5</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.92rem;">Iteración, <code>while</code> sin bucles infinitos, <code>for</code> con <code>range(inicio, fin, salto)</code>, <code>break/continue</code>, rejillas 2D anidadas (≥64 celdas), <code>random()</code>, <code>randomSeed()</code>, <code>noise()</code> y teselas de Truchet.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.85rem;margin-top:0.5rem;"><strong>Logros 3.1–3.6:</strong> elección for vs while, refactorización repetitiva, mallas 8×8 y uso de azar reproducible.</p>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Tema 4 — Funciones y Modularidad</h3><span class="lesson-tag">8 h (3T / 5P) · Cap. 9</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.92rem;">Principio DRY, <code>def</code>, argumentos posicionales, por palabra clave y valores por defecto, <code>return</code>, ámbito (<em>Scope</em> / <code>global</code>), y cálculo matemático con <code>sin()</code>, <code>cos()</code>, <code>map()</code>, <code>lerp()</code> y curvas de Lissajous.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.85rem;margin-top:0.5rem;"><strong>Logros 4.1–4.5:</strong> reducir ≥30% líneas con funciones, 3+ funciones propias, <code>return</code> y scope.</p>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>Tema 5 — Proyectos Visuales e Interacción</h3><span class="lesson-tag">7 h (2T / 5P) · Caps. 6, 7, 11</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.92rem;">Ciclo de animación <code>setup()/draw()</code>, <code>frameRate</code>, transformaciones espaciales (<code>translate</code>, <code>rotate</code>, <code>pushMatrix/popMatrix</code>), colisiones con <code>dist()</code>, listas de entidades, eventos <code>mousePressed()/keyPressed()</code> y <code>saveFrame()</code>.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.85rem;margin-top:0.5rem;"><strong>Logros 5.1–5.5:</strong> fluidez a 30 fps, matrices aisladas, interactividad reactiva y sustentación en 5 min.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR CANVAS EN VIVO -->
+    <section id="simulador-f3" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Laboratorio Visual Interactivo</p>
+          <h2>Simulador en Vivo de Proyectos Fase 3</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Explora cómo se ven y reaccionan los sketches de Processing directamente en tu navegador antes de abrir el archivo <code>.pyde</code>.</p>
+        </div>
+
+        <div class="canvas-stage-wrap">
+          <div class="interactive-panel">
+            <span class="lesson-tag">Selecciona un proyecto visual</span>
+            <div style="display:grid;gap:0.55rem;margin-top:0.9rem;" id="sim-buttons">
+              <button type="button" class="tab-btn is-active" data-sim="p1a">P1.A · Arcoíris (arc + hex)</button>
+              <button type="button" class="tab-btn" data-sim="p2a">P2.A · Cuatro Cuadrantes (Mueve el mouse)</button>
+              <button type="button" class="tab-btn" data-sim="p3b">P3.B · Mosaico de Truchet (Bucles + azar)</button>
+              <button type="button" class="tab-btn" data-sim="p5b">P5.B · Reloj Analógico (Hora real)</button>
+              <button type="button" class="tab-btn" data-sim="integrador">P_INTEGRADOR · Acuario Nocturno</button>
+            </div>
+            <p id="sim-caption" style="margin-top:1rem;font-size:0.88rem;color:var(--color-zinc-300);"></p>
+            <div id="sim-extra-controls" style="margin-top:0.85rem;display:flex;gap:0.5rem;flex-wrap:wrap;"></div>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="f3-canvas" width="560" height="360" aria-label="Simulador visual de proyectos de Fase 3"></canvas>
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--color-zinc-400);">Lienzo interactivo 560×360 · Pasa el mouse por encima en P2.A y en el Acuario Nocturno</span>
+          </div>
+        </div>
+
+        <!-- PLAYGROUND PYODIDE DE LÓGICA VISUAL -->
+        <div style="margin-top:2.5rem;">
+          <h3 style="margin-bottom:0.75rem;">Laboratorio Python en Vivo — Lógica de Coordenadas, Truchet y Lissajous</h3>
+          <div class="snippet-bar" role="group" aria-label="Laboratorios Fase 3">
+            <span class="snippet-label">Ejercicios:</span>
+            <button type="button" class="snippet-chip is-active" data-snippet="cuadrantes">1. Lógica Cuadrantes</button>
+            <button type="button" class="snippet-chip" data-snippet="remap_term">2. remap() Termómetro</button>
+            <button type="button" class="snippet-chip" data-snippet="truchet_txt">3. Rejilla Truchet 6×6</button>
+            <button type="button" class="snippet-chip" data-snippet="lissajous">4. Curva de Lissajous</button>
+          </div>
+          <div class="playground-area">
+            <div class="playground-editor">
+              <div class="editor-toolbar">
+                <span class="editor-label">fase3_logica.py</span>
+                <div class="editor-actions">
+                  <button type="button" class="run-btn" id="run-btn">Ejecutar (Ctrl+Enter)</button>
+                  <button type="button" class="clear-btn" id="clear-btn">Limpiar</button>
+                </div>
+              </div>
+              <textarea id="py-editor" spellcheck="false" aria-label="Editor de código Python Fase 3"></textarea>
+            </div>
+            <div class="playground-output">
+              <div class="output-label">&gt;&gt;&gt; Consola de Resultados</div>
+              <div id="py-output" class="output-content" aria-live="polite"><span class="output-hint">Esperando ejecución...</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE LOS 11 PROYECTOS .PYDE -->
+    <section id="proyectos-f3" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Sketches Oficiales</p>
+          <h2>Los 11 Proyectos Descargables (<code>.pyde</code>)</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Cada unidad temática cierra con dos evidencias: un reto del libro y una propuesta creativa. Recuerda guardar cada <code>.pyde</code> dentro de una carpeta con su mismo nombre.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P1.A — Arcoíris (Reto #1)</h3><span class="lesson-tag">Tema 1 · 45 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Seis bandas con <code>arc()</code> de <code>PI</code> a <code>TWO_PI</code>, colores hexadecimales, sin bordes y fondo celeste.</p>
+            <p style="color:var(--color-zinc-400);font-size:0.84rem;margin-top:0.4rem;"><strong>Criterios:</strong> 6 bandas en orden correcto, sin bordes visibles, un solo bucle <code>for</code>.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P1A/P1A.pyde" download class="download-btn">⬇ Descargar P1A.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P1.B — Autorretrato Geométrico</h3><span class="lesson-tag">Tema 1 · 90 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Escena de escritorio (monitor, teclado, taza con vapor, planta, lámpara) con ≥12 primitivas, 3 notaciones de color (Hex, RGB, RGBA), <code>bezier()</code> y <code>ALTO_MESA</code> parametrizable.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P1B/P1B.pyde" download class="download-btn">⬇ Descargar P1B.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P2.A — Cuatro Cuadrantes (Reto #3)</h3><span class="lesson-tag">Tema 2 · 60 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Un círculo sigue al ratón y cambia a rojo, azul, morado o naranja usando <code>if/elif/else</code>, <code>and</code> y <code>&gt;=</code> para no dejar puntos centrales sin rama.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P2A/P2A.pyde" download class="download-btn">⬇ Descargar P2A.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P2.B — Termómetro Visual</h3><span class="lesson-tag">Tema 2 · 90 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Responde al movimiento vertical del ratón con <code>map()</code> y <code>constrain()</code>, clasificando ≥4 rangos térmicos y validando valores fuera de rango (-10°C a 50°C).</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P2B/P2B.pyde" download class="download-btn">⬇ Descargar P2B.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P3.A — Patrones de Líneas (Reto #4)</h3><span class="lesson-tag">Tema 3 · 90 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Tres patrones (alturas crecientes, abanico y alternancia con módulo <code>i % 2 == 0</code>) usando la fórmula clave <code>ox + paso/2 + i * paso</code>.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P3A/P3A.pyde" download class="download-btn">⬇ Descargar P3A.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P3.B — Mosaico Generativo de Truchet</h3><span class="lesson-tag">Tema 3 · 120 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Rejilla 10×10 con bucles anidados, dos variantes de tesela con <code>random(1) &lt; 0.5</code>, <code>randomSeed()</code>, cambio de paletas (1/2/3) y guardar con tecla S.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P3B/P3B.pyde" download class="download-btn">⬇ Descargar P3B.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P4.A — Refactorización Guiada DRY</h3><span class="lesson-tag">Tema 4 · 75 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">El mosaico de Truchet refactorizado extrayendo <code>tesela_a(x, y, tam)</code> y <code>tesela_b(x, y, tam)</code>: ≥30% menos código en el bucle y salida visual idéntica.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P4A/P4A.pyde" download class="download-btn">⬇ Descargar P4A.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P4.B — Jardín Modular y Lissajous</h3><span class="lesson-tag">Tema 4 · 120 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Modo Jardín (J) con <code>flor(...)</code> usando <em>keyword arguments</em>, y modo Lissajous (L) con <code>punto_lissajous(...)</code> que retorna <code>(x, y)</code> para dibujar curvas trigonométricas.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P4B/P4B.pyde" download class="download-btn">⬇ Descargar P4B.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P5.A — Salvapantallas DVD (Reto #5)</h3><span class="lesson-tag">Tema 5 · 90 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Animación con <code>setup()/draw()</code>, estado <code>global</code>, rebote seguro con <code>abs(vx)</code> en los 4 bordes, cambio de color al impactar y estela con alfa.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P5A/P5A.pyde" download class="download-btn">⬇ Descargar P5A.pyde</a></div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-head"><h3>P5.B — Reloj Analógico Funcional (Reto #6)</h3><span class="lesson-tag">Tema 5 · 120 min</span></div>
+            <p style="color:var(--color-zinc-300);font-size:0.9rem;">Usa <code>hour()</code>, <code>minute()</code>, <code>second()</code> y aísla cada manecilla con <code>pushMatrix()</code> / <code>translate()</code> / <code>rotate()</code> / <code>popMatrix()</code>. Alterna tema con tecla D.</p>
+            <div style="margin-top:0.85rem;"><a href="materiales/fase3/proyectos/P5B/P5B.pyde" download class="download-btn">⬇ Descargar P5B.pyde</a></div>
+          </article>
+        </div>
+
+        <!-- PROYECTO INTEGRADOR -->
+        <article class="lesson-card" style="border-top:3px solid var(--color-python-yellow);">
+          <div class="lesson-head">
+            <h3>P_INTEGRADOR — Ecosistema Generativo Interactivo ("Acuario Nocturno")</h3>
+            <span class="lesson-tag">Integrador · 6–8 Horas · R1 a R10</span>
+          </div>
+          <p style="color:var(--color-zinc-300);font-size:0.94rem;">
+            Ejemplo de referencia completo (350 líneas) con peces que nadan y huyen del cursor, algas oscilantes, burbujas ascendentes y controles por teclado (<strong>P</strong> pausa, <strong>C</strong> añade peces, <strong>S</strong> guarda frame, <strong>R</strong> reinicia). Puedes cambiar el tema a bosque, ciudad o espacio siguiendo el patrón <code>_nueva_X() → _dibujar_X() → _actualizar_X()</code>.
+          </p>
+          <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="materiales/fase3/proyectos/P_INTEGRADOR/P_INTEGRADOR.pyde" download class="download-btn">⬇ Descargar P_INTEGRADOR.pyde</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RETO INTEGRADOR, RÚBRICA Y CRONOGRAMA -->
+    <section id="integrador-f3" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--blue">Evaluación y Plan de 8 Semanas</p>
+          <h2>Requisitos R1–R10, Rúbrica y Cronograma</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div class="compare-grid" style="margin-bottom:2rem;">
+          <div>
+            <h3 style="margin-bottom:0.75rem;">Los 10 Requisitos del Proyecto Integrador</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Requisito Técnico</th><th>Tema</th></tr></thead>
+                <tbody>
+                  <tr><td>R1</td><td>≥10 entidades gráficas con posicionamiento calculado</td><td>1</td></tr>
+                  <tr><td>R2</td><td>≥2 notaciones de color y niveles de opacidad</td><td>1</td></tr>
+                  <tr><td>R3</td><td>≥2 flujos condicionales <code>if/elif/else</code></td><td>2</td></tr>
+                  <tr><td>R4</td><td>Rejilla o patrón usando bucles anidados</td><td>3</td></tr>
+                  <tr><td>R5</td><td>Integración de <code>random()</code></td><td>3</td></tr>
+                  <tr><td>R6</td><td>3 funciones con parámetros; al menos 1 con <code>return</code></td><td>4</td></tr>
+                  <tr><td>R7</td><td>Ciclo fluido <code>setup()/draw()</code> con estado global</td><td>5</td></tr>
+                  <tr><td>R8</td><td><code>pushMatrix()/popMatrix()</code> para aislar giros/traslaciones</td><td>5</td></tr>
+                  <tr><td>R9</td><td>Interactividad reactiva con mouse y teclado</td><td>5</td></tr>
+                  <tr><td>R10</td><td>Código documentado + exportación con <code>saveFrame()</code></td><td>Transversal</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom:0.75rem;">Rúbrica (100 pts) y Cronograma (8 Semanas)</h3>
+            <div class="table-responsive" style="margin-bottom:1.25rem;">
+              <table class="data-table">
+                <thead><tr><th>Criterio de Evaluación</th><th>Pts</th></tr></thead>
+                <tbody>
+                  <tr><td>Cumplimiento de objetivos (R1–R10, 4 pts c/u)</td><td><strong>40</strong></td></tr>
+                  <tr><td>Estabilidad y lógica funcional</td><td><strong>15</strong></td></tr>
+                  <tr><td>Arquitectura, nomenclatura y calidad de código</td><td><strong>15</strong></td></tr>
+                  <tr><td>Descomposición y mapa funcional previo</td><td><strong>10</strong></td></tr>
+                  <tr><td>Originalidad y propuesta visual</td><td><strong>10</strong></td></tr>
+                  <tr><td>Comunicación y defensa técnica (máx. 5 min)</td><td><strong>10</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Sem</th><th>Hitos y Contenidos</th><th>T / P</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Tema 0 + fundamentos Tema 1</td><td>3h / 3h</td></tr>
+                  <tr><td>2</td><td>Tema 1 avanzado + Entregables P1.A y P1.B</td><td>1h / 3h</td></tr>
+                  <tr><td>3</td><td>Tema 2 íntegro + Retos P2.A y P2.B</td><td>2h / 4h</td></tr>
+                  <tr><td>4</td><td>Tema 3 simple + P3.A</td><td>3h / 3h</td></tr>
+                  <tr><td>5</td><td>Tema 3 anidamiento, azar y Truchet + P3.B</td><td>— / 3h</td></tr>
+                  <tr><td>6</td><td>Tema 4 completo + P4.A y P4.B</td><td>3h / 5h</td></tr>
+                  <tr><td>7</td><td>Tema 5 completo + P5.A y P5.B</td><td>2h / 5h</td></tr>
+                  <tr><td>8</td><td>Proyecto Integrador (6 h) + Sustentación</td><td>— / 6h</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCIA RÁPIDA DE LA API, EQUIVALENCIAS Y ERRORES -->
+    <section id="api-f3" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--orange">Consulta Diaria</p>
+          <h2>Equivalencias, Referencia API y Errores Frecuentes</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+        </div>
+
+        <div data-tab-group>
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn is-active" data-tab="equiv" role="tab" aria-selected="true">camelCase ↔ snake_case</button>
+            <button type="button" class="tab-btn" data-tab="api-dibujo" role="tab" aria-selected="false">Lienzo, Color y Primitivas</button>
+            <button type="button" class="tab-btn" data-tab="api-anim" role="tab" aria-selected="false">Transformaciones, Mate y Eventos</button>
+            <button type="button" class="tab-btn" data-tab="errores-f3" role="tab" aria-selected="false">Errores Frecuentes</button>
+            <button type="button" class="tab-btn" data-tab="biblio-f3" role="tab" aria-selected="false">Bibliografía y Enlaces</button>
+          </div>
+
+          <div data-tab-panel="equiv" class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Libro (Processing.py / camelCase)</th><th>Cuadernos Colab (<code>py5</code> / <code>lienzo.py</code> snake_case)</th><th>Uso</th></tr></thead>
+              <tbody>
+                <tr><td><code>noStroke()</code> / <code>noFill()</code></td><td><code>no_stroke()</code> / <code>no_fill()</code></td><td>Desactivar contorno o relleno</td></tr>
+                <tr><td><code>strokeWeight(n)</code></td><td><code>stroke_weight(n)</code></td><td>Grosor del borde</td></tr>
+                <tr><td><code>pushMatrix()</code> / <code>popMatrix()</code></td><td><code>push_matrix()</code> / <code>pop_matrix()</code></td><td>Aislar transformaciones espaciales</td></tr>
+                <tr><td><code>beginShape()</code> / <code>endShape()</code></td><td><code>begin_shape()</code> / <code>end_shape()</code></td><td>Formas libres con <code>vertex()</code></td></tr>
+                <tr><td><code>rectMode()</code> / <code>colorMode()</code></td><td><code>rect_mode()</code> / <code>color_mode()</code></td><td>Modo de dibujo y sistema RGB/HSB</td></tr>
+                <tr><td><code>textSize()</code> / <code>textAlign()</code></td><td><code>text_size()</code> / <code>text_align()</code></td><td>Tamaño y alineación de texto</td></tr>
+                <tr><td><code>map(v, i1, f1, i2, f2)</code></td><td><code>remap(v, i1, f1, i2, f2)</code> (en <code>lienzo.py</code>)</td><td>Reescalar valores entre rangos</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div data-tab-panel="api-dibujo" class="table-responsive" hidden>
+            <table class="data-table">
+              <thead><tr><th>Categoría</th><th>Funciones Principales</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Lienzo</strong></td><td><code>size(w, h)</code>, <code>background(r, g, b)</code>, <code>width</code>, <code>height</code>, <code>frameRate(fps)</code>, <code>noLoop()</code>, <code>redraw()</code>, <code>saveFrame("img-####.png")</code></td></tr>
+                <tr><td><strong>Color</strong></td><td><code>fill(r, g, b, a)</code>, <code>fill('#RRGGBB')</code>, <code>noFill()</code>, <code>stroke(r, g, b)</code>, <code>noStroke()</code>, <code>strokeWeight(n)</code>, <code>colorMode(HSB, 360, 100, 100)</code></td></tr>
+                <tr><td><strong>Primitivas</strong></td><td><code>point(x, y)</code>, <code>line(x1, y1, x2, y2)</code>, <code>rect(x, y, w, h)</code>, <code>square(x, y, l)</code>, <code>ellipse(x, y, w, h)</code>, <code>circle(x, y, d)</code>, <code>triangle(...)</code>, <code>quad(...)</code>, <code>arc(x, y, w, h, ini, fin)</code>, <code>bezier(...)</code></td></tr>
+                <tr><td><strong>Texto</strong></td><td><code>text(cadena, x, y)</code>, <code>textSize(n)</code>, <code>textAlign(LEFT/CENTER/RIGHT, TOP/CENTER/BOTTOM)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div data-tab-panel="api-anim" class="table-responsive" hidden>
+            <table class="data-table">
+              <thead><tr><th>Categoría</th><th>Funciones y Variables</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Transformaciones</strong></td><td><code>translate(tx, ty)</code>, <code>rotate(rad)</code>, <code>scale(sx, sy)</code>, <code>pushMatrix()</code>, <code>popMatrix()</code></td></tr>
+                <tr><td><strong>Matemáticas y Azar</strong></td><td><code>random(min, max)</code>, <code>randomSeed(n)</code>, <code>noise(x, y)</code>, <code>sin/cos/tan</code>, <code>radians()</code>, <code>degrees()</code>, <code>map()</code>, <code>constrain()</code>, <code>dist()</code>, <code>lerp()</code>, <code>PI</code>, <code>HALF_PI</code>, <code>TWO_PI</code></td></tr>
+                <tr><td><strong>Eventos</strong></td><td><code>mouseX</code>, <code>mouseY</code>, <code>mousePressed</code>, <code>key</code>, <code>keyCode</code>, <code>frameCount</code>, <code>millis()</code>, <code>hour()/minute()/second()</code>, <code>def mousePressed():</code>, <code>def keyPressed():</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div data-tab-panel="errores-f3" class="table-responsive" hidden>
+            <table class="data-table">
+              <thead><tr><th>Síntoma o Mensaje</th><th>Causa Habitual</th><th>Solución</th></tr></thead>
+              <tbody>
+                <tr><td><code>No sketch named X found</code></td><td>Nombre de carpeta distinto al archivo <code>.pyde</code></td><td>Renombra la carpeta para que coincida exactamente (<code>P1A/P1A.pyde</code>).</td></tr>
+                <tr><td>Ventana de error con Java</td><td>Python Mode no activado en Processing</td><td>Cambia el selector superior derecho de "Java" a "Python".</td></tr>
+                <tr><td>Pantalla negra o estela infinita</td><td><code>background()</code> al final o ausente en <code>draw()</code></td><td>Mueve <code>background()</code> a la primera línea de <code>draw()</code>.</td></tr>
+                <tr><td>La figura no se mueve</td><td>Olvidaste <code>global</code> dentro de <code>draw()</code></td><td>Añade <code>global px, py</code> al inicio de <code>draw()</code>.</td></tr>
+                <tr><td>Figuras salen en posición rara</td><td><code>translate()</code> / <code>rotate()</code> acumulados</td><td>Envuelve cada dibujo en <code>pushMatrix()</code> y <code>popMatrix()</code>.</td></tr>
+                <tr><td><code>TypeError: 'float' can't be used as index</code></td><td>Pasaste un decimal a <code>range()</code></td><td>Convierte con <code>range(int(n))</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div data-tab-panel="biblio-f3" class="interactive-panel" hidden>
+            <div class="compare-grid">
+              <div>
+                <h4>Libros de la Fase 3</h4>
+                <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                  <li><strong>Base:</strong> Bunn, T. (2021). <em>Learn Python Visually: Creative Coding with Processing.py</em>.</li>
+                  <li>Reas &amp; Fry (2014). <em>Processing: A Programming Handbook</em>.</li>
+                  <li>Shiffman, D. (2015). <em>Learning Processing</em> &amp; <em>The Nature of Code</em>.</li>
+                  <li>Pearson, M. (2011). <em>Generative Art</em> · Bohnacker et al. (2012). <em>Generative Design</em>.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Documentación y Galerías</h4>
+                <ul style="margin:0.5rem 0 0 1.2rem;color:var(--color-zinc-300);font-size:0.9rem;line-height:1.7;">
+                  <li><a href="https://py5coding.org/" target="_blank" rel="noopener noreferrer">Documentación oficial de py5</a></li>
+                  <li><a href="https://py.processing.org/reference/" target="_blank" rel="noopener noreferrer">Referencia Processing.py</a></li>
+                  <li><a href="https://openprocessing.org/" target="_blank" rel="noopener noreferrer">OpenProcessing (Galería creativa)</a></li>
+                  <li><a href="https://thecodingtrain.com/" target="_blank" rel="noopener noreferrer">The Coding Train (Daniel Shiffman)</a></li>
+                  <li><a href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener noreferrer">PEP 8 — Guía de Estilo Python</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST DETALLADO (39 ÍTEMS) + MATRIZ AUTOPERCEPCIÓN + HITOS GLOBALES -->
+    <section id="evaluacion-f3" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Autoevaluación Fase 3</p>
+          <h2>Checklist Técnico (39 Ítems) y Matriz de Autopercepción</h2>
+          <span class="mosaic-bar" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></span>
+          <p class="section-desc">Marca cada punto únicamente cuando logres ejecutar la tarea sin ayuda externa.</p>
+        </div>
+
+        <div class="checklist-toolbar">
+          <div class="cl-toolbar-left">
+            <div class="cl-toolbar-stats">
+              <span class="cl-global-count" id="f3-cl-count">0 / 39 (0%)</span>
+              <span class="cl-global-pct">Meta promoción: ≥ 85%</span>
+            </div>
+            <div class="cl-global-track"><div class="cl-global-fill" id="f3-cl-bar"></div></div>
+          </div>
+          <button type="button" class="cl-reset-btn" id="f3-cl-reset">Reiniciar Fase 3</button>
+        </div>
+
+        <div class="checklist-blocks" data-phase-checklist data-storage-key="py_ruta_f3_checklist" data-count-id="f3-cl-count" data-bar-id="f3-cl-bar" data-reset-id="f3-cl-reset">
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 0 — Gestión del Entorno</span><span class="cl-block-count">0 / 5</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Instalación de Processing y activación exitosa del Python Mode.</label></li>
+              <li><label><input type="checkbox" /> Capacidad de crear, salvar y procesar un nuevo sketch de forma autónoma.</label></li>
+              <li><label><input type="checkbox" /> Reconocimiento de la interfaz: lienzo de código, consola y ventana visual.</label></li>
+              <li><label><input type="checkbox" /> Interpretación de logs de error para localizar fallos.</label></li>
+              <li><label><input type="checkbox" /> Diferenciación entre problemas de sintaxis e indentación.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 1 — Coordenadas y Gráficos</span><span class="cl-block-count">0 / 10</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Comprensión del plano: origen en (0, 0) y eje Y descendente.</label></li>
+              <li><label><input type="checkbox" /> Predicción espacial en papel antes de ejecutar el código.</label></li>
+              <li><label><input type="checkbox" /> Uso de <code>width</code> y <code>height</code> para posicionamiento relativo.</label></li>
+              <li><label><input type="checkbox" /> Dominio de primitivas: <code>line()</code>, <code>rect()</code>, <code>circle()</code>, <code>triangle()</code>.</label></li>
+              <li><label><input type="checkbox" /> Distinción entre relleno (<code>fill</code>) y contorno (<code>stroke</code>).</label></li>
+              <li><label><input type="checkbox" /> Manejo de colores en RGB, HSB y Hexadecimal.</label></li>
+              <li><label><input type="checkbox" /> Uso de opacidad (alfa) para capas visuales.</label></li>
+              <li><label><input type="checkbox" /> Trazado con <code>curve()</code> / <code>bezier()</code> y puntos de control.</label></li>
+              <li><label><input type="checkbox" /> Parametrización dinámica con variables en lugar de números fijos.</label></li>
+              <li><label><input type="checkbox" /> Integración de <code>text()</code> con alineación y tamaño.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 2 — Estructuras Condicionales</span><span class="cl-block-count">0 / 6</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Diferenciar asignación (<code>=</code>) de igualdad (<code>==</code>).</label></li>
+              <li><label><input type="checkbox" /> Evaluar mentalmente comparaciones y lógica booleana.</label></li>
+              <li><label><input type="checkbox" /> Escribir bloques <code>if</code> respetando la indentación obligatoria.</label></li>
+              <li><label><input type="checkbox" /> Estructurar flujos <code>if / elif / else</code> con jerarquía correcta.</label></li>
+              <li><label><input type="checkbox" /> Combinar condiciones con <code>and</code>, <code>or</code> y <code>not</code>.</label></li>
+              <li><label><input type="checkbox" /> Diagnosticar y corregir ramas inalcanzables.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 3 — Bucles e Iteración</span><span class="cl-block-count">0 / 7</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Entender la iteración como optimización de repeticiones.</label></li>
+              <li><label><input type="checkbox" /> Construir bucles <code>while</code> evitando bucles infinitos.</label></li>
+              <li><label><input type="checkbox" /> Dominar <code>for</code> y <code>range(inicio, fin, salto)</code>.</label></li>
+              <li><label><input type="checkbox" /> Usar la variable del bucle para calcular posición, escala o color.</label></li>
+              <li><label><input type="checkbox" /> Controlar ciclos internamente con <code>break</code> y <code>continue</code>.</label></li>
+              <li><label><input type="checkbox" /> Construir rejillas 2D con bucles anidados.</label></li>
+              <li><label><input type="checkbox" /> Aplicar <code>random()</code> y <code>randomSeed()</code> para arte generativo.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 4 — Funciones y Modularidad</span><span class="cl-block-count">0 / 7</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Aplicar el principio DRY (No repetir código).</label></li>
+              <li><label><input type="checkbox" /> Declarar e invocar funciones con <code>def</code>.</label></li>
+              <li><label><input type="checkbox" /> Usar argumentos posicionales, por nombre y valores por defecto.</label></li>
+              <li><label><input type="checkbox" /> Devolver valores calculados con <code>return</code>.</label></li>
+              <li><label><input type="checkbox" /> Comprender ámbito local vs. <code>global</code>.</label></li>
+              <li><label><input type="checkbox" /> Refactorizar código repetitivo en funciones limpias.</label></li>
+              <li><label><input type="checkbox" /> Aplicar trigonometría (<code>sin/cos</code>) y <code>map()</code> en movimiento.</label></li>
+            </ul>
+          </div>
+
+          <div class="cl-block">
+            <div class="cl-block-header"><span class="cl-block-title">Bloque 5 — Proyectos Interactivos</span><span class="cl-block-count">0 / 4</span></div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar"></div></div>
+            <ul class="cl-list" data-scope="phase">
+              <li><label><input type="checkbox" /> Dominar <code>setup()</code>, <code>draw()</code>, <code>frameRate</code> y variables de estado.</label></li>
+              <li><label><input type="checkbox" /> Aislar transformaciones con <code>pushMatrix()</code> y <code>popMatrix()</code>.</label></li>
+              <li><label><input type="checkbox" /> Detectar rebotes y proximidad espacial con <code>dist()</code>.</label></li>
+              <li><label><input type="checkbox" /> Implementar interactividad con ratón/teclado y listas de entidades.</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- MATRIZ DE AUTOPERCEPCIÓN + HITOS GLOBALES -->
+        <div class="compare-grid" style="margin-top:2rem;">
+          <div class="interactive-panel">
+            <h3>Matriz de Autopercepción (Escala 1 a 5)</h3>
+            <p style="color:var(--color-zinc-400);font-size:0.88rem;margin:0.35rem 0 1rem;">Criterio de promoción a Fase 4: promedio superior a 4.0.</p>
+            <div class="rubric-matrix" id="f3-self-matrix">
+              <div class="self-rating-row" data-comp="c1"><span>Traducción visual a coordenadas</span><div class="rating-buttons"><button type="button" class="rating-btn" data-val="1">1</button><button type="button" class="rating-btn" data-val="2">2</button><button type="button" class="rating-btn" data-val="3">3</button><button type="button" class="rating-btn" data-val="4">4</button><button type="button" class="rating-btn" data-val="5">5</button></div></div>
+              <div class="self-rating-row" data-comp="c2"><span>Toma de decisiones (<code>if/elif</code>)</span><div class="rating-buttons"><button type="button" class="rating-btn" data-val="1">1</button><button type="button" class="rating-btn" data-val="2">2</button><button type="button" class="rating-btn" data-val="3">3</button><button type="button" class="rating-btn" data-val="4">4</button><button type="button" class="rating-btn" data-val="5">5</button></div></div>
+              <div class="self-rating-row" data-comp="c3"><span>Optimización con bucles</span><div class="rating-buttons"><button type="button" class="rating-btn" data-val="1">1</button><button type="button" class="rating-btn" data-val="2">2</button><button type="button" class="rating-btn" data-val="3">3</button><button type="button" class="rating-btn" data-val="4">4</button><button type="button" class="rating-btn" data-val="5">5</button></div></div>
+              <div class="self-rating-row" data-comp="c4"><span>Encapsulación en funciones</span><div class="rating-buttons"><button type="button" class="rating-btn" data-val="1">1</button><button type="button" class="rating-btn" data-val="2">2</button><button type="button" class="rating-btn" data-val="3">3</button><button type="button" class="rating-btn" data-val="4">4</button><button type="button" class="rating-btn" data-val="5">5</button></div></div>
+              <div class="self-rating-row" data-comp="c5"><span>Sistemas interactivos animados</span><div class="rating-buttons"><button type="button" class="rating-btn" data-val="1">1</button><button type="button" class="rating-btn" data-val="2">2</button><button type="button" class="rating-btn" data-val="3">3</button><button type="button" class="rating-btn" data-val="4">4</button><button type="button" class="rating-btn" data-val="5">5</button></div></div>
+              <div class="self-rating-row" data-comp="c6"><span>Depuración autónoma</span><div class="rating-buttons"><button type="button" class="rating-btn" data-val="1">1</button><button type="button" class="rating-btn" data-val="2">2</button><button type="button" class="rating-btn" data-val="3">3</button><button type="button" class="rating-btn" data-val="4">4</button><button type="button" class="rating-btn" data-val="5">5</button></div></div>
+            </div>
+            <p id="f3-self-avg" style="margin-top:0.9rem;font-family:var(--font-mono);font-size:0.86rem;color:var(--color-python-yellow);"></p>
+          </div>
+
+          <div>
+            <div class="cl-block" id="block-b3">
+              <div class="cl-block-header">
+                <span class="cl-block-title">Hitos Globales Fase 3 (Sincronizados)</span>
+                <span class="cl-block-count" id="count-b3">0 / 5</span>
+              </div>
+              <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b3"></div></div>
+              <ul class="cl-list">
+                <li><label><input type="checkbox" data-milestone-id="f3-m1" /> Dominar el plano cartesiano y coordenadas en pantalla.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f3-m2" /> Implementar estructuras condicionales <code>if</code> / <code>else</code>.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f3-m3" /> Automatizar repeticiones mediante bucles <code>for</code>.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f3-m4" /> Controlar iteraciones condicionales con bucles <code>while</code>.</label></li>
+                <li><label><input type="checkbox" data-milestone-id="f3-m5" /> Crear funciones modulares con parámetros y retornos.</label></li>
+              </ul>
+            </div>
+
+            <div class="phase-pager" style="margin-top:1.25rem;">
+              <div>
+                <strong style="display:block;color:var(--color-white);">Lectura puente antes de Fase 4</strong>
+                <span style="font-size:0.88rem;color:var(--color-zinc-400);">Lee los capítulos 7 y 8 de <em>Learn Python Visually</em> (listas, diccionarios, CSV/JSON).</span>
+              </div>
+              <div class="phase-pager-links">
+                <a href="fase-2.html" class="btn btn-ghost">← Fase 2</a>
+                <a href="fase-4.html" class="btn btn-primary">Ir a Fase 4 ➔</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="mosaic-strip" aria-hidden="true"><span class="seg-red"></span><span class="seg-orange"></span><span class="seg-yellow"></span><span class="seg-green"></span><span class="seg-blue"></span><span class="seg-purple"></span></div>
+    <div class="container footer-inner">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+        <p>© 2026 Python Colombia · Hoja de Ruta Nacional · Fase 3 · Licencia MIT</p>
+        <a href="index.html">Volver al Mapa General</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.PAGE_SNIPPETS = {
+      cuadrantes: "# P2.A: Lógica de 4 cuadrantes con if/elif/else y and\ndef clasificar_cuadrante(px, py, cx=280, cy=180):\n    if px < cx and py < cy:\n        return 'R (Arriba-Izquierda)'\n    elif px >= cx and py < cy:\n        return 'B (Arriba-Derecha)'\n    elif px < cx and py >= cy:\n        return 'P (Abajo-Izquierda)'\n    else:\n        return 'O (Abajo-Derecha)'\n\nfor punto in [(120, 90), (310, 90), (280, 180), (100, 270)]:\n    print(punto, '->', clasificar_cuadrante(*punto))",
+      remap_term: "# P2.B: Reescalar Y de pantalla a temperatura (-10°C a 50°C)\ndef remap(v, i1, f1, i2, f2):\n    return i2 + (f2 - i2) * ((v - i1) / (f1 - i1))\n\nfor mouse_y in [300, 240, 180, 120, 60]:\n    temp = remap(mouse_y, 300, 60, -10, 50)\n    print(f'mouseY={mouse_y:3d} -> {temp:5.1f} °C')",
+      truchet_txt: "# P3.B: Rejilla 2D con bucles anidados y random.seed()\nimport random\nrandom.seed(2026)\nfor fila in range(6):\n    linea = ''\n    for col in range(12):\n        linea += '╱' if random.random() < 0.5 else '╲'\n    print(linea)",
+      lissajous: "# P4.B: Función matemática que retorna coordenadas (x, y)\nimport math\ndef punto_lissajous(t, A=100, B=100, a=3, b=4, delta=0):\n    return round(A * math.sin(a * t + delta), 1), round(B * math.sin(b * t), 1)\n\nfor i in range(6):\n    t = (2 * math.pi) * i / 12\n    print(f'Paso {i}: {punto_lissajous(t)}')"
+    };
+  </script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var canvas = document.getElementById('f3-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var caption = document.getElementById('sim-caption');
+      var extra = document.getElementById('sim-extra-controls');
+      var mode = 'p1a';
+      var animId = null;
+      var mx = 280, my = 180;
+      var seedSeed = 1;
+
+      function mulberry32(a) {
+        return function () {
+          var t = a += 0x6D2B79F5;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      var fish = Array.from({ length: 8 }, function (_, i) {
+        return { x: 60 + i * 60, y: 70 + (i % 4) * 55, vx: (i % 2 ? 1.4 : -1.4), vy: 0.3, r: 12 + (i % 3) * 4, col: ['#ffd43b', '#f58220', '#4b8bbe', '#e24329'][i % 4] };
+      });
+      var bubbles = Array.from({ length: 14 }, function (_, i) {
+        return { x: 35 + i * 38, y: 320 - (i * 22) % 280, vy: 0.7 + (i % 3) * 0.35, r: 3 + (i % 4) };
+      });
+      var tTick = 0;
+
+      canvas.addEventListener('mousemove', function (e) {
+        var rect = canvas.getBoundingClientRect();
+        mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+        my = (e.clientY - rect.top) * (canvas.height / rect.height);
+      });
+
+      function drawP1A() {
+        ctx.fillStyle = '#87ceeb';
+        ctx.fillRect(0, 0, 560, 360);
+        var cols = ['#FF0000', '#FF9900', '#FFFF00', '#00CC00', '#0099FF', '#6633FF'];
+        for (var i = 0; i < cols.length; i++) {
+          ctx.beginPath();
+          ctx.fillStyle = cols[i];
+          ctx.arc(280, 320, 230 - i * 24, Math.PI, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.fillStyle = '#87ceeb';
+        ctx.arc(280, 320, 230 - 6 * 24, Math.PI, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawP2A() {
+        ctx.fillStyle = '#14192d';
+        ctx.fillRect(0, 0, 560, 360);
+        ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+        ctx.beginPath(); ctx.moveTo(280, 0); ctx.lineTo(280, 360); ctx.moveTo(0, 180); ctx.lineTo(560, 180); ctx.stroke();
+        var col = '#f58220', lbl = 'O (Abajo-Derecha)';
+        if (mx < 280 && my < 180) { col = '#e24329'; lbl = 'R (Arriba-Izquierda)'; }
+        else if (mx >= 280 && my < 180) { col = '#4b8bbe'; lbl = 'B (Arriba-Derecha)'; }
+        else if (mx < 280 && my >= 180) { col = '#5c4ee5'; lbl = 'P (Abajo-Izquierda)'; }
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(mx, my, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px Geist Mono, monospace';
+        ctx.fillText('Cuadrante: ' + lbl, 16, 26);
+      }
+
+      function drawP3B() {
+        ctx.fillStyle = '#f5f6fa';
+        ctx.fillRect(0, 0, 560, 360);
+        var rng = mulberry32(seedSeed * 1337);
+        var c = 40;
+        ctx.strokeStyle = '#1e3c78';
+        ctx.lineWidth = 4;
+        for (var y = 0; y < 360; y += c) {
+          for (var x = 0; x < 560; x += c) {
+            if (rng() < 0.5) {
+              ctx.beginPath(); ctx.arc(x, y, c / 2, 0, Math.PI / 2); ctx.stroke();
+              ctx.beginPath(); ctx.arc(x + c, y + c, c / 2, Math.PI, Math.PI * 1.5); ctx.stroke();
+            } else {
+              ctx.beginPath(); ctx.arc(x + c, y, c / 2, Math.PI / 2, Math.PI); ctx.stroke();
+              ctx.beginPath(); ctx.arc(x, y + c, c / 2, Math.PI * 1.5, Math.PI * 2); ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function drawP5B() {
+        ctx.fillStyle = '#0d0d1a';
+        ctx.fillRect(0, 0, 560, 360);
+        var cx = 280, cy = 180, R = 135;
+        ctx.strokeStyle = '#ffd43b'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        for (var i = 0; i < 12; i++) {
+          var a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * (R - 14), cy + Math.sin(a) * (R - 14));
+          ctx.lineTo(cx + Math.cos(a) * (R - 4), cy + Math.sin(a) * (R - 4));
+          ctx.stroke();
+        }
+        var now = new Date();
+        var s = now.getSeconds() + now.getMilliseconds() / 1000;
+        var m = now.getMinutes() + s / 60;
+        var h = (now.getHours() % 12) + m / 60;
+        function hand(ang, len, w, col) {
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang - Math.PI / 2);
+          ctx.strokeStyle = col; ctx.lineWidth = w;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len, 0); ctx.stroke(); ctx.restore();
+        }
+        hand((h / 12) * Math.PI * 2, 70, 5, '#ffffff');
+        hand((m / 60) * Math.PI * 2, 102, 3, '#4b8bbe');
+        hand((s / 60) * Math.PI * 2, 116, 1.5, '#e24329');
+      }
+
+      function drawIntegrador() {
+        tTick += 0.04;
+        ctx.fillStyle = '#0b192c';
+        ctx.fillRect(0, 0, 560, 360);
+        ctx.fillStyle = '#c2a670'; ctx.fillRect(0, 325, 560, 35);
+        for (var a = 0; a < 7; a++) {
+          var ax = 50 + a * 78;
+          ctx.strokeStyle = '#2fb350'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(ax, 330);
+          ctx.quadraticCurveTo(ax + Math.sin(tTick + a) * 16, 285, ax + Math.sin(tTick * 1.3 + a) * 12, 240);
+          ctx.stroke();
+        }
+        bubbles.forEach(function (b) {
+          b.y -= b.vy; if (b.y < 10) b.y = 325;
+          ctx.strokeStyle = 'rgba(200,240,255,0.5)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+        });
+        fish.forEach(function (f) {
+          var dx = f.x - mx, dy = f.y - my;
+          if (Math.hypot(dx, dy) < 85) { f.vx = (dx >= 0 ? 3.2 : -3.2); }
+          else if (Math.abs(f.vx) > 1.6) { f.vx *= 0.96; }
+          f.x += f.vx; f.y += Math.sin(tTick + f.x * 0.02) * 0.4;
+          if (f.x < 25) { f.x = 25; f.vx = Math.abs(f.vx); }
+          if (f.x > 535) { f.x = 535; f.vx = -Math.abs(f.vx); }
+          ctx.save(); ctx.translate(f.x, f.y); if (f.vx < 0) ctx.scale(-1, 1);
+          ctx.fillStyle = f.col;
+          ctx.beginPath(); ctx.ellipse(0, 0, f.r, f.r * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-f.r, 0); ctx.lineTo(-f.r - 9, -7); ctx.lineTo(-f.r - 9, 7); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#0d0d1a'; ctx.beginPath(); ctx.arc(f.r * 0.45, -2, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      function loop() {
+        if (mode === 'p2a') drawP2A();
+        else if (mode === 'p5b') drawP5B();
+        else if (mode === 'integrador') drawIntegrador();
+        animId = requestAnimationFrame(loop);
+      }
+
+      function setMode(m) {
+        mode = m;
+        if (animId) { cancelAnimationFrame(animId); animId = null; }
+        extra.innerHTML = '';
+        if (m === 'p1a') {
+          caption.textContent = 'P1.A Arcoíris: 6 bandas trazadas con un solo bucle for y colores hexadecimales.';
+          drawP1A();
+        } else if (m === 'p2a') {
+          caption.textContent = 'P2.A Cuatro Cuadrantes: mueve el cursor sobre el lienzo para ver cómo if/elif/else + and cambian el color.';
+          loop();
+        } else if (m === 'p3b') {
+          caption.textContent = 'P3.B Mosaico de Truchet: rejilla de bucles anidados donde random() elige entre 2 variantes de arco.';
+          var btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'btn btn-primary'; btn.textContent = 'Nueva semilla aleatoria';
+          btn.onclick = function () { seedSeed++; drawP3B(); };
+          extra.appendChild(btn);
+          drawP3B();
+        } else if (m === 'p5b') {
+          caption.textContent = 'P5.B Reloj Analógico: hora real del sistema con transformaciones aisladas (pushMatrix/popMatrix).';
+          loop();
+        } else if (m === 'integrador') {
+          caption.textContent = 'P_INTEGRADOR Acuario Nocturno: mueve el cursor cerca de los peces para asustarlos.';
+          loop();
+        }
+      }
+
+      document.querySelectorAll('#sim-buttons [data-sim]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('#sim-buttons [data-sim]').forEach(function (x) { x.classList.remove('is-active'); });
+          b.classList.add('is-active');
+          setMode(b.getAttribute('data-sim'));
+        });
+      });
+      setMode('p1a');
+    })();
+  </script>
+</body>
+</html>

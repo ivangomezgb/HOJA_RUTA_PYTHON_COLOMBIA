@@ -3,210 +3,506 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoja de Ruta Python — Python Colombia </title>
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Hoja de Ruta Python — Python Colombia</title>
+  <meta name="description" content="Una guía inclusiva, accesible y exhaustiva diseñada por la comunidad Python Colombia para aprender programación en Python desde cero hasta la industria." />
+  <link rel="icon" type="image/png" href="assets/emblema-python-colombia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
   <!-- BARRA DE PROGRESO DE LECTURA -->
-  <div id="read-progress" role="progressbar" aria-label="Progreso de lectura"></div>
+  <div id="read-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 
-  <!-- BOTÓN FLOTANTE SIDEBAR (Móvil) -->
-  <button class="sidebar-fab" id="sidebar-fab" aria-label="Abrir menú de navegación">
-    <span class="fab-icon">&#9776;</span>
-  </button>
-
-  <!-- BOTÓN RE-ABRIR SIDEBAR (Desktop) -->
-  <button class="sidebar-reopen" id="sidebar-reopen" aria-label="Mostrar navegación">&#9776;</button>
-
-  <!-- OVERLAY MÓVIL -->
-  <div class="sidebar-overlay" id="sidebar-overlay"></div>
-
-  <!-- SIDEBAR DE NAVEGACIÓN -->
-  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
-    <div class="sidebar-header">
-      <span class="sidebar-brand">Python Colombia</span>
-      <button class="sidebar-close" id="sidebar-close" aria-label="Cerrar menú">&#x2715;</button>
+  <!-- HEADER SUPERIOR STICKY (ESTILO PYTHON.ORG.CO) -->
+  <header class="site-header" id="site-header">
+    <div class="mosaic-strip" aria-hidden="true">
+      <span class="seg-red"></span>
+      <span class="seg-orange"></span>
+      <span class="seg-yellow"></span>
+      <span class="seg-green"></span>
+      <span class="seg-blue"></span>
+      <span class="seg-purple"></span>
     </div>
-    <nav class="sidebar-nav">
+
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" aria-label="Python Colombia — ir al inicio">
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <span class="brand-subtag">HOJA DE RUTA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#principios" class="nav-link" data-section="principios">Principios</a>
+        <a href="#ruta" class="nav-link" data-section="ruta">Ruta</a>
+        <a href="#fases" class="nav-link" data-section="fases">Fases</a>
+        <a href="#estudiantes" class="nav-link" data-section="estudiantes">Guías</a>
+        <a href="#videos" class="nav-link" data-section="videos">Videos</a>
+        <a href="#enlaces" class="nav-link" data-section="enlaces">Recursos</a>
+        <a href="#checklist" class="nav-link" data-section="checklist">Checklist</a>
+        <a href="#playground" class="nav-link" data-section="playground">Playground</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#checklist" class="nav-progress-pill" id="nav-progress-btn" title="Ir a tu Checklist Personal">
+          <span class="nav-progress-label">Hitos</span>
+          <span class="nav-progress-count" id="nav-progress-count">0/30</span>
+          <span class="nav-progress-track" aria-hidden="true"><span class="nav-progress-fill" id="nav-progress-bar"></span></span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="index-drawer" aria-label="Abrir índice completo de secciones">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <span class="menu-toggle-text">Índice</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA RÁPIDA DE FASES (MULTIPÁGINA) -->
+  <nav class="phase-stepper" aria-label="Navegación directa por fases">
+    <div class="container phase-stepper-inner">
+      <a href="index.html" class="stepper-home is-current">Mapa General</a>
+      <a href="fase-1.html" class="stepper-link"><span class="stepper-dot seg-red" aria-hidden="true"></span>Fase 1 · Lógica (Sin código)</a>
+      <a href="fase-2.html" class="stepper-link"><span class="stepper-dot seg-orange" aria-hidden="true"></span>Fase 2 · Primeros Pasos</a>
+      <a href="fase-3.html" class="stepper-link"><span class="stepper-dot seg-yellow" aria-hidden="true"></span>Fase 3 · Visual &amp; py5</a>
+      <a href="fase-4.html" class="stepper-link"><span class="stepper-dot seg-green" aria-hidden="true"></span>Fase 4 · Problemas Reales</a>
+      <a href="fase-5.html" class="stepper-link"><span class="stepper-dot seg-blue" aria-hidden="true"></span>Fase 5 · Python Avanzado</a>
+      <a href="fase-6.html" class="stepper-link"><span class="stepper-dot seg-purple" aria-hidden="true"></span>Fase 6 · Frameworks &amp; Datos</a>
+    </div>
+  </nav>
+
+  <!-- OVERLAY & DRAWER LATERAL DE ÍNDICE COMPLETO -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="index-drawer" id="index-drawer" aria-label="Índice completo de la hoja de ruta" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-eyebrow">&gt;&gt;&gt; indice_ruta()</span>
+        <span class="drawer-brand">Python Colombia</span>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar índice">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Todas las secciones">
       <ul>
-        <li><a href="#principios" class="sidebar-link" data-section="principios">Principios & Enfoque</a></li>
-        <li><a href="#entorno" class="sidebar-link" data-section="entorno">Guía de Instalación</a></li>
-        <li><a href="#ruta" class="sidebar-link" data-section="ruta">Ruta de Aprendizaje</a></li>
+        <li><a href="#principios" class="drawer-link" data-section="principios">Principios &amp; Enfoque</a></li>
+        <li><a href="#entorno" class="drawer-link" data-section="entorno">Guía de Instalación</a></li>
+        <li><a href="#ruta" class="drawer-link" data-section="ruta">Ruta de Aprendizaje</a></li>
         <li>
-          <a href="#fases" class="sidebar-link" data-section="fases">Fases Detalladas (1 al 6)</a>
-          <ul class="sidebar-sub">
-            <li><a href="#fase1" class="sidebar-sublink">Fase 1. Pensamiento</a></li>
-            <li><a href="#fase2" class="sidebar-sublink">Fase 2. Primeros Pasos</a></li>
-            <li><a href="#fase3" class="sidebar-sublink">Fase 3. Visual & py5</a></li>
-            <li><a href="#fase4" class="sidebar-sublink">Fase 4. Problemas Reales</a></li>
-            <li><a href="#fase5" class="sidebar-sublink">Fase 5. Web & Django</a></li>
-            <li><a href="#fase6" class="sidebar-sublink">Fase 6. Datos & IA</a></li>
+          <a href="#fases" class="drawer-link" data-section="fases">Fases Detalladas (1 al 6)</a>
+          <ul class="drawer-sub">
+            <li><a href="fase-1.html" class="drawer-sublink">Fase 1. Pensamiento (Sin código)</a></li>
+            <li><a href="fase-2.html" class="drawer-sublink">Fase 2. Primeros Pasos</a></li>
+            <li><a href="fase-3.html" class="drawer-sublink">Fase 3. Visual &amp; py5</a></li>
+            <li><a href="fase-4.html" class="drawer-sublink">Fase 4. Problemas Reales</a></li>
+            <li><a href="fase-5.html" class="drawer-sublink">Fase 5. Python Avanzado</a></li>
+            <li><a href="fase-6.html" class="drawer-sublink">Fase 6. Frameworks &amp; Datos</a></li>
           </ul>
         </li>
-        <li><a href="#estudiantes" class="sidebar-link" data-section="estudiantes">Manual del Estudiante</a></li>
-        <li><a href="#errores" class="sidebar-link" data-section="errores">Diagnóstico de Errores</a></li>
-        <li><a href="#comandos" class="sidebar-link" data-section="comandos">Terminal & Git CheatSheet</a></li>
-        <li><a href="#videos" class="sidebar-link" data-section="videos">Videos & Clases</a></li>
-        <li><a href="#enlaces" class="sidebar-link" data-section="enlaces">Recursos y Bibliografía</a></li>
-        <li><a href="#faq" class="sidebar-link" data-section="faq">Preguntas Frecuentes</a></li>
-        <li><a href="#checklist" class="sidebar-link" data-section="checklist">Checklist Personal (+30)</a></li>
-        <li><a href="#playground" class="sidebar-link" data-section="playground">Playground Python</a></li>
+        <li><a href="#estudiantes" class="drawer-link" data-section="estudiantes">Manual del Estudiante</a></li>
+        <li><a href="#errores" class="drawer-link" data-section="errores">Diagnóstico de Errores</a></li>
+        <li><a href="#comandos" class="drawer-link" data-section="comandos">Terminal &amp; Git CheatSheet</a></li>
+        <li><a href="#videos" class="drawer-link" data-section="videos">Videos &amp; Clases</a></li>
+        <li><a href="#enlaces" class="drawer-link" data-section="enlaces">Recursos y Bibliografía</a></li>
+        <li><a href="#faq" class="drawer-link" data-section="faq">Preguntas Frecuentes</a></li>
+        <li><a href="#checklist" class="drawer-link" data-section="checklist">Checklist Personal (+30)</a></li>
+        <li><a href="#playground" class="drawer-link" data-section="playground">Playground Python</a></li>
       </ul>
     </nav>
-    <div class="sidebar-progress">
-      <div class="sp-label">Tu progreso general</div>
+
+    <div class="drawer-progress">
+      <div class="sp-top">
+        <span class="sp-label">Tu progreso general</span>
+        <span class="sp-count" id="sp-count">0 / 30</span>
+      </div>
       <div class="sp-bar-wrap"><div class="sp-bar" id="sp-bar"></div></div>
-      <div class="sp-count" id="sp-count">0 / 30</div>
     </div>
   </aside>
 
-  <!-- LAYOUT PRINCIPAL -->
-  <div class="layout">
+  <main id="main-content">
 
-    <!-- HERO SECCIÓN -->
-    <header class="hero">
+    <!-- HERO SECCIÓN (NIGHT + >>> WATERMARK + PANEL INTERACTIVO DE FASES) -->
+    <section id="hero" class="hero section--night">
+      <span class="hero-watermark" aria-hidden="true">&gt;&gt;&gt;</span>
+      <div class="container hero-grid">
+
+        <div class="hero-copy reveal is-visible">
+          <p class="hero-eyebrow">
+            <span class="mosaic-bar" aria-hidden="true">
+              <span class="seg-red"></span>
+              <span class="seg-orange"></span>
+              <span class="seg-yellow"></span>
+              <span class="seg-green"></span>
+              <span class="seg-blue"></span>
+              <span class="seg-purple"></span>
+            </span>
+            <span>Proyecto Nacional · Python Colombia</span>
+          </p>
+
+          <h1>
+            Hoja de Ruta en Tech:
+            <span class="text-yellow">Aprender <span class="text-white">sin</span> Miedo</span>
+          </h1>
+
+          <p class="hero-tagline">¡De cero a producción con la comunidad!</p>
+
+          <p class="hero-desc">
+            Una guía inclusiva, accesible y exhaustiva diseñada por Python Colombia para desarrollar
+            pensamiento lógico desde cero sin código, perder el miedo a la programación y dominar Python hasta el ecosistema de frameworks e industria.
+          </p>
+
+          <div class="hero-actions">
+            <a href="fase-1.html" class="btn btn-primary">Empezar desde cero (Fase 1)</a>
+            <a href="#ruta" class="btn btn-outline-green">Ver mapa de 6 fases</a>
+          </div>
+        </div>
+
+        <div class="hero-panel-col reveal is-visible" style="transition-delay: 120ms;">
+          <div class="hero-terminal" role="region" aria-label="Panel interactivo de la hoja de ruta">
+            <div class="terminal-topbar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="seg-red"></span>
+                <span class="seg-orange"></span>
+                <span class="seg-yellow"></span>
+                <span class="seg-green"></span>
+                <span class="seg-blue"></span>
+                <span class="seg-purple"></span>
+              </div>
+              <span class="terminal-prompt">&gt;&gt;&gt; hoja_de_ruta.estado()</span>
+            </div>
+
+            <div class="hero-stats-grid">
+              <div class="hero-stat-tile">
+                <span class="stat-num">6</span>
+                <span class="stat-label">Fases Clave</span>
+              </div>
+              <div class="hero-stat-tile">
+                <span class="stat-num">18+</span>
+                <span class="stat-label">Recursos Abiertos</span>
+              </div>
+              <div class="hero-stat-tile">
+                <span class="stat-num">30</span>
+                <span class="stat-label">Hitos de Progreso</span>
+              </div>
+            </div>
+
+            <div class="hero-progress-box">
+              <div class="hero-prog-meta">
+                <span>Tu progreso guardado</span>
+                <span><strong id="hero-prog-count">0 / 30</strong> · <span id="hero-prog-pct">0%</span></span>
+              </div>
+              <div class="hero-prog-track"><div class="hero-prog-fill" id="hero-prog-bar"></div></div>
+            </div>
+
+            <div class="hero-phase-preview" id="hero-phase-preview" aria-live="polite">
+              <div class="hpp-meta">
+                <span class="badge badge--active" id="hpp-badge">Fase 3 · Visual</span>
+                <span class="hpp-hours" id="hpp-hours">46 Horas · 8 Semanas</span>
+              </div>
+              <h2 class="hpp-title" id="hpp-title">3. Programación Visual y Creativa (py5)</h2>
+              <p class="hpp-desc" id="hpp-desc">Coordenadas, condicionales if, bucles for/while, funciones, animación y 11 proyectos visuales en Processing / Colab.</p>
+              <div class="hpp-footer">
+                <span class="hpp-tools" id="hpp-tools">Google Colab · lienzo.py · py5 · Processing 4</span>
+                <div style="display:flex;gap:0.85rem;align-items:center;">
+                  <a href="#fase3" class="hpp-link" id="hpp-link" data-open-phase="fase3">Resumen ↓</a>
+                  <a href="fase-3.html" class="hpp-link" id="hpp-page-link">Abrir módulo ➔</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="hero-phase-pills" aria-label="Explorar fases en el panel">
+            <li><button type="button" class="hero-phase-pill" data-phase="1" aria-pressed="false"><span class="pill-dot seg-red" aria-hidden="true"></span>Fase 1 · Lógica</button></li>
+            <li><button type="button" class="hero-phase-pill" data-phase="2" aria-pressed="false"><span class="pill-dot seg-orange" aria-hidden="true"></span>Fase 2 · Python</button></li>
+            <li><button type="button" class="hero-phase-pill is-active" data-phase="3" aria-pressed="true"><span class="pill-dot seg-yellow" aria-hidden="true"></span>Fase 3 · py5</button></li>
+            <li><button type="button" class="hero-phase-pill" data-phase="4" aria-pressed="false"><span class="pill-dot seg-green" aria-hidden="true"></span>Fase 4 · Archivos</button></li>
+            <li><button type="button" class="hero-phase-pill" data-phase="5" aria-pressed="false"><span class="pill-dot seg-blue" aria-hidden="true"></span>Fase 5 · Avanzado</button></li>
+            <li><button type="button" class="hero-phase-pill" data-phase="6" aria-pressed="false"><span class="pill-dot seg-purple" aria-hidden="true"></span>Fase 6 · Frameworks</button></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 1. PRINCIPIOS DE LA RUTA -->
+    <section id="principios" class="section section--soft reveal">
       <div class="container">
-        <p class="cohort-label">Proyecto Nacional · Python Colombia & Boyacá Dev</p>
-        <h1>Hoja de Ruta en Tech: <span>Aprender sin Miedo</span></h1>
-        <p class="hero-desc">
-          Una guía inclusiva, accesible y exhaustiva diseñada por la comunidad para desarrollar
-          pensamiento lógico, perder el miedo a la programación y dominar el desarrollo en Python desde cero hasta la industria.
-        </p>
-        <div class="hero-stats">
-          <div class="hero-stat"><span class="stat-num">6</span><span class="stat-label">Fases Clave</span></div>
-          <div class="hero-stat"><span class="stat-num">15+</span><span class="stat-label">Recursos Abiertos</span></div>
-          <div class="hero-stat"><span class="stat-num">30</span><span class="stat-label">Hitos de Progreso</span></div>
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Fundamentos</p>
+          <h2>Principios Fundamentales de la Ruta</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Bases metodológicas para garantizar un aprendizaje humano, colaborativo, accesible y resiliente.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--4">
+          <article class="neo-card card-shadow--red">
+            <div class="card-cut-header block--red" aria-hidden="true">
+              <span>&gt;&gt;&gt; principio_01</span>
+            </div>
+            <div class="card-body">
+              <h3>Humanización &amp; Accesibilidad</h3>
+              <p>Uso de lenguaje inclusivo, diseño adaptable y referencias espaciales precisas para todo tipo de perfiles y dispositivos.</p>
+            </div>
+          </article>
+
+          <article class="neo-card card-shadow--orange">
+            <div class="card-cut-header block--orange" aria-hidden="true">
+              <span>&gt;&gt;&gt; principio_02</span>
+            </div>
+            <div class="card-body">
+              <h3>Aprender Haciendo</h3>
+              <p>Proyectos prácticos desde el primer día para entender lógica aplicada, conectando semilleros locales con la industria.</p>
+            </div>
+          </article>
+
+          <article class="neo-card card-shadow--green">
+            <div class="card-cut-header block--green" aria-hidden="true">
+              <span>&gt;&gt;&gt; principio_03</span>
+            </div>
+            <div class="card-body">
+              <h3>Resiliencia Técnica</h3>
+              <p>Disciplina y manejo del error como pilares del aprendizaje. Fomentar métodos propios de depuración antes que memorizar sintaxis.</p>
+            </div>
+          </article>
+
+          <article class="neo-card card-shadow--purple">
+            <div class="card-cut-header block--purple" aria-hidden="true">
+              <span>&gt;&gt;&gt; principio_04</span>
+            </div>
+            <div class="card-body">
+              <h3>Control de Versiones</h3>
+              <p>Integración temprana con Git, GitHub y GitLab documentando flujos de trabajo profesionales y despliegues continuos.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="objective-banner">
+          <div class="objective-lead">
+            <span class="objective-kicker">Objetivo central</span>
+            <div class="stepped-squares" aria-hidden="true">
+              <span class="sq-100"></span>
+              <span class="sq-60"></span>
+              <span class="sq-30"></span>
+            </div>
+          </div>
+          <div class="objective-content">
+            <p><strong>Objetivo central:</strong> El objetivo de esta ruta no es convertir a alguien en desarrollador desde el primer día, sino <strong>priorizar la intuición antes que la teoría</strong>, explicar con ejemplos visuales y cotidianos, evitar al inicio temas complejos (bases de datos, web o frameworks) y construir bases sólidas en lógica y Python puro para avanzar hacia automatización, datos, IA o cualquier framework profesional.</p>
+          </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main class="container">
-
-      <!-- PRINCIPIOS DE LA RUTA -->
-      <section id="principios" class="reveal">
-        <h2>Principios Fundamentales de la Ruta</h2>
-        <p class="section-desc">Bases metodológicas para garantizar un aprendizaje humano, colaborativo, accesible y resiliente.</p>
-        <div class="principles-grid">
-          <div class="principle-card">
-            <h3>Humanización & Accesibilidad</h3>
-            <p>Uso de lenguaje inclusivo, diseño adaptable y referencias espaciales precisas para todo tipo de perfiles y dispositivos.</p>
-          </div>
-          <div class="principle-card">
-            <h3>Aprender Haciendo</h3>
-            <p>Proyectos prácticos desde el primer día para entender lógica aplicada, conectando semilleros locales con la industria.</p>
-          </div>
-          <div class="principle-card">
-            <h3>Resiliencia Técnica</h3>
-            <p>Disciplina y manejo del error como pilares del aprendizaje. Fomentar métodos propios de depuración antes que memorizar sintaxis.</p>
-          </div>
-          <div class="principle-card">
-            <h3>Control de Versiones</h3>
-            <p>Integración temprana con Git, GitHub y GitLab documentando flujos de trabajo profesionales y despliegues continuos.</p>
-          </div>
+    <!-- 2. GUÍA DE INSTALACIÓN Y ENTORNO -->
+    <section id="entorno" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--orange">Configuración</p>
+          <h2>Guía de Instalación y Entorno de Desarrollo</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Paso a paso para configurar tu entorno local o en la nube antes de comenzar a escribir código en Python 3.12+.</p>
         </div>
-        <div class="result-box">
-          <strong>Objetivo central:</strong> Desarrollar pensamiento computacional, perder el miedo a la tecnología y estructurar bases sólidas para avanzar hacia automatización, web, bases de datos o inteligencia artificial.
-        </div>
-      </section>
 
-      <!-- GUÍA DE INSTALACIÓN Y ENTORNO -->
-      <section id="entorno" class="reveal">
-        <h2>Guía de Instalación y Entorno de Desarrollo</h2>
-        <p class="section-desc">Paso a paso para configurar tu entorno local o en la nube antes de comenzar a escribir código en Python 3.12+.</p>
-        <div class="principles-grid">
-          <div class="principle-card">
-            <h3>1. Instalación de Python 3.12+</h3>
-            <p>Descarga el instalador oficial desde <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. En Windows, asegúrate de marcar la casilla <strong>"Add Python.exe to PATH"</strong> al inicio.</p>
-          </div>
-          <div class="principle-card">
-            <h3>2. Editor Visual Studio Code</h3>
-            <p>Instala <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a> y añade la extensión oficial de Python para autocompletado, resaltado de sintaxis y depuración integrada.</p>
-          </div>
-          <div class="principle-card">
-            <h3>3. Cuadernos en Google Colab</h3>
-            <p>Si no puedes instalar programas locales, utiliza <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> para ejecutar cuadernos interactivos en la nube directamente desde tu navegador.</p>
-          </div>
-        </div>
-      </section>
+        <div class="cards-grid cards-grid--3">
+          <article class="neo-card card-shadow--blue install-card">
+            <div class="install-top">
+              <span class="step-tag">PASO 01</span>
+              <span class="mono-chip">Local</span>
+            </div>
+            <div class="card-body">
+              <h3>1. Instalación de Python 3.12+</h3>
+              <p>Descarga el instalador oficial desde <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">python.org</a>. En Windows, asegúrate de marcar la casilla <strong>"Add Python.exe to PATH"</strong> al inicio.</p>
+              <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" class="card-cta">Descargar Python ↗</a>
+            </div>
+          </article>
 
-      <!-- RUTA DE APRENDIZAJE -->
-      <section id="ruta" class="reveal">
-        <h2>Ruta de Aprendizaje General</h2>
-        <p class="section-desc">El mapa general estructurado en seis fases progresivas de formación.</p>
-        <ol class="phases">
-          <li class="phase phase--done">
-            <span class="phase-num">1</span>
-            <div class="phase-body">
-              <h3>Pensamiento Computacional (Sin código)</h3>
-              <p>Algoritmos lógicos, descomposición de problemas y modelo Entrada → Proceso → Salida.</p>
-              <span class="badge badge--prev">Fase 1</span>
+          <article class="neo-card card-shadow--blue install-card">
+            <div class="install-top">
+              <span class="step-tag">PASO 02</span>
+              <span class="mono-chip">Editor IDE</span>
+            </div>
+            <div class="card-body">
+              <h3>2. Editor Visual Studio Code</h3>
+              <p>Instala <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">VS Code</a> y añade la extensión oficial de Python para autocompletado, resaltado de sintaxis y depuración integrada.</p>
+              <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="card-cta">Obtener VS Code ↗</a>
+            </div>
+          </article>
+
+          <article class="neo-card card-shadow--blue install-card">
+            <div class="install-top">
+              <span class="step-tag">PASO 03</span>
+              <span class="mono-chip">En la Nube</span>
+            </div>
+            <div class="card-body">
+              <h3>3. Cuadernos en Google Colab</h3>
+              <p>Si no puedes instalar programas locales, utiliza <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab</a> para ejecutar cuadernos interactivos en la nube directamente desde tu navegador.</p>
+              <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="card-cta">Abrir Colab ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RUTA DE APRENDIZAJE GENERAL -->
+    <section id="ruta" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Mapa General</p>
+          <h2>Ruta de Aprendizaje General</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">El mapa general estructurado en seis fases progresivas de formación.</p>
+        </div>
+
+        <ol class="phases-grid">
+          <li class="phase-card phase--done">
+            <div class="phase-card-top">
+              <span class="phase-num">01</span>
+              <span class="badge badge--prev">Fase 1 · Sin código</span>
+            </div>
+            <h3>Pensamiento Computacional (Sin código)</h3>
+            <p>Aprende a pensar como programador sin tocar teclado: algoritmos lógicos, bugs cotidianos y modelo Entrada → Proceso → Salida.</p>
+            <div class="phase-card-foot">
+              <span class="phase-hours">10 Horas</span>
+              <a href="fase-1.html" class="phase-jump">Abrir Fase 1 ➔</a>
             </div>
           </li>
-          <li class="phase phase--done">
-            <span class="phase-num">2</span>
-            <div class="phase-body">
-              <h3>Primeros Pasos con Python</h3>
-              <p>Instalación, variables, tipos de datos primitivos, <code>print()</code>, <code>input()</code> y Turtle.</p>
-              <span class="badge badge--prev">Fase 2</span>
+
+          <li class="phase-card phase--done">
+            <div class="phase-card-top">
+              <span class="phase-num">02</span>
+              <span class="badge badge--prev">Fase 2 · Inicio</span>
+            </div>
+            <h3>Primeros Pasos con Python</h3>
+            <p>Qué ocurre al ejecutar <code>print("Hola Mundo")</code>, variables, tipos primitivos, <code>input()</code> y dibujos secuenciales con Turtle.</p>
+            <div class="phase-card-foot">
+              <span class="phase-hours">15 Horas</span>
+              <a href="fase-2.html" class="phase-jump">Abrir Fase 2 ➔</a>
             </div>
           </li>
-          <li class="phase phase--active">
-            <span class="phase-num">3</span>
-            <div class="phase-body">
-              <h3>Programación Visual y Creativa (py5)</h3>
-              <p>Plano cartesiano, condicionales <code>if</code>, bucles <code>for</code> / <code>while</code> y patrones gráficos.</p>
-              <span class="badge badge--active">Fase Actual</span>
+
+          <li class="phase-card phase--active">
+            <div class="phase-card-top">
+              <span class="phase-num">03</span>
+              <span class="badge badge--active">Fase 3 · Visual</span>
+            </div>
+            <h3>Programación Visual y Creativa (py5)</h3>
+            <p>Plano cartesiano, condicionales <code>if</code>, bucles <code>for</code> / <code>while</code>, funciones, animación y 11 proyectos visuales en Processing / Colab.</p>
+            <div class="phase-card-foot">
+              <span class="phase-hours">46 Horas · 8 Sem</span>
+              <a href="fase-3.html" class="phase-jump">Abrir Fase 3 ➔</a>
             </div>
           </li>
-          <li class="phase phase--next">
-            <span class="phase-num">4</span>
-            <div class="phase-body">
-              <h3>Problemas Reales y Archivos</h3>
-              <p>Listas, diccionarios, lectura y escritura de ficheros locales y automatización básica.</p>
-              <span class="badge badge--next">Fase Siguiente</span>
+
+          <li class="phase-card phase--next">
+            <div class="phase-card-top">
+              <span class="phase-num">04</span>
+              <span class="badge badge--next">Fase 4 · Real</span>
+            </div>
+            <h3>Python para Problemas Reales</h3>
+            <p>Estructuras "Big 4", CSV/JSON/SVG, datos sucios, automatización segura, PEP 8 y el integrador <em>Cuentas Claras</em> (6 cuadernos).</p>
+            <div class="phase-card-foot">
+              <span class="phase-hours">52 Horas · 9 Sem</span>
+              <a href="fase-4.html" class="phase-jump">Abrir Fase 4 ➔</a>
             </div>
           </li>
-          <li class="phase phase--future">
-            <span class="phase-num">5</span>
-            <div class="phase-body">
-              <h3>Desarrollo Web (Django / Python)</h3>
-              <p>Arquitectura MVC, rutas, plantillas HTML/CSS, bases de datos relacionales y paneles de administración.</p>
-              <span class="badge badge--future">Fase Avanzada</span>
+
+          <li class="phase-card phase--future">
+            <div class="phase-card-top">
+              <span class="phase-num">05</span>
+              <span class="badge badge--future">Fase 5 · Avanzado</span>
+            </div>
+            <h3>Python Intermedio–Avanzado</h3>
+            <p>El puente profesional en Python puro: excepciones <code>try/except</code>, entornos <code>venv</code>, POO y <code>@dataclass</code>, APIs REST y pruebas unitarias.</p>
+            <div class="phase-card-foot">
+              <span class="phase-hours">35 Horas</span>
+              <a href="fase-5.html" class="phase-jump">Abrir Fase 5 ➔</a>
             </div>
           </li>
-          <li class="phase phase--future">
-            <span class="phase-num">6</span>
-            <div class="phase-body">
-              <h3>Datos, APIs e Inteligencia Artificial</h3>
-              <p>Consumo de APIs REST, análisis básico de datos y modelos iniciales con bibliotecas abiertas.</p>
-              <span class="badge badge--future">Fase Experta</span>
+
+          <li class="phase-card phase--future">
+            <div class="phase-card-top">
+              <span class="phase-num">06</span>
+              <span class="badge badge--future">Fase 6 · Ecosistema</span>
+            </div>
+            <h3>Frameworks y Rutas de Datos e IA</h3>
+            <p>Cómo trabajar con distintos frameworks según tu perfil: Perfiles de Datos 2026 (Científico, Ingeniero, Analista), IA/Visión, APIs y Apps.</p>
+            <div class="phase-card-foot">
+              <span class="phase-hours">40 Horas</span>
+              <a href="fase-6.html" class="phase-jump">Abrir Fase 6 ➔</a>
             </div>
           </li>
         </ol>
-      </section>
+      </div>
+    </section>
 
-      <!-- FASES DETALLADAS -->
-      <section id="fases" class="reveal">
-        <h2>Detalle Exhaustivo por Fases</h2>
-        <p class="section-desc">Desglose temático completo de cada etapa para orientar de forma rigurosa al estudiante.</p>
+    <!-- 4. FASES DETALLADAS (ACORDEONES) -->
+    <section id="fases" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="section-eyebrow eyebrow--blue">Temario Completo</p>
+            <h2>Detalle Exhaustivo por Fases</h2>
+            <span class="mosaic-bar" aria-hidden="true">
+              <span class="seg-red"></span>
+              <span class="seg-orange"></span>
+              <span class="seg-yellow"></span>
+              <span class="seg-green"></span>
+              <span class="seg-blue"></span>
+              <span class="seg-purple"></span>
+            </span>
+            <p class="section-desc">Desglose temático completo de cada etapa para orientar de forma rigurosa al estudiante.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="toggle-all-fases">Expandir todas</button>
+        </div>
 
         <!-- FASE 1 -->
-        <div class="module-card" id="fase1">
-          <button class="module-toggle" aria-expanded="false" data-target="c-fase1">
+        <div class="module-card module-accent--red" id="fase1">
+          <button type="button" class="module-toggle" aria-expanded="false" data-target="c-fase1">
             <span class="module-num">Fase 1</span>
-            <span class="module-title">Pensamiento Computacional</span>
+            <span class="module-title">Pensamiento Computacional (Sin código)</span>
             <span class="module-hours">10 Horas</span>
-            <span class="module-chevron">+</span>
+            <span class="module-chevron" aria-hidden="true">+</span>
           </button>
           <div class="module-content" id="c-fase1" hidden>
             <div class="table-responsive">
               <table class="ficha-table">
                 <tbody>
                   <tr><th>Objetivo</th><td>Entrenar la mente para estructurar soluciones lógicas antes de abrir un editor de código.</td></tr>
-                  <tr><th>Temas Clave</th><td>Definición de algoritmo · Modelo computacional Entrada → Proceso → Salida · Algoritmos de la vida cotidiana · Abstracción y descomposición de problemas complejos.</td></tr>
-                  <tr><th>Recurso Clave</th><td><a href="https://ia801507.us.archive.org/24/items/TheCartoonGuideToComputerScience/LarryGonick-CartoonBookOnComputers.pdf" target="_blank" rel="noopener">The Cartoon Guide to Computer Science – Larry Gonick</a>.</td></tr>
-                  <tr><th>Proyecto Guía</th><td>Diseñar en papel un diagrama de flujo para calcular el presupuesto mensual del hogar.</td></tr>
+                  <tr><th>Temas Clave</th><td>Definición de algoritmo · La computadora sin sentido común · Modelo Entrada → Proceso → Salida · Detección de bugs humanos · Descomposición de problemas cotidianos.</td></tr>
+                  <tr><th>Recurso Clave</th><td><a href="https://www.csunplugged.org/es/" target="_blank" rel="noopener noreferrer">CS Unplugged – Universidad de Canterbury</a> · <em>The Cartoon Guide to Computer Science</em> (Larry Gonick).</td></tr>
+                  <tr><th>Proyecto Guía</th><td>Diseñar en papel un diagrama de flujo para calcular el presupuesto mensual del hogar + Taller del café y cepillado de dientes.</td></tr>
+                  <tr><th>Módulo Completo</th><td><a href="fase-1.html" class="repo-link">Ir a la página completa de Fase 1 (Cap. 1 + Quiz interactivo) ➔</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -214,22 +510,23 @@
         </div>
 
         <!-- FASE 2 -->
-        <div class="module-card" id="fase2">
-          <button class="module-toggle" aria-expanded="false" data-target="c-fase2">
+        <div class="module-card module-accent--orange" id="fase2">
+          <button type="button" class="module-toggle" aria-expanded="false" data-target="c-fase2">
             <span class="module-num">Fase 2</span>
             <span class="module-title">Primeros Pasos con Python</span>
             <span class="module-hours">15 Horas</span>
-            <span class="module-chevron">+</span>
+            <span class="module-chevron" aria-hidden="true">+</span>
           </button>
           <div class="module-content" id="c-fase2" hidden>
             <div class="table-responsive">
               <table class="ficha-table">
                 <tbody>
-                  <tr><th>Objetivo</th><td>Conocer la sintaxis elemental de Python escribiendo programas sencillos en consola.</td></tr>
-                  <tr><th>Temas Clave</th><td>Configuración de entornos e instalación de Python 3.12 · La función <code>print()</code> y cadenas de texto · Variables como contenedores de datos · Tipos primitivos: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> · Lectura con <code>input()</code> · Primeros pasos con Turtle.</td></tr>
-                  <tr><th>Práctica Colab</th><td><a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="repo-link">Abrir Colab de Práctica Fase 2 ➔</a></td></tr>
-                  <tr><th>Recurso Clave</th><td><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">Tutorial Oficial de Python 3 en Español</a>.</td></tr>
+                  <tr><th>Objetivo</th><td>Conocer la sintaxis elemental de Python escribiendo programas sencillos en consola y visualizando la secuencia lógica.</td></tr>
+                  <tr><th>Temas Clave</th><td>Entorno Python 3.12 · Qué ocurre al ejecutar <code>print("Hola Mundo")</code> (10 pasos) · Variables y tipos primitivos (<code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>) · Lectura con <code>input()</code> · Dibujos secuenciales con Turtle.</td></tr>
+                  <tr><th>Práctica Colab</th><td><a href="materiales/fase2/cuadernos/F2_Primeros_Pasos_Python.ipynb" download class="repo-link">Descargar Cuaderno Fase 2 (.ipynb) ⬇</a> · <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Abrir en Google Colab ↗</a></td></tr>
+                  <tr><th>Recurso Clave</th><td><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener noreferrer">Tutorial Oficial de Python 3 en Español</a> · <em>Doma de Serpientes para Niños</em> (Jason R. Briggs).</td></tr>
                   <tr><th>Proyecto Guía</th><td>Calculadora interactiva de propinas y conversor de unidades monetarias por consola.</td></tr>
+                  <tr><th>Módulo Completo</th><td><a href="fase-2.html" class="repo-link">Ir a la página completa de Fase 2 (Flujo interno + Práctica) ➔</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -237,22 +534,22 @@
         </div>
 
         <!-- FASE 3 -->
-        <div class="module-card" id="fase3">
-          <button class="module-toggle" aria-expanded="false" data-target="c-fase3">
+        <div class="module-card module-accent--yellow" id="fase3">
+          <button type="button" class="module-toggle" aria-expanded="false" data-target="c-fase3">
             <span class="module-num">Fase 3</span>
-            <span class="module-title">Programación Visual & py5</span>
-            <span class="module-hours">25 Horas</span>
-            <span class="module-chevron">+</span>
+            <span class="module-title">Programación Visual &amp; py5</span>
+            <span class="module-hours">46 Horas · 8 Semanas</span>
+            <span class="module-chevron" aria-hidden="true">+</span>
           </button>
           <div class="module-content" id="c-fase3" hidden>
             <div class="table-responsive">
               <table class="ficha-table">
                 <tbody>
-                  <tr><th>Objetivo</th><td>Comprender la lógica de control visual mediante bocetos, coordenadas y animaciones interactivas.</td></tr>
-                  <tr><th>Temas Clave</th><td>Sistema cartesiano en pantallas y píxeles · Estructuras condicionales (<code>if</code>, <code>elif</code>, <code>else</code>) · Bucles iterativos (<code>for</code> y <code>while</code>) · Modularización con funciones (<code>def</code>) · Entorno Google Colab + librería py5.</td></tr>
-                  <tr><th>Práctica Colab</th><td><a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="repo-link">Abrir Colab de Práctica py5 Fase 3 ➔</a></td></tr>
-                  <tr><th>Recurso Clave</th><td><a href="https://edu.anarcho-copy.org/Programming%20Languages/Python/LearnPythonVisually.pdf" target="_blank" rel="noopener">Learn Python Visually – Tristan Bunn</a>.</td></tr>
-                  <tr><th>Proyecto Guía</th><td>Generador de patrones geométricos aleatorios y mini juego interactivo de dibujo en canvas.</td></tr>
+                  <tr><th>Objetivo</th><td>Comprender la lógica de control visual mediante bocetos, coordenadas, condicionales, bucles, funciones y animaciones interactivas.</td></tr>
+                  <tr><th>Temas Clave</th><td>Tema 0: Entorno Colab (<code>lienzo.py</code>) y Processing 4 · Tema 1: Coordenadas y color · Tema 2: Condicionales <code>if/elif/else</code> · Tema 3: Bucles y Truchet · Tema 4: Funciones DRY y Lissajous · Tema 5: Animación, <code>pushMatrix()</code> e interactividad.</td></tr>
+                  <tr><th>Materiales</th><td>Cuadernos Colab: <a href="materiales/fase3/cuadernos/F3_T0_Bienvenida_y_Entorno_estudiante.ipynb" download>T0</a> · <a href="materiales/fase3/cuadernos/F3_T1_Coordenadas_y_Graficos_estudiante.ipynb" download>T1</a> · <a href="materiales/fase3/cuadernos/F3_T2_Condicionales_estudiante.ipynb" download>T2 (.ipynb)</a> + 11 proyectos oficiales <code>.pyde</code> (incluyendo el Integrador <em>Acuario Nocturno</em>).</td></tr>
+                  <tr><th>Recurso Clave</th><td><a href="https://py5coding.org/tutorials/intro_to_py5_and_python.html" target="_blank" rel="noopener noreferrer">Introducción a py5 y Python</a> · <em>Learn Python Visually</em> (Tristan Bunn).</td></tr>
+                  <tr><th>Módulo Completo</th><td><a href="fase-3.html" class="repo-link">Ir a la página completa de Fase 3 (Simulador Canvas + 11 Proyectos) ➔</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -260,21 +557,23 @@
         </div>
 
         <!-- FASE 4 -->
-        <div class="module-card" id="fase4">
-          <button class="module-toggle" aria-expanded="false" data-target="c-fase4">
+        <div class="module-card module-accent--green" id="fase4">
+          <button type="button" class="module-toggle" aria-expanded="false" data-target="c-fase4">
             <span class="module-num">Fase 4</span>
-            <span class="module-title">Problemas Reales y Archivos</span>
-            <span class="module-hours">30 Horas</span>
-            <span class="module-chevron">+</span>
+            <span class="module-title">Python para Problemas Reales y Archivos</span>
+            <span class="module-hours">52 Horas · 9 Semanas</span>
+            <span class="module-chevron" aria-hidden="true">+</span>
           </button>
           <div class="module-content" id="c-fase4" hidden>
             <div class="table-responsive">
               <table class="ficha-table">
                 <tbody>
-                  <tr><th>Objetivo</th><td>Manejar colecciones de datos complejos y persistencia en ficheros locales mediante VS Code.</td></tr>
-                  <tr><th>Temas Clave</th><td>Listas, tuplas y métodos de ordenamiento · Diccionarios para estructurar llaves y valores · Apertura y gestión de archivos (<code>open()</code>, <code>with open</code>) · Automatización de tareas repetitivas en el sistema operativo.</td></tr>
-                  <tr><th>Brief Proyecto Guía</th><td><strong>Sistema de Inventario Local:</strong> Aplicación de consola modular que permite registrar, editar, buscar y guardar un inventario de productos en un archivo de texto estructurado (CSV/JSON) para mantener datos entre sesiones.</td></tr>
-                  <tr><th>Recurso Clave</th><td><a href="https://docs.python.org/es/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener">Guía Oficial de Lectura y Escritura de Archivos en Python 3</a>.</td></tr>
+                  <tr><th>Objetivo</th><td>Manejar las 4 estructuras de datos ("Big 4"), persistencia en archivos y automatización segura mediante scripts modulares en VS Code.</td></tr>
+                  <tr><th>Temas Clave</th><td>Tema 0: Del sketch al script · Tema 1: Cadenas, listas, tuplas, conjuntos y diccionarios · Tema 2: TXT/CSV/JSON, SVG y datos sucios · Tema 3: Automatización con modo simulación · Tema 4: Modularidad, PEP 8, PEP 257 y Git.</td></tr>
+                  <tr><th>Proyecto Guía</th><td><strong>Sistema de Inventario Local:</strong> Aplicación de consola modular (registrar, editar, buscar y persistir productos en CSV/JSON) · <strong>Proyecto Integrador "Cuentas Claras":</strong> Reporte de gastos personales en <code>.txt</code>, gráfico SVG en <code>.html</code> y agregado en <code>.json</code> solo con la Biblioteca Estándar.</td></tr>
+                  <tr><th>Cuadernos Colab</th><td>Descarga los 6 cuadernos: <a href="materiales/fase4/cuadernos/NB-00_Del_sketch_al_script.ipynb" download>NB-00</a> · <a href="materiales/fase4/cuadernos/NB-01_Listas_y_diccionarios.ipynb" download>NB-01</a> · <a href="materiales/fase4/cuadernos/NB-02_Lectura_y_escritura_de_archivos.ipynb" download>NB-02</a> · <a href="materiales/fase4/cuadernos/NB-03_Automatizacion_de_tareas.ipynb" download>NB-03</a> · <a href="materiales/fase4/cuadernos/NB-04_Organizacion_del_codigo.ipynb" download>NB-04</a> · <a href="materiales/fase4/cuadernos/NB-05_Integrador_Cuentas_Claras.ipynb" download>NB-05 (.ipynb)</a>.</td></tr>
+                  <tr><th>Recurso Clave</th><td><a href="https://docs.python.org/es/3/tutorial/inputoutput.html#reading-and-writing-files" target="_blank" rel="noopener noreferrer">Lectura y Escritura de Archivos</a> · <em>Head First Python 3.ª ed.</em> (Paul Barry) · 6 Cuadernos <code>NB-00</code> a <code>NB-05</code>.</td></tr>
+                  <tr><th>Módulo Completo</th><td><a href="fase-4.html" class="repo-link">Ir a la página completa de Fase 4 (6 Cuadernos + 70 hitos + Cuentas Claras) ➔</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -282,21 +581,22 @@
         </div>
 
         <!-- FASE 5 -->
-        <div class="module-card" id="fase5">
-          <button class="module-toggle" aria-expanded="false" data-target="c-fase5">
+        <div class="module-card module-accent--blue" id="fase5">
+          <button type="button" class="module-toggle" aria-expanded="false" data-target="c-fase5">
             <span class="module-num">Fase 5</span>
-            <span class="module-title">Desarrollo Web con Django</span>
-            <span class="module-hours">40 Horas</span>
-            <span class="module-chevron">+</span>
+            <span class="module-title">Python Intermedio–Avanzado (El Puente Profesional)</span>
+            <span class="module-hours">35 Horas</span>
+            <span class="module-chevron" aria-hidden="true">+</span>
           </button>
           <div class="module-content" id="c-fase5" hidden>
             <div class="table-responsive">
               <table class="ficha-table">
                 <tbody>
-                  <tr><th>Objetivo</th><td>Construir aplicaciones web robustas conectadas a bases de datos relacionales.</td></tr>
-                  <tr><th>Temas Clave</th><td>Arquitectura Modelo-Vista-Template (MVT) · Configuración de proyectos y apps · Enrutamiento de URLs y vistas · Modelos ORM y migraciones · Plantillas HTML con herencia y formularios.</td></tr>
-                  <tr><th>Recurso Clave</th><td><a href="https://docs.djangoproject.com/es/stable/intro/tutorial01/" target="_blank" rel="noopener">Documentación y Tutorial Oficial de Django en Español</a>.</td></tr>
-                  <tr><th>Proyecto Guía</th><td>Plataforma web de gestión de portafolios personales con panel de administración protegido.</td></tr>
+                  <tr><th>Objetivo</th><td>Consolidar Python puro a nivel intermedio–avanzado antes de elegir frameworks o especializaciones de industria.</td></tr>
+                  <tr><th>Temas Clave</th><td>Manejo robusto de errores (<code>try / except / finally</code>) · Entornos virtuales (<code>venv</code>, <code>pip</code>) · Programación Orientada a Objetos (POO y <code>@dataclass</code>) · Consumo de APIs REST con <code>requests</code> · Pruebas automatizadas (<code>unittest</code> / <code>pytest</code>).</td></tr>
+                  <tr><th>Recurso Clave</th><td><a href="https://docs.python.org/es/3/tutorial/errors.html" target="_blank" rel="noopener noreferrer">Errores y Excepciones en Python 3</a> · <a href="https://docs.python.org/es/3/tutorial/classes.html" target="_blank" rel="noopener noreferrer">Clases y POO</a>.</td></tr>
+                  <tr><th>Proyecto Guía</th><td>Cliente modular de consola con POO, consumo de API pública, manejo de excepciones y batería de tests unitarios.</td></tr>
+                  <tr><th>Módulo Completo</th><td><a href="fase-5.html" class="repo-link">Ir a la página completa de Fase 5 (POO, Excepciones, APIs y Tests) ➔</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -304,206 +604,496 @@
         </div>
 
         <!-- FASE 6 -->
-        <div class="module-card" id="fase6">
-          <button class="module-toggle" aria-expanded="false" data-target="c-fase6">
+        <div class="module-card module-accent--purple" id="fase6">
+          <button type="button" class="module-toggle" aria-expanded="false" data-target="c-fase6">
             <span class="module-num">Fase 6</span>
-            <span class="module-title">Datos, APIs e Inteligencia Artificial</span>
-            <span class="module-hours">35 Horas</span>
-            <span class="module-chevron">+</span>
+            <span class="module-title">Ecosistema de Frameworks y Rutas de Datos e IA</span>
+            <span class="module-hours">40 Horas</span>
+            <span class="module-chevron" aria-hidden="true">+</span>
           </button>
           <div class="module-content" id="c-fase6" hidden>
             <div class="table-responsive">
               <table class="ficha-table">
                 <tbody>
-                  <tr><th>Objetivo</th><td>Interactuar con servicios externos mediante APIs y explorar bases de análisis de datos e IA.</td></tr>
-                  <tr><th>Temas Clave</th><td>Consumo de servicios web REST externos con <code>requests</code> · Manejo de datos JSON · Análisis básico con Pandas / NumPy · Introducción conceptual a Machine Learning y Visión Computacional.</td></tr>
-                  <tr><th>Recursos Clave</th><td><a href="https://requests.readthedocs.io/en/latest/" target="_blank" rel="noopener">Documentación de Requests</a> | <a href="https://pandas.pydata.org/docs/user_guide/index.html" target="_blank" rel="noopener">Guía de Usuario Pandas</a>.</td></tr>
-                  <tr><th>Proyecto Guía</th><td>Aplicación consultora de clima o tasas de cambio conectada a una API pública en tiempo real.</td></tr>
+                  <tr><th>Objetivo</th><td>Comprender cómo trabajar con diferentes frameworks y librerías en Python según el perfil profesional elegido.</td></tr>
+                  <tr><th>Rutas de Datos 2026</th><td>Rutas completas paso a paso para <strong>Científico de Datos</strong>, <strong>Ingeniero de Datos</strong> y <strong>Analista de Datos y BI</strong> (Pandas, NumPy, SQL, PySpark, Airflow, Power BI, Scikit-learn).</td></tr>
+                  <tr><th>IA y Visión + Frameworks</th><td>Deep Learning y Computer Vision (<code>PyTorch</code>, <code>TensorFlow</code>, <code>OpenCV</code>) + Panorama comparativo de frameworks Web/APIs (<code>FastAPI</code>, <code>Flask</code>, <code>Django</code>) y Apps/Automatización (<code>Streamlit</code>, <code>Typer</code>, <code>Playwright</code>).</td></tr>
+                  <tr><th>Módulo Completo</th><td><a href="fase-6.html" class="repo-link">Ir a la página completa de Fase 6 (Perfiles Datos 2026 + Frameworks + Videos) ➔</a></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- MANUAL DEL ESTUDIANTE -->
-      <section id="estudiantes" class="reveal">
-        <h2>Manual del Estudiante Exitoso</h2>
-        <p class="section-desc">Estrategias pedagógicas y hábitos recomendados por mentores de la comunidad para acelerar tu aprendizaje.</p>
-        <div class="principles-grid">
-          <div class="principle-card">
+    <!-- 5. MANUAL DEL ESTUDIANTE -->
+    <section id="estudiantes" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--purple">Hábitos</p>
+          <h2>Manual del Estudiante Exitoso</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Estrategias pedagógicas y hábitos recomendados por mentores de la comunidad para acelerar tu aprendizaje.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--4">
+          <article class="neo-card card-shadow--purple habit-card">
+            <span class="habit-num">01</span>
             <h3>1. Acepta el error como tu aliado</h3>
             <p>Un mensaje de error (Traceback) no significa que fallaste; significa que el intérprete te está dando una pista exacta de lo que necesita corregirse.</p>
-          </div>
-          <div class="principle-card">
+          </article>
+
+          <article class="neo-card card-shadow--purple habit-card">
+            <span class="habit-num">02</span>
             <h3>2. Consistencia sobre intensidad</h3>
             <p>Estudiar y escribir código durante 30 minutos todos los días genera un anclaje mental superior a pasar 6 horas seguidas un solo día de la semana.</p>
-          </div>
-          <div class="principle-card">
+          </article>
+
+          <article class="neo-card card-shadow--purple habit-card">
+            <span class="habit-num">03</span>
             <h3>3. Escribe en papel primero</h3>
             <p>Ante un problema lógico complejo, apaga el computador y diseña los pasos en un cuaderno usando pseudocódigo o diagramas sencillos.</p>
-          </div>
-          <div class="principle-card">
+          </article>
+
+          <article class="neo-card card-shadow--purple habit-card">
+            <span class="habit-num">04</span>
             <h3>4. Comparte y pregunta en comunidad</h3>
             <p>Ningún programador profesional trabaja aislado. Apóyate en los canales comunitarios para resolver bloqueos técnicos.</p>
-          </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- DIAGNÓSTICO DE ERRORES -->
-      <section id="errores" class="reveal">
-        <h2>Guía de Diagnóstico de Errores Comunes</h2>
-        <p class="section-desc">Aprende a leer y solucionar los errores más frecuentes que arroja la consola de Python.</p>
-        <div class="principles-grid">
-          <div class="principle-card">
-            <h3>SyntaxError</h3>
-            <p><strong>Causa:</strong> Falta un carácter clave como dos puntos (<code>:</code>), un paréntesis de cierre o comillas.<br><em>Solución:</em> Revisa la línea indicada en el reporte.</p>
-          </div>
-          <div class="principle-card">
-            <h3>IndentationError</h3>
-            <p><strong>Causa:</strong> Mal uso o mezcla de espacios y tabulaciones en la sangría del bloque de código.<br><em>Solución:</em> Usa siempre 4 espacios uniformes por nivel.</p>
-          </div>
-          <div class="principle-card">
-            <h3>NameError</h3>
-            <p><strong>Causa:</strong> Intentas usar una variable o función que aún no ha sido declarada o tiene error tipográfico.<br><em>Solución:</em> Verifica el nombre exacto.</p>
-          </div>
-          <div class="principle-card">
-            <h3>TypeError</h3>
-            <p><strong>Causa:</strong> Operación entre tipos incompatibles (ej. sumar un texto con un número entero sin convertirlo).<br><em>Solución:</em> Usa <code>str()</code> o <code>int()</code> para moldear datos.</p>
-          </div>
+    <!-- 6. DIAGNÓSTICO DE ERRORES -->
+    <section id="errores" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--red">Depuración</p>
+          <h2>Guía de Diagnóstico de Errores Comunes</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Aprende a leer y solucionar los errores más frecuentes que arroja la consola de Python.</p>
         </div>
-      </section>
 
-      <!-- TERMINAL & GIT CHEAT SHEET -->
-      <section id="comandos" class="reveal">
-        <h2>Terminal & Git Cheat Sheet</h2>
-        <p class="section-desc">Resumen práctico con los comandos esenciales de consola y control de versiones.</p>
-        <div class="principles-grid">
-          <div class="principle-card">
-            <h3>Navegación en Consola (Bash/CMD)</h3>
-            <p>
-              <code>pwd</code> — Muestra la ruta actual.<br>
-              <code>ls</code> / <code>dir</code> — Lista archivos y carpetas.<br>
-              <code>cd carpeta</code> — Entra a un directorio.<br>
-              <code>mkdir nueva</code> — Crea un directorio.
-            </p>
-          </div>
-          <div class="principle-card">
-            <h3>Control de Versiones (Git Básico)</h3>
-            <p>
-              <code>git init</code> — Inicializa repositorio local.<br>
-              <code>git status</code> — Muestra archivos modificados.<br>
-              <code>git add .</code> — Prepara cambios para guardar.<br>
-              <code>git commit -m "msg"</code> — Guarda versión local.
-            </p>
-          </div>
-          <div class="principle-card">
-            <h3>Sincronización Remota (GitHub)</h3>
-            <p>
-              <code>git remote add origin URL</code> — Conecta con remoto.<br>
-              <code>git push -u origin main</code> — Sube la rama principal.<br>
-              <code>git pull</code> — Descarga actualizaciones del servidor.
-            </p>
-          </div>
+        <div class="cards-grid cards-grid--2">
+          <article class="neo-card error-card error-card--red card-shadow--red">
+            <div class="error-topbar"><span class="error-trace">Traceback · Error 01</span><span class="error-badge">Sintaxis</span></div>
+            <div class="card-body">
+              <h3>SyntaxError</h3>
+              <p class="error-cause"><strong>Causa:</strong> Falta un carácter clave como dos puntos (<code>:</code>), un paréntesis de cierre o comillas (ej. <code>if x &gt; 5</code> sin <code>:</code>).</p>
+              <p class="error-fix"><em>Solución:</em> Revisa la línea indicada en el reporte y la línea inmediatamente anterior.</p>
+            </div>
+          </article>
+
+          <article class="neo-card error-card error-card--orange card-shadow--orange">
+            <div class="error-topbar"><span class="error-trace">Traceback · Error 02</span><span class="error-badge">Estructura</span></div>
+            <div class="card-body">
+              <h3>IndentationError</h3>
+              <p class="error-cause"><strong>Causa:</strong> Mal uso o mezcla de espacios y tabulaciones en la sangría del bloque de código.</p>
+              <p class="error-fix"><em>Solución:</em> Usa siempre 4 espacios uniformes por nivel.</p>
+            </div>
+          </article>
+
+          <article class="neo-card error-card error-card--yellow card-shadow--yellow">
+            <div class="error-topbar"><span class="error-trace">Traceback · Error 03</span><span class="error-badge">Referencia</span></div>
+            <div class="card-body">
+              <h3>NameError</h3>
+              <p class="error-cause"><strong>Causa:</strong> Usas una variable o función no declarada, con error tipográfico o sin importar antes.</p>
+              <p class="error-fix"><em>Solución:</em> Verifica el nombre exacto y respeta mayúsculas/minúsculas.</p>
+            </div>
+          </article>
+
+          <article class="neo-card error-card error-card--purple card-shadow--purple">
+            <div class="error-topbar"><span class="error-trace">Traceback · Error 04</span><span class="error-badge">Tipos</span></div>
+            <div class="card-body">
+              <h3>TypeError</h3>
+              <p class="error-cause"><strong>Causa:</strong> Operación entre tipos incompatibles (ej. sumar texto de <code>input()</code> con un entero o pasar un <code>float</code> a <code>range()</code>).</p>
+              <p class="error-fix"><em>Solución:</em> Convierte explícitamente con <code>int()</code>, <code>float()</code> o <code>str()</code>.</p>
+            </div>
+          </article>
+
+          <article class="neo-card error-card error-card--red card-shadow--red">
+            <div class="error-topbar"><span class="error-trace">Traceback · Error 05</span><span class="error-badge">Valor</span></div>
+            <div class="card-body">
+              <h3>ValueError</h3>
+              <p class="error-cause"><strong>Causa:</strong> El tipo es correcto pero el contenido no se puede convertir (ej. <code>int("hola")</code> o <code>float("33,5")</code> con coma).</p>
+              <p class="error-fix"><em>Solución:</em> Valida y limpia con <code>.strip()</code> / <code>.isdigit()</code> o usa <code>try/except ValueError</code>.</p>
+            </div>
+          </article>
+
+          <article class="neo-card error-card error-card--orange card-shadow--orange">
+            <div class="error-topbar"><span class="error-trace">Traceback · Error 06</span><span class="error-badge">Secuencias</span></div>
+            <div class="card-body">
+              <h3>IndexError</h3>
+              <p class="error-cause"><strong>Causa:</strong> Intentas acceder a una posición que no existe en la lista o texto (recuerda que el primer índice es <code>0</code>).</p>
+              <p class="error-fix"><em>Solución:</em> Comprueba la longitud con <code>len(lista)</code> antes de indexar.</p>
+            </div>
+          </article>
+
+          <article class="neo-card error-card error-card--yellow card-shadow--yellow">
+            <div class="error-topbar"><span class="error-trace">Traceback · Error 07</span><span class="error-badge">Diccionarios</span></div>
+            <div class="card-body">
+              <h3>KeyError</h3>
+              <p class="error-cause"><strong>Causa:</strong> Buscas una clave inexistente en un diccionario usando corchetes <code>datos["clave"]</code>.</p>
+              <p class="error-fix"><em>Solución:</em> Usa acceso defensivo con <code>datos.get("clave", valor_defecto)</code> o valida con <code>in</code>.</p>
+            </div>
+          </article>
+
+          <article class="neo-card error-card error-card--purple card-shadow--purple">
+            <div class="error-topbar"><span class="error-trace">Traceback · Error 08</span><span class="error-badge">Rutas</span></div>
+            <div class="card-body">
+              <h3>FileNotFoundError</h3>
+              <p class="error-cause"><strong>Causa:</strong> El archivo no está en el directorio actual desde donde ejecutaste Python (<code>os.getcwd()</code>).</p>
+              <p class="error-fix"><em>Solución:</em> Verifica tu carpeta con <code>pwd</code> / <code>ls</code> y arma rutas portables con <code>os.path.join()</code> o <code>pathlib</code>.</p>
+            </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- VIDEOS EXPLICATIVOS CON REPRODUCTOR NATIVO -->
-      <section id="videos" class="reveal video-section">
-        <h2>Videos Explicativos y Clases Grabadas</h2>
-        <p class="section-desc">Material audiovisual recomendado por la comunidad. Reproduce las clases directamente en las tarjetas con controles integrados.</p>
+    <!-- 7. TERMINAL & GIT CHEAT SHEET -->
+    <section id="comandos" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Referencia Rápida</p>
+          <h2>Terminal &amp; Git Cheat Sheet</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Resumen práctico con los comandos esenciales de consola y control de versiones.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--2">
+          <article class="neo-card terminal-card card-shadow--yellow">
+            <div class="terminal-card-head">
+              <span class="terminal-prompt">&gt;_ bash / powershell</span>
+              <h3>Navegación en Consola (Terminal)</h3>
+            </div>
+            <ul class="cmd-list">
+              <li><div class="cmd-top"><code>pwd</code><button type="button" class="copy-cmd-btn" data-copy="pwd">Copiar</button></div><span>Muestra la ruta actual donde estás parado.</span></li>
+              <li><div class="cmd-top"><code>ls</code> / <code>dir</code><button type="button" class="copy-cmd-btn" data-copy="ls">Copiar</button></div><span>Lista archivos y carpetas del directorio.</span></li>
+              <li><div class="cmd-top"><code>cd carpeta</code> / <code>cd ..</code><button type="button" class="copy-cmd-btn" data-copy="cd carpeta">Copiar</button></div><span>Entra a una carpeta o sube un nivel.</span></li>
+              <li><div class="cmd-top"><code>mkdir nueva</code><button type="button" class="copy-cmd-btn" data-copy="mkdir nueva">Copiar</button></div><span>Crea un nuevo directorio de proyecto.</span></li>
+            </ul>
+          </article>
+
+          <article class="neo-card terminal-card card-shadow--purple">
+            <div class="terminal-card-head">
+              <span class="terminal-prompt">&gt;_ python &amp; venv</span>
+              <h3>Ejecución Python y Entornos Virtuales</h3>
+            </div>
+            <ul class="cmd-list">
+              <li><div class="cmd-top"><code>python --version</code><button type="button" class="copy-cmd-btn" data-copy="python --version">Copiar</button></div><span>Verifica que tienes Python 3.12+ instalado.</span></li>
+              <li><div class="cmd-top"><code>python main.py</code><button type="button" class="copy-cmd-btn" data-copy="python main.py">Copiar</button></div><span>Ejecuta un script Python desde la terminal.</span></li>
+              <li><div class="cmd-top"><code>python -m venv .venv</code><button type="button" class="copy-cmd-btn" data-copy="python -m venv .venv">Copiar</button></div><span>Crea un entorno virtual aislado por proyecto.</span></li>
+              <li><div class="cmd-top"><code>pip install -r requirements.txt</code><button type="button" class="copy-cmd-btn" data-copy="pip install -r requirements.txt">Copiar</button></div><span>Instala todas las librerías listadas del proyecto.</span></li>
+            </ul>
+          </article>
+
+          <article class="neo-card terminal-card card-shadow--green">
+            <div class="terminal-card-head">
+              <span class="terminal-prompt">&gt;_ git local</span>
+              <h3>Control de Versiones (Git Básico)</h3>
+            </div>
+            <ul class="cmd-list">
+              <li><div class="cmd-top"><code>git init</code><button type="button" class="copy-cmd-btn" data-copy="git init">Copiar</button></div><span>Inicializa repositorio local (añade <code>.gitignore</code>).</span></li>
+              <li><div class="cmd-top"><code>git status</code><button type="button" class="copy-cmd-btn" data-copy="git status">Copiar</button></div><span>Muestra archivos modificados o sin rastrear.</span></li>
+              <li><div class="cmd-top"><code>git add .</code><button type="button" class="copy-cmd-btn" data-copy="git add .">Copiar</button></div><span>Prepara cambios para el siguiente commit.</span></li>
+              <li><div class="cmd-top"><code>git commit -m "mensaje claro"</code><button type="button" class="copy-cmd-btn" data-copy='git commit -m "mensaje claro"'>Copiar</button></div><span>Guarda un hito descriptivo en el historial.</span></li>
+              <li><div class="cmd-top"><code>git log --oneline</code><button type="button" class="copy-cmd-btn" data-copy="git log --oneline">Copiar</button></div><span>Lista resumida del historial de commits.</span></li>
+            </ul>
+          </article>
+
+          <article class="neo-card terminal-card card-shadow--blue">
+            <div class="terminal-card-head">
+              <span class="terminal-prompt">&gt;_ git ramas y remoto</span>
+              <h3>Ramas y Sincronización (GitHub)</h3>
+            </div>
+            <ul class="cmd-list">
+              <li><div class="cmd-top"><code>git checkout -b feature/mi-mejora</code><button type="button" class="copy-cmd-btn" data-copy="git checkout -b feature/mi-mejora">Copiar</button></div><span>Crea y cambia a una rama nueva sin dañar <code>main</code>.</span></li>
+              <li><div class="cmd-top"><code>git remote add origin URL</code><button type="button" class="copy-cmd-btn" data-copy="git remote add origin URL">Copiar</button></div><span>Conecta tu carpeta local con GitHub.</span></li>
+              <li><div class="cmd-top"><code>git push -u origin main</code><button type="button" class="copy-cmd-btn" data-copy="git push -u origin main">Copiar</button></div><span>Sube tus commits al repositorio remoto.</span></li>
+              <li><div class="cmd-top"><code>git pull</code><button type="button" class="copy-cmd-btn" data-copy="git pull">Copiar</button></div><span>Descarga actualizaciones del repositorio remoto.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. VIDEOS EXPLICATIVOS CON REPRODUCTOR NATIVO -->
+    <section id="videos" class="section section--night reveal video-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--orange">Audiovisual</p>
+          <h2>Videos Explicativos y Clases Grabadas</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Material audiovisual recomendado por la comunidad. Reproduce las clases directamente en las tarjetas con controles integrados.</p>
+        </div>
+
         <div class="videos-grid">
-          <div class="video-card">
+          <article class="video-card">
+            <div class="video-bar">
+              <span class="video-tag">CLASE 01 · FASE 6</span>
+              <span class="video-mode">IA · Deep Learning</span>
+            </div>
             <div class="video-container">
               <video controls preload="metadata" aria-label="Vídeo de Fundamentos de Deep Learning">
-                <source src="short-tema2-final.mp4" type="video/mp4">
+                <source src="short-tema2-final.mp4" type="video/mp4" />
+                <track kind="captions" src="subtitulos-clase1-dl.vtt" srclang="es" label="Español" default />
                 Tu navegador no soporta la reproducción de video HTML5.
               </video>
             </div>
             <div class="video-info">
               <h3>Fundamentos de Deep Learning</h3>
-              <p>Introducción conceptual aplicada a la visión computacional y modelos base explicados por expertos.</p>
+              <p>Introducción conceptual aplicada a la visión computacional y modelos base explicados por la comunidad.</p>
+              <p style="margin-top:0.65rem;font-family:var(--font-mono);font-size:0.76rem;"><a href="fase-6.html#ia-vision">Ubicación en la ruta: Fase 6 · IA &amp; Visión ➔</a></p>
             </div>
-          </div>
-          <div class="video-card">
+          </article>
+
+          <article class="video-card">
+            <div class="video-bar">
+              <span class="video-tag">CLASE 02 · FASE 6</span>
+              <span class="video-mode">OpenCV · Visión</span>
+            </div>
             <div class="video-container">
               <video controls preload="metadata" aria-label="Vídeo de Fundamentos de Computer Vision">
-                <source src="short-tema3-final.mp4" type="video/mp4">
+                <source src="short-tema3-final.mp4" type="video/mp4" />
+                <track kind="captions" src="subtitulos-clase2-cv.vtt" srclang="es" label="Español" default />
                 Tu navegador no soporta la reproducción de video HTML5.
               </video>
             </div>
             <div class="video-info">
               <h3>Fundamentos de Computer Vision</h3>
               <p>Procesamiento de imágenes, matrices y reconocimiento de patrones utilizando Python y OpenCV.</p>
+              <p style="margin-top:0.65rem;font-family:var(--font-mono);font-size:0.76rem;"><a href="fase-6.html#ia-vision">Ubicación en la ruta: Fase 6 · IA &amp; Visión ➔</a></p>
             </div>
-          </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ENLACES Y RECURSOS -->
-      <section id="enlaces" class="reveal">
-        <h2>Enlaces y Recursos Abiertos</h2>
-        <p class="section-desc">Todos los enlaces, herramientas, libros y repositorios compartidos en las mesas de trabajo comunitarias.</p>
+    <!-- 9. ENLACES Y RECURSOS ABIERTOS -->
+    <section id="enlaces" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--green">Biblioteca Abierta</p>
+          <h2>Enlaces y Recursos Abiertos</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Todos los enlaces, herramientas, libros y repositorios compartidos en las mesas de trabajo comunitarias.</p>
+        </div>
+
         <div class="resources-grid">
-          <div class="principle-card">
-            <h3>Roadmap Oficial Python</h3>
-            <p><a href="https://roadmap.sh/python" target="_blank" rel="noopener">roadmap.sh/python</a><br><small>Guía global de referencia tecnológica.</small></p>
-          </div>
-          <div class="principle-card">
-            <h3>Tutorial Oficial Python 3</h3>
-            <p><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">docs.python.org/es/3/tutorial/</a><br><small>Documentación oficial en español.</small></p>
-          </div>
-          <div class="principle-card">
-            <h3>Learn Python Visually</h3>
-            <p><a href="https://edu.anarcho-copy.org/Programming%20Languages/Python/LearnPythonVisually.pdf" target="_blank" rel="noopener">Learn Python Visually (PDF)</a><br><small>Guía gráfica con Processing/py5.</small></p>
-          </div>
-          <div class="principle-card">
-            <h3>Cartoon Guide to CS</h3>
-            <p><a href="https://ia801507.us.archive.org/24/items/TheCartoonGuideToComputerScience/LarryGonick-CartoonBookOnComputers.pdf" target="_blank" rel="noopener">Cartoon Guide (PDF)</a><br><small>Fundamentos computacionales ilustrados.</small></p>
-          </div>
-          <div class="principle-card">
-            <h3>Libros Gratis Programación</h3>
-            <p><a href="https://github.com/midudev/libros-programacion-gratis" target="_blank" rel="noopener">Repositorio Midudev GitHub</a><br><small>Repertorio abierto de literatura tech.</small></p>
-          </div>
-          <div class="principle-card">
-            <h3>AvanzaTec MinTIC</h3>
-            <p><a href="https://www.avanzatec.gov.co/portal/" target="_blank" rel="noopener">Portal AvanzaTec Colombia</a><br><small>Capacitaciones y becas de formación técnica.</small></p>
-          </div>
-          <div class="principle-card">
-            <h3>Learn Git Branching</h3>
-            <p><a href="https://learngitbranching.js.org/?locale=es_AR" target="_blank" rel="noopener">learngitbranching.js.org</a><br><small>Entorno interactivo para dominar ramas en Git.</small></p>
-          </div>
-        </div>
-      </section>
+          <article class="neo-card resource-card card-shadow--red">
+            <div class="card-cut-header block--red" aria-hidden="true"><span>&gt;&gt;&gt; fase_1 · csunplugged</span></div>
+            <div class="card-body"><h3>CS Unplugged</h3><p>Lógica y algoritmos sin computador (CC BY-SA 4.0).</p><a href="https://www.csunplugged.org/es/" target="_blank" rel="noopener noreferrer" class="card-cta">csunplugged.org ↗</a></div>
+          </article>
 
-      <!-- PREGUNTAS FRECUENTES (FAQ) -->
-      <section id="faq" class="reveal">
-        <h2>Preguntas Frecuentes (FAQ)</h2>
-        <p class="section-desc">Respuestas rápidas y enlaces comunitarios de acción directa.</p>
-        <div class="principles-grid">
-          <div class="principle-card">
+          <article class="neo-card resource-card card-shadow--orange">
+            <div class="card-cut-header block--orange" aria-hidden="true"><span>&gt;&gt;&gt; fase_2 · docs_es</span></div>
+            <div class="card-body"><h3>Tutorial Oficial Python 3</h3><p>Documentación oficial de Python 3.12+ en español.</p><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener noreferrer" class="card-cta">docs.python.org/es ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--green">
+            <div class="card-cut-header block--green" aria-hidden="true"><span>&gt;&gt;&gt; fase_2 · colab</span></div>
+            <div class="card-body"><h3>Google Colab</h3><p>Cuadernos interactivos en la nube sin instalar nada.</p><a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="card-cta">colab.research.google.com ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--purple">
+            <div class="card-cut-header block--purple" aria-hidden="true"><span>&gt;&gt;&gt; fase_3 · py5</span></div>
+            <div class="card-body"><h3>Documentación de py5</h3><p>Librería gráfica oficial de la Fase 3 sobre Python.</p><a href="https://py5coding.org/" target="_blank" rel="noopener noreferrer" class="card-cta">py5coding.org ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--red">
+            <div class="card-cut-header block--red" aria-hidden="true"><span>&gt;&gt;&gt; fase_3 · processing</span></div>
+            <div class="card-body"><h3>Processing 4 + Python Mode</h3><p>Descarga oficial del entorno de sketches visuales.</p><a href="https://processing.org/download" target="_blank" rel="noopener noreferrer" class="card-cta">processing.org ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--orange">
+            <div class="card-cut-header block--orange" aria-hidden="true"><span>&gt;&gt;&gt; fase_3 · openprocessing</span></div>
+            <div class="card-body"><h3>OpenProcessing</h3><p>Galería creativa para inspiración de proyectos visuales.</p><a href="https://openprocessing.org/" target="_blank" rel="noopener noreferrer" class="card-cta">openprocessing.org ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--green">
+            <div class="card-cut-header block--green" aria-hidden="true"><span>&gt;&gt;&gt; fase_4 · psl</span></div>
+            <div class="card-body"><h3>Biblioteca Estándar (PSL)</h3><p>Módulos integrados: csv, json, os, pathlib, shutil.</p><a href="https://docs.python.org/3/library/index.html" target="_blank" rel="noopener noreferrer" class="card-cta">docs.python.org/library ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--purple">
+            <div class="card-cut-header block--purple" aria-hidden="true"><span>&gt;&gt;&gt; fase_4 · pep8</span></div>
+            <div class="card-body"><h3>Guía de Estilo PEP 8</h3><p>Estándar oficial de código limpio y legible en Python.</p><a href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener noreferrer" class="card-cta">peps.python.org/pep-0008 ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--red">
+            <div class="card-cut-header block--red" aria-hidden="true"><span>&gt;&gt;&gt; fase_4 · automate</span></div>
+            <div class="card-body"><h3>Automate the Boring Stuff</h3><p>Libro abierto oficial para automatización de archivos.</p><a href="https://automatetheboringstuff.com/" target="_blank" rel="noopener noreferrer" class="card-cta">automatetheboringstuff.com ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--orange">
+            <div class="card-cut-header block--orange" aria-hidden="true"><span>&gt;&gt;&gt; fase_4 · think_python</span></div>
+            <div class="card-body"><h3>Think Python (3.ª ed.)</h3><p>Libro conceptual gratuito por Allen B. Downey.</p><a href="https://allendowney.github.io/ThinkPython/" target="_blank" rel="noopener noreferrer" class="card-cta">ThinkPython ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--green">
+            <div class="card-cut-header block--green" aria-hidden="true"><span>&gt;&gt;&gt; fase_4 · pythontutor</span></div>
+            <div class="card-body"><h3>Python Tutor</h3><p>Visualiza paso a paso variables y memoria.</p><a href="https://pythontutor.com/" target="_blank" rel="noopener noreferrer" class="card-cta">pythontutor.com ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--purple">
+            <div class="card-cut-header block--purple" aria-hidden="true"><span>&gt;&gt;&gt; fase_4 · exercism</span></div>
+            <div class="card-body"><h3>Exercism (Python)</h3><p>Retos gratuitos con mentoría comunitaria.</p><a href="https://exercism.org/tracks/python" target="_blank" rel="noopener noreferrer" class="card-cta">exercism.org/python ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--red">
+            <div class="card-cut-header block--red" aria-hidden="true"><span>&gt;&gt;&gt; fase_5 · cs50p</span></div>
+            <div class="card-body"><h3>CS50P Harvard</h3><p>Curso abierto de Python puro, excepciones y tests.</p><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener noreferrer" class="card-cta">cs50.harvard.edu/python ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--orange">
+            <div class="card-cut-header block--orange" aria-hidden="true"><span>&gt;&gt;&gt; fase_5 · realpython</span></div>
+            <div class="card-body"><h3>Real Python</h3><p>Guías prácticas de Python intermedio y avanzado.</p><a href="https://realpython.com/" target="_blank" rel="noopener noreferrer" class="card-cta">realpython.com ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--green">
+            <div class="card-cut-header block--green" aria-hidden="true"><span>&gt;&gt;&gt; fase_6 · data_science</span></div>
+            <div class="card-body"><h3>Python Data Science Handbook</h3><p>Notebooks gratuitos en línea (Jake VanderPlas).</p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/" target="_blank" rel="noopener noreferrer" class="card-cta">Data Science Handbook ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--purple">
+            <div class="card-cut-header block--purple" aria-hidden="true"><span>&gt;&gt;&gt; transversal · roadmap</span></div>
+            <div class="card-body"><h3>Roadmap Oficial Python</h3><p>Mapa global de referencia tecnológica.</p><a href="https://roadmap.sh/python" target="_blank" rel="noopener noreferrer" class="card-cta">roadmap.sh/python ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--red">
+            <div class="card-cut-header block--red" aria-hidden="true"><span>&gt;&gt;&gt; transversal · git_branching</span></div>
+            <div class="card-body"><h3>Learn Git Branching</h3><p>Simulador interactivo para dominar ramas en Git.</p><a href="https://learngitbranching.js.org/?locale=es_AR" target="_blank" rel="noopener noreferrer" class="card-cta">learngitbranching.js.org ↗</a></div>
+          </article>
+
+          <article class="neo-card resource-card card-shadow--orange">
+            <div class="card-cut-header block--orange" aria-hidden="true"><span>&gt;&gt;&gt; colombia · avanzatec</span></div>
+            <div class="card-body"><h3>AvanzaTec MinTIC &amp; Libros</h3><p>Becas técnicas en Colombia + repertorio abierto.</p><a href="https://www.avanzatec.gov.co/portal/" target="_blank" rel="noopener noreferrer" class="card-cta">Portal AvanzaTec ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--purple">Dudas Comunes</p>
+          <h2>Preguntas Frecuentes (FAQ)</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Respuestas rápidas y enlaces comunitarios de acción directa.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="neo-card faq-card card-shadow--blue">
+            <span class="faq-code">Q01</span>
             <h3>¿Necesito saber matemáticas avanzadas?</h3>
-            <p>No. Para la gran mayoría de aplicaciones de Python y automatización solo requieres lógica básica y operaciones aritméticas elementales.</p>
-          </div>
-          <div class="principle-card">
-            <h3>¿Qué computador necesito?</h3>
-            <p>Cualquier equipo que ejecute un navegador e internet es suficiente gracias a <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a>.</p>
-          </div>
-          <div class="principle-card">
-            <h3>¿Cómo participo en los encuentros comunitarios?</h3>
-            <p>Súmate a las sesiones abiertas a través de las comunidades organizadoras en <a href="https://github.com/ivangomezgb/HOJA_RUTA_PYTHON_COLOMBIA" target="_blank" rel="noopener">GitHub</a> y redes locales.</p>
-          </div>
-        </div>
-      </section>
+            <p>No. Para empezar en Python y automatizar tareas solo necesitas lógica cotidiana (Fase 1) y operaciones aritméticas básicas.</p>
+          </article>
 
-      <!-- CHECKLIST PERSONAL EXTENDIDO (+30 HITOS) -->
-      <section id="checklist" class="reveal">
-        <h2>Checklist Personal de Avance (+30 Hitos)</h2>
-        <p class="section-desc">Marca tus logros conforme avanzas en los módulos y guarda tu progreso automáticamente en tu navegador.</p>
-        <div class="checklist-toolbar">
-          <span class="cl-global-count" id="cl-global-count">0 / 30 completados</span>
-          <button class="cl-reset-btn" id="cl-reset">Reiniciar Progreso</button>
+          <article class="neo-card faq-card card-shadow--blue">
+            <span class="faq-code">Q02</span>
+            <h3>¿Qué computador necesito?</h3>
+            <p>Cualquier equipo con navegador e internet funciona gracias al Playground integrado aquí y a <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab</a>. Para Fase 4 en adelante usa VS Code + Python 3.12+.</p>
+          </article>
+
+          <article class="neo-card faq-card card-shadow--blue">
+            <span class="faq-code">Q03</span>
+            <h3>¿Cómo participo en los encuentros de Python Colombia?</h3>
+            <p>Consulta la agenda de capítulos y meetups en <a href="https://python.org.co/" target="_blank" rel="noopener noreferrer">python.org.co</a>, únete a la comunidad en <a href="https://github.com/ColombiaPython" target="_blank" rel="noopener noreferrer">ColombiaPython</a> y revisa nuestro <a href="https://github.com/ColombiaPython/codigo-de-conducta" target="_blank" rel="noopener noreferrer">Código de Conducta</a>.</p>
+          </article>
+
+          <article class="neo-card faq-card card-shadow--blue">
+            <span class="faq-code">Q04</span>
+            <h3>¿Cómo reporto un error o propongo un recurso?</h3>
+            <p>Abre un <a href="https://github.com/ivangomezgb/HOJA_RUTA_PYTHON_COLOMBIA/issues" target="_blank" rel="noopener noreferrer">Issue en GitHub</a> o envía un Pull Request siguiendo el <a href="README.md">README del proyecto</a>.</p>
+          </article>
+
+          <article class="neo-card faq-card card-shadow--blue">
+            <span class="faq-code">Q05</span>
+            <h3>¿Cuánto tiempo debo dedicar por semana?</h3>
+            <p>Recomendamos 30 minutos diarios o bloques de 6 horas semanales (70% práctica, 30% teoría), marcando tus hitos paso a paso en cada fase.</p>
+          </article>
+
+          <article class="neo-card faq-card card-shadow--blue">
+            <span class="faq-code">Q06</span>
+            <h3>¿Dónde aprendo frameworks (FastAPI, Pandas, IA)?</h3>
+            <p>Primero consolida Python puro en las Fases 1 a 5. En la <a href="fase-6.html">Fase 6</a> tienes la guía completa de Datos 2026, IA y frameworks.</p>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- 11. CHECKLIST PERSONAL EXTENDIDO (+30 HITOS) -->
+    <section id="checklist" class="section section--soft reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--yellow">Seguimiento</p>
+          <h2>Checklist Personal de Avance (+30 Hitos)</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Marca tus logros conforme avanzas en los módulos y guarda tu progreso automáticamente en tu navegador.</p>
+        </div>
+
+        <div class="checklist-toolbar">
+          <div class="cl-toolbar-left">
+            <div class="cl-toolbar-stats">
+              <span class="cl-global-count" id="cl-global-count">0 / 30 completados</span>
+              <span class="cl-global-pct" id="cl-global-pct">0%</span>
+            </div>
+            <div class="cl-global-track"><div class="cl-global-fill" id="cl-global-bar"></div></div>
+          </div>
+          <button type="button" class="cl-reset-btn" id="cl-reset">Reiniciar Progreso</button>
+        </div>
+
         <div class="checklist-blocks">
           <!-- Bloque 1 -->
           <div class="cl-block" id="block-b1">
@@ -511,12 +1101,13 @@
               <span class="cl-block-title">Fase 1: Pensamiento Computacional</span>
               <span class="cl-block-count" id="count-b1">0 / 5</span>
             </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b1"></div></div>
             <ul class="cl-list">
-              <li><label><input type="checkbox"> Comprender qué es un algoritmo y su estructura lógica.</label></li>
-              <li><label><input type="checkbox"> Analizar cómo procesa información una computadora.</label></li>
-              <li><label><input type="checkbox"> Identificar el modelo secuencial Entrada → Proceso → Salida.</label></li>
-              <li><label><input type="checkbox"> Diseñar un algoritmo humano para un proceso cotidiano.</label></li>
-              <li><label><input type="checkbox"> Descomponer un problema complejo en subpartes manejables.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f1-m1" /> Comprender qué es un algoritmo y su estructura lógica.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f1-m2" /> Analizar cómo procesa información una computadora.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f1-m3" /> Identificar el modelo secuencial Entrada → Proceso → Salida.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f1-m4" /> Diseñar un algoritmo humano para un proceso cotidiano.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f1-m5" /> Descomponer un problema complejo en subpartes manejables.</label></li>
             </ul>
           </div>
 
@@ -526,108 +1117,242 @@
               <span class="cl-block-title">Fase 2: Primeros Pasos con Python</span>
               <span class="cl-block-count" id="count-b2">0 / 5</span>
             </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b2"></div></div>
             <ul class="cl-list">
-              <li><label><input type="checkbox"> Configurar instalación de Python y entorno de ejecución.</label></li>
-              <li><label><input type="checkbox"> Escribir la función <code>print()</code> y el clásico "Hola Mundo".</label></li>
-              <li><label><input type="checkbox"> Declarar variables y diferenciar tipos de datos primitivos.</label></li>
-              <li><label><input type="checkbox"> Capturar datos interactivos de usuario con <code>input()</code>.</label></li>
-              <li><label><input type="checkbox"> Realizar dibujos y trazos iniciales usando Turtle.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f2-m1" /> Configurar instalación de Python y entorno de ejecución.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f2-m2" /> Escribir la función <code>print()</code> y el clásico "Hola Mundo".</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f2-m3" /> Declarar variables y diferenciar tipos de datos primitivos.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f2-m4" /> Capturar datos interactivos de usuario con <code>input()</code>.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f2-m5" /> Realizar dibujos y trazos iniciales usando Turtle.</label></li>
             </ul>
           </div>
 
           <!-- Bloque 3 -->
           <div class="cl-block" id="block-b3">
             <div class="cl-block-header">
-              <span class="cl-block-title">Fase 3: Programación Visual & py5</span>
+              <span class="cl-block-title">Fase 3: Programación Visual &amp; py5</span>
               <span class="cl-block-count" id="count-b3">0 / 5</span>
             </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b3"></div></div>
             <ul class="cl-list">
-              <li><label><input type="checkbox"> Dominar el plano cartesiano y coordenadas en pantalla.</label></li>
-              <li><label><input type="checkbox"> Implementar estructuras condicionales <code>if</code> / <code>else</code>.</label></li>
-              <li><label><input type="checkbox"> Automatizar repeticiones mediante bucles <code>for</code>.</label></li>
-              <li><label><input type="checkbox"> Controlar iteraciones condicionales con bucles <code>while</code>.</label></li>
-              <li><label><input type="checkbox"> Crear funciones modulares con parámetros y retornos.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f3-m1" /> Dominar el plano cartesiano y coordenadas en pantalla.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f3-m2" /> Implementar estructuras condicionales <code>if</code> / <code>else</code>.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f3-m3" /> Automatizar repeticiones mediante bucles <code>for</code>.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f3-m4" /> Controlar iteraciones condicionales con bucles <code>while</code>.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f3-m5" /> Crear funciones modulares con parámetros y retornos.</label></li>
             </ul>
           </div>
 
           <!-- Bloque 4 -->
           <div class="cl-block" id="block-b4">
             <div class="cl-block-header">
-              <span class="cl-block-title">Fase 4: Problemas Reales & Archivos</span>
+              <span class="cl-block-title">Fase 4: Problemas Reales &amp; Archivos</span>
               <span class="cl-block-count" id="count-b4">0 / 5</span>
             </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b4"></div></div>
             <ul class="cl-list">
-              <li><label><input type="checkbox"> Manipular listas y métodos avanzados de ordenamiento.</label></li>
-              <li><label><input type="checkbox"> Estructurar información clave usando diccionarios.</label></li>
-              <li><label><input type="checkbox"> Abrir y leer ficheros de texto locales en Python.</label></li>
-              <li><label><input type="checkbox"> Escribir y actualizar registros en archivos locales.</label></li>
-              <li><label><input type="checkbox"> Automatizar una tarea repetitiva cotidiana con scripts.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m1" /> Manipular listas y métodos avanzados de ordenamiento.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m2" /> Estructurar información clave usando diccionarios.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m3" /> Abrir y leer ficheros de texto locales en Python.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m4" /> Escribir y actualizar registros en archivos locales.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f4-m5" /> Automatizar una tarea repetitiva cotidiana con scripts.</label></li>
             </ul>
           </div>
 
           <!-- Bloque 5 -->
           <div class="cl-block" id="block-b5">
             <div class="cl-block-header">
-              <span class="cl-block-title">Fase 5: Desarrollo Web (Django)</span>
+              <span class="cl-block-title">Fase 5: Python Intermedio–Avanzado</span>
               <span class="cl-block-count" id="count-b5">0 / 5</span>
             </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b5"></div></div>
             <ul class="cl-list">
-              <li><label><input type="checkbox"> Comprender la arquitectura Modelo-Vista-Template (MVT).</label></li>
-              <li><label><input type="checkbox"> Configurar un proyecto base y una app en Django.</label></li>
-              <li><label><input type="checkbox"> Establecer enrutamiento de URLs y vistas funcionales.</label></li>
-              <li><label><input type="checkbox"> Definir modelos de datos con ORM y migraciones.</label></li>
-              <li><label><input type="checkbox"> Diseñar plantillas HTML con herencia y formularios.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m1" /> Controlar errores en tiempo de ejecución con <code>try/except</code>.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m2" /> Aislar proyectos con entornos virtuales (<code>venv</code> y <code>pip</code>).</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m3" /> Modelar entidades reales con clases (POO) y <code>@dataclass</code>.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m4" /> Consumir APIs REST externas con <code>requests</code> y JSON.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f5-m5" /> Validar código con pruebas automatizadas (<code>unittest</code> / <code>pytest</code>).</label></li>
             </ul>
           </div>
 
           <!-- Bloque 6 -->
           <div class="cl-block" id="block-b6">
             <div class="cl-block-header">
-              <span class="cl-block-title">Fase 6: Datos, APIs e Inteligencia Artificial</span>
+              <span class="cl-block-title">Fase 6: Frameworks, Datos e IA</span>
               <span class="cl-block-count" id="count-b6">0 / 5</span>
             </div>
+            <div class="cl-block-bar-wrap"><div class="cl-block-bar" id="bar-b6"></div></div>
             <ul class="cl-list">
-              <li><label><input type="checkbox"> Consumir servicios web REST externos con <code>requests</code>.</label></li>
-              <li><label><input type="checkbox"> Procesar y analizar estructuras de datos JSON.</label></li>
-              <li><label><input type="checkbox"> Introducción a librerías de análisis (Pandas / NumPy).</label></li>
-              <li><label><input type="checkbox"> Explorar modelos conceptuales de Machine Learning.</label></li>
-              <li><label><input type="checkbox"> Desplegar un proyecto colaborativo en GitHub/Vercel.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m1" /> Diferenciar perfiles de Datos 2026 (Científico, Ingeniero, Analista).</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m2" /> Explorar análisis de datos con Pandas, NumPy y visualización.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m3" /> Comprender fundamentos de Machine Learning, Deep Learning y OpenCV.</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m4" /> Comparar frameworks web y de APIs en Python (FastAPI, Flask, Django).</label></li>
+              <li><label><input type="checkbox" data-milestone-id="f6-m5" /> Elegir un framework según proyecto y desplegar en GitHub.</label></li>
             </ul>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- PLAYGROUND PYTHON -->
-      <section id="playground" class="reveal">
-        <h2>Playground Python (Navegador)</h2>
-        <p class="section-desc">Escribe y ejecuta código Python en tiempo real sin instalar nada en tu equipo gracias a Pyodide.</p>
+    <!-- 12. PLAYGROUND PYTHON -->
+    <section id="playground" class="section section--night reveal">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow eyebrow--blue">Práctica en Vivo</p>
+          <h2>Playground Python (Navegador)</h2>
+          <span class="mosaic-bar" aria-hidden="true">
+            <span class="seg-red"></span>
+            <span class="seg-orange"></span>
+            <span class="seg-yellow"></span>
+            <span class="seg-green"></span>
+            <span class="seg-blue"></span>
+            <span class="seg-purple"></span>
+          </span>
+          <p class="section-desc">Escribe y ejecuta código Python en tiempo real sin instalar nada en tu equipo gracias a Pyodide.</p>
+        </div>
+
+        <div class="snippet-bar" role="group" aria-label="Ejemplos rápidos de código Python">
+          <span class="snippet-label">Ejemplos rápidos:</span>
+          <button type="button" class="snippet-chip is-active" data-snippet="hola">Hola Mundo</button>
+          <button type="button" class="snippet-chip" data-snippet="bucles">Bucles &amp; Listas</button>
+          <button type="button" class="snippet-chip" data-snippet="diccionarios">Diccionarios</button>
+          <button type="button" class="snippet-chip" data-snippet="funciones">Funciones</button>
+        </div>
+
         <div class="playground-area">
           <div class="playground-editor">
             <div class="editor-toolbar">
-              <span class="editor-label">Editor Interactivo</span>
-              <button class="run-btn" id="run-btn">Ejecutar (Ctrl+Enter)</button>
-              <button class="clear-btn" id="clear-btn">Limpiar</button>
+              <span class="editor-label">main.py · Editor Interactivo</span>
+              <div class="editor-actions">
+                <button type="button" class="run-btn" id="run-btn">Ejecutar (Ctrl+Enter)</button>
+                <button type="button" class="clear-btn" id="clear-btn">Limpiar</button>
+              </div>
             </div>
             <textarea id="py-editor" spellcheck="false" aria-label="Editor de código Python"></textarea>
           </div>
           <div class="playground-output">
-            <div class="output-label">Consola de Resultados</div>
+            <div class="output-label">&gt;&gt;&gt; Consola de Resultados</div>
             <div id="py-output" class="output-content" aria-live="polite"><span class="output-hint">Esperando ejecución...</span></div>
           </div>
         </div>
-      </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="container">
-        <p>Desarrollado comunitariamente por <strong>Python Colombia</strong> · Licencia MIT</p>
-        <p class="footer-note">Hoja de Ruta Nacional v3.0 (Octubre 2026) · <a href="https://github.com/ivangomezgb/HOJA_RUTA_PYTHON_COLOMBIA" target="_blank" rel="noopener">Ver Repositorio y README en GitHub</a></p>
       </div>
-    </footer>
+    </section>
 
-  </div>
+    <!-- BANNER COMUNIDAD ABIERTA (ESTILO SPLIT PYTHON.ORG.CO) -->
+    <section id="comunidad-cta" class="section section--soft reveal">
+      <div class="container">
+        <div class="split-banner">
+          <div class="split-banner-left">
+            <p class="section-eyebrow eyebrow--yellow-light">Comunidad Abierta</p>
+            <h2>Aporta a la Hoja de Ruta</h2>
+            <span class="mosaic-bar" aria-hidden="true">
+              <span class="seg-red"></span>
+              <span class="seg-orange"></span>
+              <span class="seg-yellow"></span>
+              <span class="seg-green"></span>
+              <span class="seg-blue"></span>
+              <span class="seg-purple"></span>
+            </span>
+            <div class="stepped-squares" aria-hidden="true">
+              <span class="sq-100"></span>
+              <span class="sq-60"></span>
+              <span class="sq-30"></span>
+            </div>
+          </div>
+
+          <div class="split-banner-right">
+            <p>Esta guía es construida por mentores y aprendices de Colombia. Explora el repositorio, revisa el README o conecta con la comunidad nacional en eventos, meetups y talleres abiertos.</p>
+            <div class="split-actions">
+              <a href="https://github.com/ivangomezgb/HOJA_RUTA_PYTHON_COLOMBIA" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Repositorio en GitHub</a>
+              <a href="https://python.org.co/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-green">Visitar python.org.co</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (ESTILO PYTHON.ORG.CO) -->
+  <footer class="site-footer">
+    <div class="mosaic-strip" aria-hidden="true">
+      <span class="seg-red"></span>
+      <span class="seg-orange"></span>
+      <span class="seg-yellow"></span>
+      <span class="seg-green"></span>
+      <span class="seg-blue"></span>
+      <span class="seg-purple"></span>
+    </div>
+
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div>
+          <a href="#hero" class="brand-link" aria-label="Python Colombia — volver arriba">
+            <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+          </a>
+
+          <p class="footer-lead">
+            Desarrollado comunitariamente por <strong>Python Colombia</strong> · Hoja de Ruta Nacional v4.0 (2026) · Licencia MIT.
+          </p>
+
+          <nav class="footer-nav" aria-label="Secciones del pie de página">
+            <a href="#principios">Principios</a>
+            <a href="#ruta">Ruta</a>
+            <a href="#fases">Fases</a>
+            <a href="#videos">Videos</a>
+            <a href="#enlaces">Recursos</a>
+            <a href="#checklist">Checklist</a>
+            <a href="#playground">Playground</a>
+          </nav>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Proyecto y Comunidad</h2>
+          <ul class="social-tiles">
+            <li>
+              <a href="https://github.com/ivangomezgb/HOJA_RUTA_PYTHON_COLOMBIA" target="_blank" rel="noopener noreferrer" aria-label="Repositorio Hoja de Ruta en GitHub" title="Repositorio Hoja de Ruta en GitHub" class="social-tile tile--yellow">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://python.org.co/" target="_blank" rel="noopener noreferrer" aria-label="Sitio oficial Python Colombia" title="Sitio oficial Python Colombia" class="social-tile tile--blue">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/ColombiaPython" target="_blank" rel="noopener noreferrer" aria-label="Organización ColombiaPython en GitHub" title="Organización ColombiaPython en GitHub" class="social-tile tile--green">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/ColombiaPython/codigo-de-conducta" target="_blank" rel="noopener noreferrer" aria-label="Código de Conducta Python Colombia" title="Código de Conducta" class="social-tile tile--orange">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
+          <p class="footer-note">
+            Hoja de Ruta Nacional v4.0 (2026) · <a href="README.md">Leer README</a> · <a href="https://github.com/ivangomezgb/HOJA_RUTA_PYTHON_COLOMBIA" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Python Colombia · Hoja de Ruta Nacional v4.0 · Licencia MIT</p>
+        <a href="https://github.com/ColombiaPython/codigo-de-conducta" target="_blank" rel="noopener noreferrer">Código de Conducta</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>
