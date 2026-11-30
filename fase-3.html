@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4.4" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -24,7 +24,7 @@
     </div>
     <div class="container header-inner">
       <a href="index.html" class="brand-link" aria-label="Python Colombia — ir al mapa general">
-        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" width="103" height="36" />
         <span class="brand-subtag">FASE 3 · VISUAL &amp; PY5</span>
       </a>
       <nav class="main-nav" aria-label="Principal">
@@ -754,7 +754,7 @@ def draw():
       lissajous: "# P4.B: Función matemática que retorna coordenadas (x, y)\nimport math\ndef punto_lissajous(t, A=100, B=100, a=3, b=4, delta=0):\n    return round(A * math.sin(a * t + delta), 1), round(B * math.sin(b * t), 1)\n\nfor i in range(6):\n    t = (2 * math.pi) * i / 12\n    print(f'Paso {i}: {punto_lissajous(t)}')"
     };
   </script>
-  <script src="app.js"></script>
+  <script src="app.js?v=4.4"></script>
   <script>
     (function () {
       var canvas = document.getElementById('f3-canvas');

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4.4" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -24,7 +24,7 @@
     </div>
     <div class="container header-inner">
       <a href="index.html" class="brand-link" aria-label="Python Colombia — ir al mapa general">
-        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" />
+        <img src="assets/logo-python-colombia-blanco.png" alt="Python Colombia" class="brand-logo-img" width="103" height="36" />
         <span class="brand-subtag">FASE 4 · PROBLEMAS REALES</span>
       </a>
       <nav class="main-nav" aria-label="Principal">
@@ -749,6 +749,6 @@ def calcular_total_con_iva(subtotal, tasa=TASA_IVA):
       ast_check: "# Verificación #6 del NB-05: comprobar docstrings con el módulo ast\nimport ast\ncodigo = '''\ndef calcular_total(datos):\n    \"\"\"Suma los montos válidos.\"\"\"\n    return sum(datos)\n\ndef sin_doc():\n    pass\n'''\narbol = ast.parse(codigo)\nfor nodo in arbol.body:\n    if isinstance(nodo, ast.FunctionDef):\n        tiene = ast.get_docstring(nodo) is not None\n        print(f'Función {nodo.name}(): docstring={tiene}')"
     };
   </script>
-  <script src="app.js"></script>
+  <script src="app.js?v=4.4"></script>
 </body>
 </html>
