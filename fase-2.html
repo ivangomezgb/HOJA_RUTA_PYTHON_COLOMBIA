@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4.4" />
+  <link rel="stylesheet" href="styles.css?v=4.5" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -241,6 +241,10 @@ print(type(temperatura))</pre>
               <p>Si quitas las comillas alrededor de <code>"Tunja"</code>, Python lanzará un <code>NameError</code> porque creerá que buscas otra variable llamada Tunja. Prueba cambiar <code>temperatura</code> en el Playground de abajo.</p>
             </div>
           </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <button type="button" class="try-snippet-btn" data-load-snippet="hola">▶ Probar 2.1 print() en Playground</button>
+            <button type="button" class="try-snippet-btn" data-load-snippet="tipos">▶ Probar Variables y Tipos</button>
+          </div>
         </article>
 
         <!-- Unidad 2.2 -->
@@ -269,6 +273,10 @@ print(f"Total a pagar: ${total:,.0f}")</pre>
                 </div>
               </details>
             </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <button type="button" class="try-snippet-btn" data-load-snippet="propinas">▶ Probar Calc. Propinas</button>
+            <button type="button" class="try-snippet-btn" data-load-snippet="conversor">▶ Probar Conversor COP ↔ USD</button>
           </div>
         </article>
 
@@ -299,6 +307,7 @@ lapiz.forward(100)
 turtle.done()</pre>
             </div>
           </div>
+          <button type="button" class="try-snippet-btn" data-load-snippet="turtle_sim">▶ Probar Turtle en Vivo (SVG)</button>
         </article>
 
         <!-- Unidad 2.4 Operadores y Traceback -->
@@ -352,7 +361,8 @@ TypeError: can only concatenate str to str   # 1. Qué falló</pre>
           <button type="button" class="snippet-chip is-active" data-snippet="hola">1. Hola Mundo</button>
           <button type="button" class="snippet-chip" data-snippet="tipos">2. Variables y Tipos</button>
           <button type="button" class="snippet-chip" data-snippet="propinas">3. Calc. Propinas</button>
-          <button type="button" class="snippet-chip" data-snippet="turtle_sim">4. Pasos Turtle (texto)</button>
+          <button type="button" class="snippet-chip" data-snippet="turtle_sim">4. Turtle Gráfico (SVG)</button>
+          <button type="button" class="snippet-chip" data-snippet="conversor">5. Conversor COP ↔ USD</button>
         </div>
 
         <div class="playground-area">
@@ -367,8 +377,9 @@ TypeError: can only concatenate str to str   # 1. Qué falló</pre>
             <textarea id="py-editor" spellcheck="false" aria-label="Editor de código Python Fase 2"></textarea>
           </div>
           <div class="playground-output">
-            <div class="output-label">&gt;&gt;&gt; Consola de Resultados</div>
+            <div class="output-label">&gt;&gt;&gt; Consola y Vista Previa Turtle</div>
             <div id="py-output" class="output-content" aria-live="polite"><span class="output-hint">Esperando ejecución...</span></div>
+            <div id="py-svg-preview" class="svg-preview-frame" hidden></div>
           </div>
         </div>
       </div>
@@ -437,10 +448,11 @@ TypeError: can only concatenate str to str   # 1. Qué falló</pre>
       hola: "# Paso 1: Tu primer programa\nprint('¡Hola Mundo desde Python Colombia!')\nprint('Línea 1: Entrada -> Línea 2: Proceso -> Línea 3: Salida')",
       tipos: "# Paso 2: Variables y los 4 tipos primitivos\nnombre = 'Sofía'     # str\nedad = 22            # int\npromedio = 4.65      # float\nactivo = True        # bool\nprint(nombre, type(nombre))\nprint(edad, type(edad))\nprint(promedio, type(promedio))\nprint(activo, type(activo))",
       propinas: "# Proyecto Guía Fase 2: Calculadora de propinas y conversión\ncuenta = 65000\npropina = cuenta * 0.10\ntotal = cuenta + propina\ntasa_usd = 4150\nprint(f'Cuenta: ${cuenta:,.0f} COP')\nprint(f'Propina (10%): ${propina:,.0f} COP')\nprint(f'Total a pagar: ${total:,.0f} COP (~{total / tasa_usd:.2f} USD)')",
-      turtle_sim: "# Simulación de pasos secuenciales de Turtle en consola\nx, y = 0, 0\npasos = [('Avanzar 100', 100, 0), ('Girar 90° y avanzar 100', 0, 100), ('Girar 90° y volver', -100, 0)]\nfor accion, dx, dy in pasos:\n    x += dx\n    y += dy\n    print(f'{accion} -> Posición actual: ({x}, {y})')"
+      turtle_sim: "# 2.3 Turtle Gráfico: traza un cuadrado y genera su SVG en vivo\nimport math\nx, y, angulo = 130, 50, 0\npuntos = [(x, y)]\nfor paso in range(4):\n    rad = math.radians(angulo)\n    x += round(100 * math.cos(rad), 1)\n    y += round(100 * math.sin(rad), 1)\n    puntos.append((x, y))\n    print(f'Paso {paso + 1}: avanzar 100 -> ({x}, {y}) | girar 90°')\n    angulo += 90\n\npoli = ' '.join(f'{px},{py}' for px, py in puntos)\nprint(f'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"360\" height=\"200\" style=\"background:#0d0d1a;border-radius:4px\"><polyline points=\"{poli}\" fill=\"rgba(255,212,59,0.12)\" stroke=\"#ffd43b\" stroke-width=\"4\"/><circle cx=\"{x}\" cy=\"{y}\" r=\"6\" fill=\"#2fb350\"/><text x=\"12\" y=\"22\" fill=\"#fff\" font-family=\"monospace\" font-size=\"12\">Trazo Turtle: cuadrado 100x100</text></svg>')",
+      conversor: "# Proyecto Guía 2: Conversor de unidades monetarias COP <-> USD / EUR\npesos = 250000\ntasa_usd = 4150\ntasa_eur = 4480\nprint(f'Monto original: ${pesos:,.0f} COP')\nprint(f'En dólares: {pesos / tasa_usd:.2f} USD')\nprint(f'En euros:   {pesos / tasa_eur:.2f} EUR')"
     };
   </script>
-  <script src="app.js?v=4.4"></script>
+  <script src="app.js?v=4.5"></script>
   <script>
     (function () {
       var STEPS = {

@@ -760,6 +760,27 @@ function initPlayground() {
       chip.classList.add('is-active');
       editor.value = map[key];
       setOutHTML('<span class="output-hint">Ejemplo cargado. Presiona Ejecutar o Ctrl+Enter.</span>');
+      var svgWrap = document.getElementById('py-svg-preview');
+      if (svgWrap) { svgWrap.hidden = true; svgWrap.innerHTML = ''; }
+    });
+  });
+
+  document.querySelectorAll('[data-load-snippet]').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      var key = trigger.getAttribute('data-load-snippet');
+      var map = getSnippetsMap();
+      if (!map[key]) return;
+      var targetChip = document.querySelector('.snippet-chip[data-snippet="' + key + '"]');
+      if (targetChip) {
+        chips.forEach(function (c) { c.classList.remove('is-active'); });
+        targetChip.classList.add('is-active');
+      }
+      editor.value = map[key];
+      setOutHTML('<span class="output-hint">Código cargado. Pulsa Ejecutar (Ctrl+Enter)...</span>');
+      var svgWrap = document.getElementById('py-svg-preview');
+      if (svgWrap) { svgWrap.hidden = true; svgWrap.innerHTML = ''; }
+      editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { editor.focus({ preventScroll: true }); }, 250);
     });
   });
 

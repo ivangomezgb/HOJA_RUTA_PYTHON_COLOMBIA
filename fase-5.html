@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4.4" />
+  <link rel="stylesheet" href="styles.css?v=4.5" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -156,6 +156,7 @@ for entrada in ["33500", "abc", "-100"]:
         print(f"[VÁLIDO] ${monto:,.2f}")</pre>
             </div>
           </div>
+          <button type="button" class="try-snippet-btn" data-load-snippet="excep">▶ Probar 5.1 Excepciones en Playground</button>
         </article>
       </div>
     </section>
@@ -265,6 +266,7 @@ class Gasto:
 
 item = Gasto("tecnologia", 120000, "Teclado")
 print(item.categoria, item.con_iva())</pre>
+            <button type="button" class="try-snippet-btn" data-load-snippet="poo">▶ Probar POO &amp; @dataclass</button>
           </article>
 
           <article class="lesson-card">
@@ -277,6 +279,7 @@ resp = requests.get(url, timeout=10)
 resp.raise_for_status()   # lanza error si no es 200..299
 datos = resp.json()
 print("1 USD en COP:", datos["rates"]["COP"])</pre>
+            <button type="button" class="try-snippet-btn" data-load-snippet="api_sim">▶ Probar Cliente JSON API</button>
           </article>
         </div>
       </div>
@@ -307,6 +310,7 @@ def test_descuento_invalido():
     import pytest
     with pytest.raises(ValueError):
         calcular_descuento(-500, 10)</pre>
+          <button type="button" class="try-snippet-btn" data-load-snippet="unit">▶ Probar 5.4 Tests unittest</button>
         </article>
 
         <!-- 5.5 COMPREHENSIONS & TYPE HINTS -->
@@ -318,6 +322,7 @@ def test_descuento_invalido():
 altos = [m for m in montos if m &gt;= 10000]
 con_iva = {m: round(m * 1.19) for m in altos}
 print(con_iva)</pre>
+            <button type="button" class="try-snippet-btn" data-load-snippet="comprehensions">▶ Probar Comprehensions &amp; Tipado</button>
           </article>
           <article class="lesson-card">
             <div class="lesson-head"><h3>Tipado Moderno (Type Hints)</h3><span class="lesson-tag">Base de FastAPI &amp; Pydantic</span></div>
@@ -325,6 +330,7 @@ print(con_iva)</pre>
             <pre class="code-block">def resumir(items: list[int], moneda: str = "COP") -&gt; dict[str, float]:
     total = float(sum(items))
     return {"total": total, "promedio": total / len(items)}</pre>
+            <button type="button" class="try-snippet-btn" data-load-snippet="comprehensions">▶ Probar Type Hints en Vivo</button>
           </article>
         </div>
       </div>
@@ -345,6 +351,7 @@ print(con_iva)</pre>
           <button type="button" class="snippet-chip" data-snippet="poo">2. POO &amp; @dataclass</button>
           <button type="button" class="snippet-chip" data-snippet="unit">3. Tests unittest</button>
           <button type="button" class="snippet-chip" data-snippet="api_sim">4. Cliente JSON API</button>
+          <button type="button" class="snippet-chip" data-snippet="comprehensions">5. Comprehensions &amp; Tipado</button>
         </div>
 
         <div class="playground-area">
@@ -415,9 +422,10 @@ print(con_iva)</pre>
       excep: "# 5.1 Manejo específico de excepciones\ndef dividir(a, b):\n    if b == 0:\n        raise ZeroDivisionError('No se puede dividir entre cero.')\n    return a / b\n\nfor par in [(10, 2), (10, 0), ('x', 2)]:\n    try:\n        res = dividir(float(par[0]), float(par[1]))\n    except (ValueError, ZeroDivisionError) as err:\n        print(f'[ERROR controlado] {par}: {err}')\n    else:\n        print(f'[OK] {par} = {res}')",
       poo: "# 5.2 Modelado con POO y @dataclass\nfrom dataclasses import dataclass\n\n@dataclass\nclass Movimiento:\n    categoria: str\n    monto: int\n\n    def es_alto(self, umbral=50000):\n        return self.monto >= umbral\n\ngastos = [Movimiento('alimentos', 45230), Movimiento('arriendo', 950000)]\nfor g in gastos:\n    print(g, '| alto:', g.es_alto())",
       unit: "# 5.3 Pruebas automatizadas con unittest\nimport unittest\n\ndef normalizar_categoria(texto):\n    return texto.strip().lower()\n\nclass TestNormalizar(unittest.TestCase):\n    def test_espacios_y_mayusculas(self):\n        self.assertEqual(normalizar_categoria('  ALIMENTOS '), 'alimentos')\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TestNormalizar)\nunittest.TextTestRunner(verbosity=2).run(suite)",
-      api_sim: "# 5.4 Procesamiento de respuesta JSON de una API\nimport json\nrespuesta_api = '{\"ciudad\": \"Tunja\", \"temp_c\": 14.2, \"fuentes\": [\"IDEAM\", \"OpenMeteo\"]}'\ndatos = json.loads(respuesta_api)\nprint(f\"Clima en {datos['ciudad']}: {datos['temp_c']}°C\")\nprint('Fuentes:', ', '.join(datos['fuentes']))"
+      api_sim: "# 5.4 Procesamiento de respuesta JSON de una API\nimport json\nrespuesta_api = '{\"ciudad\": \"Tunja\", \"temp_c\": 14.2, \"fuentes\": [\"IDEAM\", \"OpenMeteo\"]}'\ndatos = json.loads(respuesta_api)\nprint(f\"Clima en {datos['ciudad']}: {datos['temp_c']}°C\")\nprint('Fuentes:', ', '.join(datos['fuentes']))",
+      comprehensions: "# 5.5 List/Dict Comprehensions y Type Hints\ndef resumir(items: list[int], moneda: str = 'COP') -> dict[str, float]:\n    altos = [m for m in items if m >= 10000]\n    con_iva = {m: round(m * 1.19) for m in altos}\n    print('Montos con IVA:', con_iva)\n    total = float(sum(altos))\n    return {'total': total, 'promedio': round(total / len(altos), 2)}\n\nmontos = [45000, 1200, 89000, 500]\nprint('Resumen:', resumir(montos))"
     };
   </script>
-  <script src="app.js?v=4.4"></script>
+  <script src="app.js?v=4.5"></script>
 </body>
 </html>
