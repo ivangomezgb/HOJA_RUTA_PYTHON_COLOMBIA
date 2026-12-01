@@ -3425,3 +3425,28 @@ body {
     display: none;
   }
 }
+
+/* Botón contextual para cargar temas en el Playground */
+.try-snippet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding: 0.46rem 0.9rem;
+  border: 1px solid var(--color-accent-green);
+  background: rgba(47, 179, 80, 0.12);
+  color: var(--color-accent-green);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  max-width: 100%;
+  transition: all var(--tr);
+}
+
+.try-snippet-btn:hover {
+  background: var(--color-python-yellow);
+  border-color: var(--color-python-yellow);
+  color: var(--color-night);
+}

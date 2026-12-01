@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4.4" />
+  <link rel="stylesheet" href="styles.css?v=4.5" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -200,6 +200,7 @@
                   </ul>
                 </div>
               </div>
+              <button type="button" class="try-snippet-btn" data-load-snippet="ds_reg">▶ Probar Regresión Lineal (Científico de Datos)</button>
             </article>
           </div>
 
@@ -244,6 +245,7 @@
                   </ul>
                 </div>
               </div>
+              <button type="button" class="try-snippet-btn" data-load-snippet="de_etl">▶ Probar Pipeline ETL (Ingeniero de Datos)</button>
             </article>
           </div>
 
@@ -286,6 +288,7 @@
                   </ul>
                 </div>
               </div>
+              <button type="button" class="try-snippet-btn" data-load-snippet="da_eda">▶ Probar Análisis EDA (Analista de Datos)</button>
             </article>
           </div>
         </div>
@@ -333,6 +336,10 @@
             </div>
           </article>
         </div>
+
+        <div style="margin-top:1.25rem;">
+          <button type="button" class="try-snippet-btn" style="margin-top:0;" data-load-snippet="cv_filtro">▶ Probar Filtro de Visión por Computador (SVG)</button>
+        </div>
       </div>
     </section>
 
@@ -357,6 +364,7 @@ app = FastAPI()
 @app.get("/saludo/{nombre}")
 def saludar(nombre: str):
     return {"mensaje": f"Hola {nombre} desde Python Colombia"}</pre>
+            <button type="button" class="try-snippet-btn" data-load-snippet="fastapi_sim">▶ Simular Endpoint FastAPI en Playground</button>
           </article>
 
           <article class="lesson-card">
@@ -392,14 +400,16 @@ st.bar_chart(df.groupby("categoria")["monto"].sum())</pre>
           </article>
         </div>
 
-        <!-- PLAYGROUND PYODIDE DE PERFILES DE DATOS -->
-        <div style="margin-top:2rem;">
-          <h3 style="margin-bottom:0.75rem;">Laboratorio en Vivo — Prototipos de los 3 Perfiles de Datos</h3>
+        <!-- PLAYGROUND PYODIDE DE PERFILES DE DATOS, IA Y FRAMEWORKS -->
+        <div id="playground" style="margin-top:2rem;scroll-margin-top:5.5rem;">
+          <h3 style="margin-bottom:0.75rem;">Laboratorio en Vivo — Datos, Visión por Computador (SVG) y FastAPI</h3>
           <div class="snippet-bar" role="group" aria-label="Laboratorios Fase 6">
-            <span class="snippet-label">Perfiles:</span>
+            <span class="snippet-label">Temas Fase 6:</span>
             <button type="button" class="snippet-chip is-active" data-snippet="da_eda">1. Analista: EDA</button>
             <button type="button" class="snippet-chip" data-snippet="de_etl">2. Ingeniero: ETL</button>
             <button type="button" class="snippet-chip" data-snippet="ds_reg">3. Científico: Regresión</button>
+            <button type="button" class="snippet-chip" data-snippet="cv_filtro">4. IA/Visión: Matriz &amp; Bordes (SVG)</button>
+            <button type="button" class="snippet-chip" data-snippet="fastapi_sim">5. Web: Ruta FastAPI &amp; Validación</button>
           </div>
           <div class="playground-area">
             <div class="playground-editor">
@@ -413,8 +423,9 @@ st.bar_chart(df.groupby("categoria")["monto"].sum())</pre>
               <textarea id="py-editor" spellcheck="false" aria-label="Editor de código Python Fase 6"></textarea>
             </div>
             <div class="playground-output">
-              <div class="output-label">&gt;&gt;&gt; Consola de Resultados</div>
+              <div class="output-label">&gt;&gt;&gt; Consola y Vista Previa Visual</div>
               <div id="py-output" class="output-content" aria-live="polite"><span class="output-hint">Esperando ejecución...</span></div>
+              <div id="py-svg-preview" class="svg-preview-frame" hidden></div>
             </div>
           </div>
         </div>
@@ -469,10 +480,12 @@ st.bar_chart(df.groupby("categoria")["monto"].sum())</pre>
     window.PAGE_SNIPPETS = {
       da_eda: "# Analista de Datos: Limpieza rápida y métricas EDA sin librerías pesadas\nimport statistics\nventas = [120000, 150000, 95000, 310000, 145000, 130000]\nprint('Registros:', len(ventas))\nprint('Media:', round(statistics.mean(ventas), 2))\nprint('Mediana:', statistics.median(ventas))\nprint('Máximo / Mínimo:', max(ventas), '/', min(ventas))",
       de_etl: "# Ingeniero de Datos: Mini Pipeline Extract -> Transform -> Load\ncrudos = [{'id': '1', 'ciudad': ' bogotá ', 'monto': '50000'}, {'id': '2', 'ciudad': 'CALI', 'monto': 'abc'}]\nlimpios, errores = [], []\nfor fila in crudos:\n    try:\n        limpios.append({'id': int(fila['id']), 'ciudad': fila['ciudad'].strip().title(), 'monto': int(fila['monto'])})\n    except ValueError:\n        errores.append(fila)\nprint('Cargados a bodega:', limpios)\nprint('Cuarentena calidad:', errores)",
-      ds_reg: "# Científico de Datos: Regresión lineal simple (y = m*x + b)\nhoras = [1, 2, 3, 4, 5]\npuntaje = [52, 61, 69, 80, 88]\nmx, my = sum(horas)/len(horas), sum(puntaje)/len(puntaje)\nm = sum((x - mx)*(y - my) for x, y in zip(horas, puntaje)) / sum((x - mx)**2 for x in horas)\nb = my - m * mx\nprint(f'Modelo: puntaje = {m:.2f} * horas + {b:.2f}')\nprint(f'Predicción para 6 horas: {m*6 + b:.1f} pts')"
+      ds_reg: "# Científico de Datos: Regresión lineal simple (y = m*x + b)\nhoras = [1, 2, 3, 4, 5]\npuntaje = [52, 61, 69, 80, 88]\nmx, my = sum(horas)/len(horas), sum(puntaje)/len(puntaje)\nm = sum((x - mx)*(y - my) for x, y in zip(horas, puntaje)) / sum((x - mx)**2 for x in horas)\nb = my - m * mx\nprint(f'Modelo: puntaje = {m:.2f} * horas + {b:.2f}')\nprint(f'Predicción para 6 horas: {m*6 + b:.1f} pts')",
+      cv_filtro: "# IA / Visión por Computador: matriz 6x6 + detector de bordes en SVG\nimagen = [\n    [20, 20,  20, 230, 230, 230],\n    [20, 20,  20, 230, 230, 230],\n    [20, 20, 230, 230, 230,  20],\n    [20, 20, 230, 230, 230,  20],\n    [20, 20,  20, 230, 230, 230],\n    [20, 20,  20, 230, 230, 230]\n]\n# Gradiente horizontal simple: |pixel_der - pixel_izq|\nbordes = [[abs(fila[c] - fila[c-1]) if c > 0 else 0 for c in range(6)] for fila in imagen]\nprint('Matriz de bordes detectados:', bordes)\n\nceldas = []\nfor r in range(6):\n    for c in range(6):\n        v = imagen[r][c]\n        b = min(255, bordes[r][c])\n        celdas.append(f'<rect x=\"{15+c*24}\" y=\"{34+r*24}\" width=\"22\" height=\"22\" fill=\"rgb({v},{v},{v})\"/>')\n        celdas.append(f'<rect x=\"{195+c*24}\" y=\"{34+r*24}\" width=\"22\" height=\"22\" fill=\"rgb({b},{b},0)\"/>')\nprint(f'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"360\" height=\"195\" style=\"background:#0d0d1a;border-radius:4px\"><text x=\"15\" y=\"22\" fill=\"#fff\" font-family=\"monospace\" font-size=\"12\">Original (grises)</text><text x=\"195\" y=\"22\" fill=\"#ffd43b\" font-family=\"monospace\" font-size=\"12\">Bordes detectados</text>{\" \".join(celdas)}</svg>')",
+      fastapi_sim: "# Web / APIs: Simulador de endpoint @app.post('/api/v1/gastos') estilo FastAPI\nimport json\n\ndef crear_gasto_endpoint(payload: dict):\n    errores = []\n    if not isinstance(payload.get('categoria'), str) or not payload['categoria'].strip():\n        errores.append({'campo': 'categoria', 'msg': 'str requerido'})\n    monto = payload.get('monto')\n    if not isinstance(monto, (int, float)) or monto <= 0:\n        errores.append({'campo': 'monto', 'msg': 'número > 0 requerido'})\n    if errores:\n        return 422, {'status': 'Unprocessable Entity', 'detail': errores}\n    return 201, {'status': 'Created', 'gasto': {'categoria': payload['categoria'].strip().lower(), 'monto': float(monto)}}\n\nfor body in [{'categoria': 'Alimentos', 'monto': 45000}, {'categoria': '', 'monto': -10}]:\n    code, resp = crear_gasto_endpoint(body)\n    print(f'HTTP {code} ->', json.dumps(resp, ensure_ascii=False))"
     };
   </script>
-  <script src="app.js?v=4.4"></script>
+  <script src="app.js?v=4.5"></script>
   <script>
     (function () {
       var MAP = {

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Titillium+Web:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4.4" />
+  <link rel="stylesheet" href="styles.css?v=4.5" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -393,6 +393,7 @@ def calcular_total_con_iva(subtotal, tasa=TASA_IVA):
         <div class="rule-callout">
           <strong>Las 6 Verificaciones Automáticas &amp; Defensa Oral (5 min)</strong>
           <p>En <code>NB-05</code> tu proyecto pasa 6 pruebas automáticas: (1) estructura y ejecución de una orden, (2) 5 salidas con timestamp, (3) recuperación idéntica del JSON, (4) separación de responsabilidades (<code>calculo.py</code> no abre archivos), (5) estilo <code>pycodestyle</code> y (6) docstrings verificados por <code>ast</code>. Además, se realiza una <strong>prueba de fuego en vivo (≤10 min)</strong> con datos nuevos y una sustentación oral de 5 minutos.</p>
+          <button type="button" class="try-snippet-btn" data-load-snippet="svg_chart">▶ Probar Gráfico SVG de Cuentas Claras</button>
         </div>
 
         <!-- BRIEF PROYECTO GUÍA: SISTEMA DE INVENTARIO LOCAL (ISSUE #22) -->
@@ -409,6 +410,7 @@ def calcular_total_con_iva(subtotal, tasa=TASA_IVA):
             <li><strong>Operaciones obligatorias:</strong> Registrar producto, editar precio/stock, buscar por código o nombre (con <code>.lower().strip()</code>), alertar bajo stock (&lt;5 unidades) y guardar automáticamente en <code>inventario.json</code> / exportar reporte <code>inventario.csv</code>.</li>
             <li><strong>Criterio de calidad:</strong> usar funciones separadas por módulo, <code>with open(..., encoding="utf-8")</code> y manejo de datos inválidos sin que el programa se cierre.</li>
           </ul>
+          <button type="button" class="try-snippet-btn" data-load-snippet="inventario_crud">▶ Probar Inventario Local en Playground</button>
         </article>
 
         <!-- GUÍA PROGRESIVA: GIT LOCAL EN FASE 4 -->
@@ -466,6 +468,7 @@ def calcular_total_con_iva(subtotal, tasa=TASA_IVA):
           <button type="button" class="snippet-chip" data-snippet="svg_chart">3. Gráfico SVG (Cuentas Claras)</button>
           <button type="button" class="snippet-chip" data-snippet="simulacion">4. Modo Simulación P3.2</button>
           <button type="button" class="snippet-chip" data-snippet="ast_check">5. Verificador Docstrings AST</button>
+          <button type="button" class="snippet-chip" data-snippet="inventario_crud">6. Inventario Local (CRUD JSON)</button>
         </div>
 
         <div class="playground-area">
@@ -746,9 +749,10 @@ def calcular_total_con_iva(subtotal, tasa=TASA_IVA):
       datos_sucios: "# Patrón NB-02: validar sin try/except devolviendo (valor, motivo)\ndef limpiar_fila(categoria, monto_txt):\n    cat = categoria.strip().lower()\n    if not cat:\n        return None, 'categoría vacía'\n    limpio = monto_txt.strip().replace('.', '')\n    if not limpio.isdigit() or int(limpio) <= 0:\n        return None, f'monto inválido: {monto_txt!r}'\n    return (cat, int(limpio)), None\n\npruebas = [(' ALIMENTOS  ', ' 33.500 '), ('salud', '-500'), ('ocio', 'gratis'), ('transporte', '4200')]\nfor cat, m in pruebas:\n    dato, motivo = limpiar_fila(cat, m)\n    print('VÁLIDO ->' if dato else 'OMITIDO ->', dato or motivo)",
       svg_chart: "# Generador SVG de Cuentas Claras (NB-02 §2.6)\ndef barra_svg(datos, ancho=520, alto_barra=30, gap=10):\n    maximo = max(datos.values())\n    alto_total = len(datos) * (alto_barra + gap) + 20\n    lineas = [f'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{ancho}\" height=\"{alto_total}\" style=\"font-family:monospace\">']\n    for i, (cat, total) in enumerate(sorted(datos.items(), key=lambda x: x[1], reverse=True)):\n        y = 10 + i * (alto_barra + gap)\n        w = int((total / maximo) * 260)\n        lineas.append(f'<text x=\"5\" y=\"{y+20}\" font-size=\"13\" fill=\"#111\">{cat}</text>')\n        lineas.append(f'<rect x=\"120\" y=\"{y}\" width=\"{w}\" height=\"{alto_barra}\" fill=\"#2fb350\" rx=\"3\"/>')\n        lineas.append(f'<text x=\"{128+w}\" y=\"{y+20}\" font-size=\"12\" fill=\"#333\">${total:,}</text>')\n    lineas.append('</svg>')\n    return '\\n'.join(lineas)\n\ngastos = {'alimentos': 485000, 'arriendo': 950000, 'transporte': 210000, 'salud': 145000}\nprint(barra_svg(gastos))",
       simulacion: "# Patrón NB-03: Modo Simulación (freno de mano antes de mover archivos)\nSIMULACION = True\narchivos = ['foto.jpg', '.DS_Store', 'reporte.csv', 'Thumbs.db', 'notas.pdf']\nignorar = {'.DS_Store', 'Thumbs.db'}\nfor nombre in archivos:\n    if nombre in ignorar:\n        print(f'[OMITIDO] {nombre}')\n        continue\n    ext = nombre.split('.')[-1]\n    destino = {'jpg': 'imagenes', 'csv': 'datos', 'pdf': 'documentos'}.get(ext, 'otros')\n    modo = 'SIMULACIÓN' if SIMULACION else 'EJECUCIÓN REAL'\n    print(f'[{modo}] mover {nombre} -> {destino}/{nombre}')",
-      ast_check: "# Verificación #6 del NB-05: comprobar docstrings con el módulo ast\nimport ast\ncodigo = '''\ndef calcular_total(datos):\n    \"\"\"Suma los montos válidos.\"\"\"\n    return sum(datos)\n\ndef sin_doc():\n    pass\n'''\narbol = ast.parse(codigo)\nfor nodo in arbol.body:\n    if isinstance(nodo, ast.FunctionDef):\n        tiene = ast.get_docstring(nodo) is not None\n        print(f'Función {nodo.name}(): docstring={tiene}')"
+      ast_check: "# Verificación #6 del NB-05: comprobar docstrings con el módulo ast\nimport ast\ncodigo = '''\ndef calcular_total(datos):\n    \"\"\"Suma los montos válidos.\"\"\"\n    return sum(datos)\n\ndef sin_doc():\n    pass\n'''\narbol = ast.parse(codigo)\nfor nodo in arbol.body:\n    if isinstance(nodo, ast.FunctionDef):\n        tiene = ast.get_docstring(nodo) is not None\n        print(f'Función {nodo.name}(): docstring={tiene}')",
+      inventario_crud: "# Proyecto Guía Complementario: Sistema de Inventario Local (CRUD + JSON)\nimport json\n\ninventario = [\n    {'codigo': 'A01', 'nombre': 'Café Tostado 500g', 'categoria': 'bebidas', 'precio': 24000, 'stock': 12},\n    {'codigo': 'B04', 'nombre': 'Panela Orgánica', 'categoria': 'despensa', 'precio': 5500, 'stock': 3}\n]\n\ndef buscar(termino):\n    q = termino.strip().lower()\n    return [p for p in inventario if q in p['nombre'].lower() or q == p['codigo'].lower()]\n\ndef alerta_bajo_stock(limite=5):\n    return [p for p in inventario if p['stock'] < limite]\n\nprint('Búsqueda \"cafe\":', buscar('café'))\nprint('Alerta bajo stock (<5):', alerta_bajo_stock())\nprint('\\nJSON listo para guardar:\\n' + json.dumps(inventario, indent=2, ensure_ascii=False))"
     };
   </script>
-  <script src="app.js?v=4.4"></script>
+  <script src="app.js?v=4.5"></script>
 </body>
 </html>
